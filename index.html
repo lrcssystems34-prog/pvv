@@ -101,7 +101,7 @@ header h1{letter-spacing:.3px;font-size:19px}
 <div id="app" hidden>
 <header>
   <span class="badge">⚙️</span><h1 id="hNombre">Punto de Venta</h1>
-  <button id="bInst" class="s" hidden style="padding:6px 12px">Instalar como app</button><span class="sync"><span id="dot" class="dot"></span><span id="syncTxt">Conectando…</span></span>
+  <button id="bModo" class="s" style="padding:6px 12px"></button><button id="bInst" class="s" hidden style="padding:6px 12px">Instalar como app</button><span class="sync"><span id="dot" class="dot"></span><span id="syncTxt">Conectando…</span></span>
   <nav id="nav"></nav>
 </header><div class="haz"></div>
 <main>
@@ -139,7 +139,7 @@ header h1{letter-spacing:.3px;font-size:19px}
       <label class="w">Dirección (un renglón por línea)<textarea id="k_direccion" rows="2"></textarea></label>
       <label>RFC (opcional)<input id="k_rfc"></label><label>Mensaje al pie del ticket<input id="k_pie"></label>
       <label>Nombre de esta caja<input id="k_caja" placeholder="Ej. Caja 2"></label>
-      <label>Esta computadora es<select id="k_rol"><option value="principal">Principal (administra)</option><option value="caja">Caja (solo vende)</option></select></label>
+      
       <label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
       <div id="kMsg" class="msg w"></div></div></div>
   </section>
@@ -161,6 +161,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
+<dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
 <div id="ticket"></div>
 
 <script>
@@ -175,7 +176,7 @@ const r2=n=>Math.round(n*100)/100;
 const say=(id,t,c)=>{$(id).textContent=t||'';$(id).className='msg '+(c||'')};
 const DEF={nombre:"REFACCIONARIA LOS PEPE'S SEPULVEDA",dueno:'JOSE SEPULVEDA RODRIGUEZ',direccion:'GRAL. ISMAEL LARES 103-A\nFRACC. ARBOLEDA C.P. 34114',rfc:'SERJ 541115-IR8',pie:'¡Gracias por su compra!'};
 let CFG={...DEF},vista='venta',carrito=[],desc=0,t1,t2;
-const ROL=()=>localStorage.getItem('pv_rol')||'principal';
+const ROL=()=>localStorage.getItem('pv_rol')||'caja';
 const CAJA=()=>localStorage.getItem('pv_caja')||'';
 
 function beep(ok){try{const a=new AudioContext(),o=a.createOscillator();o.frequency.value=ok?880:220;o.connect(a.destination);o.start();o.stop(a.currentTime+(ok?.08:.3))}catch(e){}}
@@ -216,7 +217,7 @@ async function iniciar(){
   const {data}=await db.from('pv_config').select('*');
   (data||[]).forEach(r=>CFG[r.k]=r.v);
   $('hNombre').textContent=CFG.nombre.replace(/\b\w/g,c=>c).slice(0,40);
-  armaNav();pintaCarrito();cargaStats();foco();
+  armaNav();pintaModo();pintaCarrito();cargaStats();foco();
   db.channel('pv').on('postgres_changes',{event:'*',schema:'public',table:'pv_productos'},()=>{
       clearTimeout(t2);t2=setTimeout(()=>{if(vista==='catalogo')cargaCat();cargaStats();refrescaCarrito()},300)})
     .on('postgres_changes',{event:'*',schema:'public',table:'pv_ventas'},()=>{cargaStats();if(vista==='historial')cargaHisto()})
@@ -355,6 +356,11 @@ $('pEt').onclick=()=>{const c=$('p_codigo').value.trim();if(!c)return say('pErr'
   const n=Math.min(60,parseInt(prompt('¿Cuántas etiquetas imprimir?','1'))||0);if(!n)return;
   $('ticket').innerHTML=Array.from({length:n},()=>`<div class="c et"><b>${esc($('p_nombre').value)}</b><br>${$('bcv').outerHTML}<div><b>${money($('p_precio').value)}</b></div></div><div class="l"></div>`).join('');
   setTimeout(()=>window.print(),150)};
+const pintaModo=()=>{$('bModo').textContent=ROL()==='principal'?'🔓 Administrador · salir':'🔒 Solo venta · entrar como admin'};
+$('bModo').onclick=()=>{if(ROL()==='principal'){localStorage.setItem('pv_rol','caja');armaNav();pintaModo();ir('venta')}else{$('aPin').value='';say('aErr');$('dA').showModal();$('aPin').focus()}};
+$('aCan').onclick=()=>$('dA').close();$('aPin').onkeydown=e=>{if(e.key==='Enter')$('aOk').click()};
+$('aOk').onclick=async()=>{const {data,error}=await db.rpc('pv_verificar_clave',{clave:$('aPin').value});
+  if(error||!data)return say('aErr','Contraseña incorrecta.','bad');localStorage.setItem('pv_rol','principal');$('dA').close();armaNav();pintaModo()};
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
@@ -436,7 +442,7 @@ $('histo').onclick=async e=>{const d=e.target.dataset;
   if(d.c&&confirm('¿Cancelar esta venta? Las piezas regresan a la existencia.')){const {error}=await db.rpc('pv_cancelar_venta',{vid:Number(d.c)});error?say('hMsg',error.message,'bad'):cargaHisto()}};
 
 /* ---------- Ajustes ---------- */
-function pintaCfg(){['nombre','dueno','direccion','rfc','pie'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_rol').value=ROL();pintaLogo()}
+function pintaCfg(){['nombre','dueno','direccion','rfc','pie'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();pintaLogo()}
 const pintaLogo=()=>{$('lgBox').innerHTML=CFG.logo?'<img class="lg" src="'+CFG.logo+'"> <button class="d" id="lgQuita" type="button">Quitar logo</button>':'<small>Sin logo. Sube una imagen; mientras más simple y con buen contraste, mejor se imprime.</small>'};
 $('k_logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
@@ -450,7 +456,7 @@ $('lgBox').onclick=async e=>{if(e.target.id!=='lgQuita')return;CFG.logo='';await
 $('bGuardaCfg').onclick=async()=>{
   const ks=['nombre','dueno','direccion','rfc','pie'];ks.forEach(k=>CFG[k]=$('k_'+k).value);
   const {error}=await db.from('pv_config').upsert(ks.map(k=>({k,v:CFG[k]})),{onConflict:'k'});
-  localStorage.setItem('pv_caja',$('k_caja').value.trim());localStorage.setItem('pv_rol',$('k_rol').value);armaNav();
+  localStorage.setItem('pv_caja',$('k_caja').value.trim());armaNav();
   error?say('kMsg',error.message,'bad'):say('kMsg','Guardado. Los cambios se ven en todas las computadoras.','ok');
 };
 
