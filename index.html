@@ -84,6 +84,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #4f46e51f}
 .scan input{box-shadow:0 8px 24px #4f46e51f}
 th{background:#f8fafc}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
 header h1{letter-spacing:.3px;font-size:19px}
+.sug .act{background:#eef2ff}
 #ticket{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#ticket){display:none!important}
 #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;color:#000;font:12px/1.3 Consolas,monospace}
@@ -109,7 +110,7 @@ header h1{letter-spacing:.3px;font-size:19px}
     <div class="chips"><div class="chip">🧾 Ventas hoy<b id="stV">–</b></div><div class="chip c2">💰 Total hoy<b id="stT">–</b></div><div class="chip c3" id="chB" style="cursor:pointer" title="Ver piezas por surtir">⚠️ Piezas por surtir<b id="stB">–</b></div></div>
     <div class="grid">
       <div>
-        <div class="scan"><input id="q" autocomplete="off" placeholder="Escanea o busca por nombre, marca o vehículo"><div id="sug" class="sug" hidden></div></div>
+        <div class="scan"><input id="q" autocomplete="off" placeholder="Escanea el código, o escribe: balata ford 150 (3*código = 3 piezas)"><div id="sug" class="sug" hidden></div></div>
         <div id="vMsg" class="msg"></div>
         <div class="card" id="carrito"></div>
       </div>
@@ -130,7 +131,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   </section>
 
   <section id="v-historial" hidden>
-    <div class="chips" id="corte"></div><div id="hMsg" class="msg"></div><div class="card" id="histo"></div>
+    <div class="chips" id="corte"></div><div id="hBar" class="row" hidden><button class="d" id="bBorraSel">Borrar canceladas seleccionadas (<span id="nSel">0</span>)</button></div><div id="hMsg" class="msg"></div><div class="card" id="histo"></div>
   </section>
 
   <section id="v-config" hidden>
@@ -161,6 +162,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
+<dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
 <div id="ticket"></div>
 
@@ -250,7 +252,7 @@ function pintaCarrito(){
   $('total').textContent=money(totalF());$('bCobrar').disabled=!carrito.length;
   $('carrito').innerHTML=!carrito.length?'<div class="vacio"><div class="ill">🛒</div>Escanea una pieza para empezar la venta<br><small>El lector de código de barras funciona solo, sin hacer clic</small></div>':
   '<table><thead><tr><th>Pieza</th><th class="n">Precio</th><th class="n">Cant.</th><th class="n">Importe</th><th></th></tr></thead><tbody>'+
-  carrito.map((i,n)=>`<tr><td><span class="av">${esc((i.nombre||'?')[0])}</span>${esc(i.nombre)}<br><small>${esc(i.codigo)}</small>${i.cantidad>i.existencia?` <span class="tag">Existencia: ${i.existencia}</span>`:''}</td>
+  carrito.map((i,n)=>`<tr><td><span class="av">${esc((i.nombre||'?')[0])}</span>${esc(i.nombre)}<br><small>${esc(i.codigo)}</small></td>
   <td class="n"><input type="number" step="0.01" min="0" data-n="${n}" data-c="precio" value="${i.precio}"></td>
   <td class="n"><input type="number" min="1" data-n="${n}" data-c="cantidad" value="${i.cantidad}" style="width:64px"></td>
   <td class="n">${money(i.precio*i.cantidad)}</td><td><button class="s" data-x="${n}">✕</button></td></tr>`).join('')+'</tbody></table>';
@@ -259,23 +261,28 @@ $('carrito').onchange=e=>{const n=e.target.dataset.n;if(n===undefined)return;con
   if(e.target.dataset.c==='cantidad')carrito[n].cantidad=Math.max(1,Math.floor(v)||1);else if(v>=0)carrito[n].precio=v;pintaCarrito()};
 $('carrito').onclick=e=>{if(e.target.dataset.x!==undefined){carrito.splice(e.target.dataset.x,1);pintaCarrito();foco()}};
 const limpia=s=>s.replace(/[,()%*]/g,' ').trim();
+const buscaQ=(r,q)=>{limpia(q).split(/\s+/).filter(Boolean).slice(0,5).forEach(w=>{r=r.or(`codigo.ilike.%${w}%,nombre.ilike.%${w}%,marca.ilike.%${w}%,compatibilidad.ilike.%${w}%`)});return r};
+async function porCodigo(c){const {data}=await db.from('pv_productos').select('*').in('codigo',[...new Set([c,c.toUpperCase(),c.toLowerCase()])]).limit(1);return data&&data[0]}
+let sel=-1,res=[],tk=0;
+function pintaSug(){$('sug').hidden=!res.length;$('sug').innerHTML=res.map((p,i)=>`<div data-i="${i}" class="${i===sel?'act':''}">${esc(p.nombre)} <b>${money(p.precio)}</b><br><small>${esc(p.codigo)} · ${esc(p.marca)} ${esc(p.compatibilidad)}</small></div>`).join('')}
 $('q').onkeydown=async e=>{
-  if(e.key!=='Enter')return;e.preventDefault();clearTimeout(t1);
-  const c=$('q').value.trim();if(!c)return;$('sug').hidden=true;
-  const {data}=await db.from('pv_productos').select('*').eq('codigo',c).maybeSingle();
-  if(data){agrega(data);beep(1);say('vMsg',`${data.nombre} agregada · ${money(data.precio)}`,'ok');$('q').value=''}
-  else{beep(0);say('vMsg',`El código ${c} no está registrado.`,'bad');$('q').select()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;pintaSug();return}
+  if(e.key==='Escape'){res=[];sel=-1;pintaSug();return}
+  if(e.key!=='Enter')return;e.preventDefault();clearTimeout(t1);++tk;
+  let c=$('q').value.trim();if(!c)return;
+  let n=1;const m=c.match(/^(\d{1,2})\*(.+)$/);if(m){n=+m[1];c=m[2].trim()}
+  let p=(sel>=0&&res[sel])||await porCodigo(c);
+  if(!p){const {data}=await buscaQ(db.from('pv_productos').select('*'),c).order('nombre').limit(10);
+    if(data&&data.length===1)p=data[0];
+    else if(data&&data.length){res=data;sel=0;pintaSug();beep(0);say('vMsg','Hay varias piezas. Elige con ↑ ↓ y Enter, o con un clic.','bad');return}}
+  if(!p){beep(0);say('vMsg',`No encontré "${c}". Si es una pieza nueva, regístrala en Catálogo.`,'bad');$('q').select();return}
+  for(let i=0;i<n;i++)agrega(p);
+  res=[];sel=-1;pintaSug();beep(1);say('vMsg',`${n>1?n+' × ':''}${p.nombre} agregada · ${money(p.precio)}`,'ok');$('q').value='';
 };
-$('q').oninput=()=>{
-  clearTimeout(t1);const q=limpia($('q').value);if(q.length<2){$('sug').hidden=true;return}
-  t1=setTimeout(async()=>{
-    const {data}=await db.from('pv_productos').select('*').or(`codigo.ilike.%${q}%,nombre.ilike.%${q}%,marca.ilike.%${q}%,compatibilidad.ilike.%${q}%`).order('nombre').limit(8);
-    if(!data||!data.length){$('sug').hidden=true;return}
-    $('sug')._d=data;$('sug').innerHTML=data.map(p=>`<div data-id="${p.id}">${esc(p.nombre)} <b>${money(p.precio)}</b><br><small>${esc(p.codigo)} · ${esc(p.compatibilidad)} · existencia ${p.existencia}</small></div>`).join('');$('sug').hidden=false;
-  },250);
-};
-$('sug').onclick=e=>{const d=e.target.closest('div[data-id]');if(!d)return;
-  agrega($('sug')._d.find(p=>String(p.id)===d.dataset.id));$('q').value='';$('sug').hidden=true;foco()};
+$('q').oninput=()=>{clearTimeout(t1);sel=-1;const my=++tk,q=$('q').value.replace(/^\d{1,2}\*/,'').trim();
+  if(limpia(q).length<2){res=[];pintaSug();return}
+  t1=setTimeout(async()=>{const {data}=await buscaQ(db.from('pv_productos').select('*'),q).order('nombre').limit(10);if(my!==tk)return;res=data||[];pintaSug()},200)};
+$('sug').onclick=e=>{const d=e.target.closest('div[data-i]');if(!d)return;agrega(res[+d.dataset.i]);res=[];sel=-1;pintaSug();$('q').value='';foco()};
 $('desc').oninput=()=>{desc=Math.max(0,Number($('desc').value)||0);pintaCarrito()};
 $('bVaciar').onclick=()=>{if(carrito.length&&!confirm('¿Vaciar la venta actual?'))return;carrito=[];desc=0;$('desc').value=0;pintaCarrito();say('vMsg');foco()};
 
@@ -312,24 +319,31 @@ function imprime(v){
 
 /* ---------- Catálogo ---------- */
 let lista=[],tc;
-async function cargaCat(){db.from('pv_productos').select('*',{count:'exact',head:true}).then(({count})=>{if(count!=null)$('cq').placeholder=`Escanea o busca entre ${count.toLocaleString('es-MX')} piezas`});
-  const q=limpia($('cq').value);let r=db.from('pv_productos').select('*').order('nombre').limit(300);
-  if(q)r=r.or(`codigo.ilike.%${q}%,nombre.ilike.%${q}%,marca.ilike.%${q}%,compatibilidad.ilike.%${q}%`);
+let off=0,mas=false;
+async function cargaCat(append){
+  db.from('pv_productos').select('*',{count:'exact',head:true}).then(({count})=>{if(count!=null)$('cq').placeholder=`Escanea o busca en el catálogo`});
+  if(append!==true)off=0;
+  const q=limpia($('cq').value);let r=db.from('pv_productos').select('*').order('nombre').order('id').range(off,off+199);
+  r=buscaQ(r,$('cq').value);
   if($('cBajo').checked)r=db.rpc('pv_bajo_stock');
-  const {data}=await r;lista=data||[];pintaCat();
+  const {data}=await r;const d=data||[];mas=!$('cBajo').checked&&d.length===200;
+  lista=append===true?lista.concat(d):d;pintaCat();
+  if(mas)$('tabla').insertAdjacentHTML('beforeend','<div class="vacio"><button class="s" id="bMas">Mostrar más piezas</button></div>');
 }
 function pintaCat(){
   $('tabla').innerHTML=!lista.length?'<div class="vacio">Sin resultados. Escanea un código nuevo para registrarlo o importa tu Excel.</div>':
   '<table><thead><tr><th>Código</th><th>Nombre</th><th>Compatibilidad</th><th class="n">Precio</th><th class="n">Existencia</th><th></th></tr></thead><tbody>'+
   lista.map(p=>`<tr><td><small>${esc(p.codigo)}</small></td><td><span class="av">${esc((p.nombre||'?')[0])}</span>${esc(p.nombre)}${p.marca?'<br><small>'+esc(p.marca)+'</small>':''}</td><td>${esc(p.compatibilidad)}</td>
-  <td class="n">${money(p.precio)}</td><td class="n ${p.minimo>0&&p.existencia<=p.minimo?'low':''}">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
+  <td class="n">${money(p.precio)}</td><td class="n">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
 }
 $('cq').oninput=()=>{clearTimeout(tc);say('cMsg');tc=setTimeout(cargaCat,250)};
-$('cBajo').onchange=cargaCat;$('chB').onclick=()=>{$('cBajo').checked=true;ir('catalogo')};
-$('cq').onkeydown=async e=>{if(e.key!=='Enter')return;const c=$('cq').value.trim();if(!c)return;
-  const {data}=await db.from('pv_productos').select('*').eq('codigo',c).maybeSingle();
-  if(data){lista=[data];pintaCat();beep(1)}else{beep(0);say('cMsg','Código nuevo. Captura los datos.','bad');abre({codigo:c})}};
-$('tabla').onclick=e=>{if(e.target.dataset.e)abre(lista.find(p=>String(p.id)===e.target.dataset.e))};
+$('cBajo').onchange=()=>cargaCat();$('chB').onclick=()=>{$('cBajo').checked=true;ir('catalogo')};
+$('cq').onkeydown=async e=>{if(e.key!=='Enter')return;clearTimeout(tc);const c=$('cq').value.trim();if(!c)return;
+  const p=await porCodigo(c);
+  if(p){lista=[p];mas=false;pintaCat();beep(1);abre(p);return}
+  await cargaCat();
+  if(!lista.length){beep(0);if(/^[0-9A-Za-z-]{4,}$/.test(c)){say('cMsg','Código nuevo. Captura los datos.','bad');abre({codigo:c})}else say('cMsg','No encontré piezas con eso.','bad')}};
+$('tabla').onclick=e=>{if(e.target.id==='bMas'){off+=200;cargaCat(true);return}if(e.target.dataset.e)abre(lista.find(p=>String(p.id)===e.target.dataset.e))};
 $('bNuevo').onclick=()=>abre({});
 function abre(p){
   say('pErr');$('dPt').textContent=p.id?'Editar pieza':'Nueva pieza';
@@ -361,6 +375,15 @@ $('bModo').onclick=()=>{if(ROL()==='principal'){localStorage.setItem('pv_rol','c
 $('aCan').onclick=()=>$('dA').close();$('aPin').onkeydown=e=>{if(e.key==='Enter')$('aOk').click()};
 $('aOk').onclick=async()=>{const {data,error}=await db.rpc('pv_verificar_clave',{clave:$('aPin').value});
   if(error||!data)return say('aErr','Contraseña incorrecta.','bad');localStorage.setItem('pv_rol','principal');$('dA').close();armaNav();pintaModo()};
+const selIds=()=>$$('.sel:checked').map(c=>Number(c.dataset.id));
+function pintaSel(){$('hBar').hidden=!(ROL()==='principal'&&document.querySelectorAll('.sel').length);$('nSel').textContent=selIds().length;$('bBorraSel').disabled=!selIds().length}
+const _ch=cargaHisto;cargaHisto=async()=>{await _ch();pintaSel()};
+document.addEventListener('change',e=>{if(e.target.id==='selTodas')$$('.sel').forEach(c=>c.checked=e.target.checked);
+  if(e.target.id==='selTodas'||e.target.classList.contains('sel'))pintaSel()});
+$('bBorraSel').onclick=()=>{$('bTxt').textContent=`Se borrarán ${selIds().length} venta(s) cancelada(s) de forma definitiva.`;$('bPin').value='';say('bErr');$('dB').showModal();$('bPin').focus()};
+$('bCan').onclick=()=>$('dB').close();$('bPin').onkeydown=e=>{if(e.key==='Enter')$('bOk').click()};
+$('bOk').onclick=async()=>{const {data,error}=await db.rpc('pv_borrar_ventas',{ids:selIds(),clave:$('bPin').value});
+  if(error)return say('bErr',error.message,'bad');$('dB').close();say('hMsg',`${data} venta(s) cancelada(s) borrada(s).`,'ok');cargaHisto()};
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
@@ -433,8 +456,8 @@ async function cargaHisto(){
   const hoy=new Date().toDateString(),pm={};
   l.filter(v=>!v.cancelada&&new Date(v.fecha).toDateString()===hoy).forEach(v=>pm[v.metodo]=(pm[v.metodo]||0)+Number(v.total));
   $('corte').innerHTML='<div class="chip">Corte de hoy<b>'+money(Object.values(pm).reduce((a,b)=>a+b,0))+'</b></div>'+Object.entries(pm).map(([k,v])=>`<div class="chip">${esc(k)}<b>${money(v)}</b></div>`).join('');
-  $('histo').innerHTML=!l.length?'<div class="vacio">Aún no hay ventas.</div>':'<table><thead><tr><th>Folio</th><th>Fecha</th><th>Caja</th><th>Pago</th><th class="n">Total</th><th></th></tr></thead><tbody>'+
-  l.map(v=>`<tr class="${v.cancelada?'canc':''}"><td>${String(v.id).padStart(6,'0')}</td><td>${new Date(v.fecha).toLocaleString('es-MX')}</td><td>${esc(v.caja)}</td><td>${esc(v.metodo)}</td><td class="n">${money(v.total)}</td>
+  $('histo').innerHTML=!l.length?'<div class="vacio">Aún no hay ventas.</div>':'<table><thead><tr><th>'+(ROL()==='principal'&&l.some(v=>v.cancelada)?'<input type="checkbox" id="selTodas" title="Seleccionar todas las canceladas" style="width:auto">':'')+'</th><th>Folio</th><th>Fecha</th><th>Caja</th><th>Pago</th><th class="n">Total</th><th></th></tr></thead><tbody>'+
+  l.map(v=>`<tr class="${v.cancelada?'canc':''}"><td>${v.cancelada&&ROL()==='principal'?`<input type="checkbox" class="sel" data-id="${v.id}" style="width:auto">`:''}</td><td>${String(v.id).padStart(6,'0')}</td><td>${new Date(v.fecha).toLocaleString('es-MX')}</td><td>${esc(v.caja)}</td><td>${esc(v.metodo)}</td><td class="n">${money(v.total)}</td>
   <td><button class="s" data-r="${v.id}">Reimprimir</button> ${v.cancelada?'<small>Cancelada</small>':ROL()==='principal'?`<button class="d" data-c="${v.id}">Cancelar</button>`:''}</td></tr>`).join('')+'</tbody></table>';
 }
 $('histo').onclick=async e=>{const d=e.target.dataset;
@@ -462,7 +485,9 @@ $('bGuardaCfg').onclick=async()=>{
 
 /* ---------- Atajos y lector ---------- */
 document.addEventListener('keydown',e=>{
-  if(vista!=='venta'||document.querySelector('dialog[open]'))return;
+  if(document.querySelector('dialog[open]'))return;
+  if(vista==='catalogo'){if(e.key.length===1&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('cq').focus();return}
+  if(vista!=='venta')return;
   if(e.key==='F2'){e.preventDefault();if(!$('bCobrar').disabled)$('bCobrar').click()}
   else if(e.key==='F4'){e.preventDefault();$('q').focus()}
   else if(e.key.length===1&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))$('q').focus(); // el lector siempre escribe en el buscador
