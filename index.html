@@ -147,7 +147,7 @@ header h1{letter-spacing:.3px;font-size:19px}
 <details open><summary><b>Vender</b></summary><p>Escanea el código de barras o escribe en el buscador: nombre, marca, vehículo, clave, ubicación o varias palabras juntas (<i>balata ford 150</i>); no importan acentos ni guiones. Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas. Abajo del buscador están las <b>más vendidas</b> para agregarlas con un clic. Presiona <b>F2</b> para cobrar.</p></details>
 <details><summary><b>Piezas sin precio (rojo)</b></summary><p>Se pueden vender: al agregarla el cursor salta al precio. Escríbelo, cobra, y ese precio queda guardado en el catálogo para la próxima vez.</p></details>
 <details><summary><b>Catálogo y Excel</b></summary><p>En modo Administrador abre <b>Catálogo → Importar Excel</b>. Acepta cualquier Excel: encuentra solo los encabezados (clave, código, ubicación, descripción, precio público, costo, costo nuevo) y sube las <b>fotos que trae el Excel</b>. Si una pieza no trae código se crea uno automático (amarillo). Lo que venga vacío no borra lo que ya tenías. Con 30 mil piezas la primera importación tarda; espera al mensaje "Listo".</p></details>
-<details><summary><b>Etiquetas de código de barras</b></summary><p>En el Catálogo marca con la casilla las piezas que quieras (la casilla de arriba marca todas las de la pantalla) y pulsa <b>Etiquetas</b>. Elige cuántas copias de cada una, el tamaño (rollo 80 mm, 58 mm o etiqueta 50×25) y qué mostrar.</p></details>
+<details><summary><b>Etiquetas de código de barras</b></summary><p>En el Catálogo marca con la casilla las piezas que quieras (la casilla de arriba marca todas las de la pantalla) y pulsa <b>Etiquetas</b>. Elige cuántas copias de cada una, el tamaño (etiqueta 38×26 mm, rollo 80 mm o 58 mm) y qué mostrar.</p></details>
 <details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Las opciones de esta sección (ticket automático, copias, sonido) valen solo para esta computadora.</p></details>
 <details><summary><b>Administrador y cajas</b></summary><p>Cada PC arranca en <b>Solo venta</b>. El botón de arriba pide la contraseña para pasar a Administrador (catálogo, Excel, ajustes, cancelar ventas). Borrar piezas y borrar ventas canceladas siempre pide contraseña. Ponle nombre a cada caja arriba, para saber de cuál salió cada venta.</p></details>
 <details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
@@ -171,7 +171,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
-<dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
+<dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
 <dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
 <div id="ticket"></div>
@@ -390,8 +390,7 @@ function pintaBC(){const c=$('p_codigo').value.trim();$('bcv').innerHTML='';if(c
 $('p_codigo').oninput=pintaBC;
 $('pEt').onclick=()=>{const c=$('p_codigo').value.trim();if(!c)return say('pErr','Primero escribe o guarda el código.','bad');
   const n=Math.min(60,parseInt(prompt('¿Cuántas etiquetas imprimir?','1'))||0);if(!n)return;
-  $('ticket').innerHTML=Array.from({length:n},()=>`<div class="c et"><b>${esc($('p_nombre').value)}</b><br>${$('bcv').outerHTML}<div><b>${money($('p_precio').value)}</b></div></div><div class="l"></div>`).join('');
-  setTimeout(()=>window.print(),150)};
+  etiquetas(Array(n).fill({nombre:$('p_nombre').value,codigo:c,precio:Number($('p_precio').value)||0,ubicacion:$('p_ubic').value}))};
 const pintaModo=()=>{$('bModo').textContent=ROL()==='principal'?'🔓 Administrador · salir':'🔒 Solo venta · entrar como admin'};
 $('bModo').onclick=()=>{if(ROL()==='principal'){localStorage.setItem('pv_rol','caja');armaNav();pintaModo();ir('venta')}else{$('aPin').value='';say('aErr');$('dA').showModal();$('aPin').focus()}};
 $('aCan').onclick=()=>$('dA').close();$('aPin').onkeydown=e=>{if(e.key==='Enter')$('aOk').click()};
@@ -472,24 +471,26 @@ function detecta(rows){ // encuentra solo la fila de encabezados y qué columna 
   return{h:-1,cols,n:0};
 }
 function etiquetas(l,o){
-  o=o||{n:1,t:'80',d:true,p:true,u:false,...JSON.parse(localStorage.getItem('pv_et')||'{}')};
-  const ch=o.t==='50x25',old=document.getElementById('pgst');old&&old.remove();
+  o=o||{n:1,t:'38x26',d:true,p:true,u:false,...JSON.parse(localStorage.getItem('pv_et2')||'{}')};
+  const dim={'38x26':[38,26],'50x25':[50,25]}[o.t],ch=!!dim,old=document.getElementById('pgst');old&&old.remove();
   const st=document.createElement('style');st.id='pgst';
-  st.textContent=`@media print{@page{size:${ch?'50mm 25mm':(o.t==='58'?'58mm':'80mm')+' auto'};margin:0}#ticket{width:${ch?'48mm':o.t==='58'?'52mm':'72mm'}!important}${ch?'#ticket .et{height:24mm;overflow:hidden;page-break-after:always;padding:0;font-size:9px}':''}}`;
+  st.textContent=`@media print{@page{size:${ch?dim[0]+'mm '+dim[1]+'mm':(o.t==='58'?'58mm':'80mm')+' auto'};margin:0}#ticket{width:${ch?dim[0]+'mm':o.t==='58'?'52mm':'72mm'}!important;${ch?'margin:0!important;padding:0!important;':''}}`+
+  (ch?`#ticket .et{width:${dim[0]}mm;height:${dim[1]}mm;box-sizing:border-box;padding:.8mm 1mm;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column;align-items:center;justify-content:center;font:7px/1.1 Arial,sans-serif}#ticket .et:last-child{page-break-after:auto;break-after:auto}#ticket .et .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;width:100%;font-size:7px}#ticket .et svg{width:100%;max-height:${dim[1]*.5}mm}#ticket .et .pr{font-size:9px;font-weight:700}`:'')+'}';
   document.head.appendChild(st);
-  $('ticket').innerHTML=l.slice(0,3000).map(p=>`<div class="c et">${o.d?`<b>${esc(p.nombre)}</b><br>`:''}${o.u&&p.ubicacion?`📍 ${esc(p.ubicacion)}<br>`:''}<svg class="jb" data-c="${esc(p.codigo)}"></svg>${o.p&&p.precio>0?`<div><b>${money(p.precio)}</b></div>`:''}</div>${ch?'':'<div class="l"></div>'}`).join('');
-  $('ticket').querySelectorAll('.jb').forEach(s=>{try{JsBarcode(s,s.dataset.c,{format:'CODE128',height:ch?24:44,fontSize:ch?9:13,margin:2,width:ch?1:2})}catch(e){}});
+  $('ticket').innerHTML=l.slice(0,3000).map(p=>`<div class="c et">${o.d?`<b class="nm">${esc(p.nombre)}</b>`:''}${o.u&&p.ubicacion?`<div>📍 ${esc(p.ubicacion)}</div>`:''}<svg class="jb" data-c="${esc(p.codigo)}"></svg>${o.p&&p.precio>0?`<div class="pr">${money(p.precio)}</div>`:''}</div>${ch?'':'<div class="l"></div>'}`).join('');
+  $('ticket').querySelectorAll('.jb').forEach(s=>{try{JsBarcode(s,s.dataset.c,{format:'CODE128',height:ch?30:44,fontSize:ch?9:13,margin:ch?4:2,width:ch?1:2,textMargin:1});
+    if(ch){const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));if(w&&h){s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.removeAttribute('width');s.removeAttribute('height')}}}catch(e){}});
   addEventListener('afterprint',()=>{const x=document.getElementById('pgst');x&&x.remove()},{once:true});
   setTimeout(()=>window.print(),200);
 }
 $('bImp').onclick=()=>$('fx').click();
 let eLista=[];
 $('bEtis').onclick=()=>{eLista=selE.size?[...selE.values()]:lista.slice();if(!eLista.length)return say('cMsg','No hay piezas. Marca con la casilla las que quieras imprimir.','bad');
-  const o=JSON.parse(localStorage.getItem('pv_et')||'{}');$('e_n').value=o.n||1;$('e_t').value=o.t||'80';$('e_d').checked=o.d!==false;$('e_p').checked=o.p!==false;$('e_u').checked=!!o.u;
+  const o=JSON.parse(localStorage.getItem('pv_et2')||'{}');$('e_n').value=o.n||1;$('e_t').value=o.t||'38x26';$('e_d').checked=o.d!==false;$('e_p').checked=o.p!==false;$('e_u').checked=!!o.u;
   $('eTxt').textContent=`${eLista.length} pieza(s) ${selE.size?'marcada(s)':'en pantalla'}.`;$('dE').showModal()};
 $('eCan').onclick=()=>$('dE').close();
 $('eOk').onclick=()=>{const o={n:Math.max(1,Math.min(100,+$('e_n').value||1)),t:$('e_t').value,d:$('e_d').checked,p:$('e_p').checked,u:$('e_u').checked};
-  localStorage.setItem('pv_et',JSON.stringify(o));$('dE').close();etiquetas(eLista.flatMap(p=>Array(o.n).fill(p)),o)};
+  localStorage.setItem('pv_et2',JSON.stringify(o));$('dE').close();etiquetas(eLista.flatMap(p=>Array(o.n).fill(p)),o)};
 $('tabla').addEventListener('change',e=>{const t=e.target;
   if(t.id==='eAll'){lista.forEach(p=>t.checked?selE.set(p.id,p):selE.delete(p.id));$$('.esel').forEach(c=>c.checked=t.checked)}
   else if(t.classList.contains('esel')){const p=lista.find(x=>String(x.id)===t.dataset.id);if(p)t.checked?selE.set(p.id,p):selE.delete(p.id)}else return;updE()});
