@@ -171,7 +171,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
-<dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
+<dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label>Giro de la etiqueta<select id="e_g"><option value="0">Normal</option><option value="90">Girar 90°</option><option value="270">Girar 270°</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
 <dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
 <div id="ticket"></div>
@@ -471,25 +471,30 @@ function detecta(rows){ // encuentra solo la fila de encabezados y qué columna 
   return{h:-1,cols,n:0};
 }
 function etiquetas(l,o){
-  o=o||{n:1,t:'38x26',d:true,p:true,u:false,...JSON.parse(localStorage.getItem('pv_et2')||'{}')};
-  const dim={'38x26':[38,26],'50x25':[50,25]}[o.t],ch=!!dim,old=document.getElementById('pgst');old&&old.remove();
+  o=o||{n:1,t:'38x26',d:true,p:true,u:false,g:0,...JSON.parse(localStorage.getItem('pv_et2')||'{}')};
+  const dim={'38x26':[38,26],'50x25':[50,25]}[o.t],ch=!!dim,g=ch?(+o.g||0):0,old=document.getElementById('pgst');old&&old.remove();
+  const pw=ch?(g?dim[1]:dim[0]):0,ph=ch?(g?dim[0]:dim[1]):0;
   const st=document.createElement('style');st.id='pgst';
-  st.textContent=`@media print{@page{size:${ch?dim[0]+'mm '+dim[1]+'mm':(o.t==='58'?'58mm':'80mm')+' auto'};margin:0}#ticket{width:${ch?dim[0]+'mm':o.t==='58'?'52mm':'72mm'}!important;${ch?'margin:0!important;padding:0!important;':''}}`+
-  (ch?`#ticket .et{width:${dim[0]}mm;height:${dim[1]}mm;box-sizing:border-box;padding:.8mm 1mm;overflow:hidden;page-break-after:always;break-after:page;display:flex;flex-direction:column;align-items:center;justify-content:center;font:7px/1.1 Arial,sans-serif}#ticket .et:last-child{page-break-after:auto;break-after:auto}#ticket .et .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;width:100%;font-size:7px}#ticket .et svg{width:100%;max-height:${dim[1]*.5}mm}#ticket .et .pr{font-size:9px;font-weight:700}`:'')+'}';
+  st.textContent=`@page{size:${ch?pw+'mm '+ph+'mm':(o.t==='58'?'58mm':'80mm')+' auto'};margin:0}@media print{#ticket{width:${ch?pw+'mm':o.t==='58'?'52mm':'72mm'}!important;${ch?'margin:0!important;padding:0!important;':''}}`+
+  (ch?`#ticket .et{width:${dim[0]}mm;height:${dim[1]}mm;box-sizing:border-box;padding:.8mm 1mm;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font:7px/1.1 Arial,sans-serif}#ticket .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;width:100%;font-size:7px}#ticket .et svg{width:100%;max-height:${dim[1]*.5}mm}#ticket .pr{font-size:9px;font-weight:700}`+
+    (g?`#ticket .pg{width:${pw}mm;height:${ph}mm;position:relative;overflow:hidden;page-break-after:always;break-after:page}#ticket .pg:last-child{page-break-after:auto;break-after:auto}#ticket .pg .et{position:absolute;transform-origin:0 0;${g===90?`left:${pw}mm;top:0;transform:rotate(90deg)`:`left:0;top:${ph}mm;transform:rotate(-90deg)`}}`
+      :`#ticket .et{page-break-after:always;break-after:page}#ticket .et:last-child{page-break-after:auto;break-after:auto}`):'')+'}';
   document.head.appendChild(st);
-  $('ticket').innerHTML=l.slice(0,3000).map(p=>`<div class="c et">${o.d?`<b class="nm">${esc(p.nombre)}</b>`:''}${o.u&&p.ubicacion?`<div>📍 ${esc(p.ubicacion)}</div>`:''}<svg class="jb" data-c="${esc(p.codigo)}"></svg>${o.p&&p.precio>0?`<div class="pr">${money(p.precio)}</div>`:''}</div>${ch?'':'<div class="l"></div>'}`).join('');
+  $('ticket').innerHTML=l.slice(0,3000).map(p=>{const e=`<div class="c et">${o.d?`<b class="nm">${esc(p.nombre)}</b>`:''}${o.u&&p.ubicacion?`<div>📍 ${esc(p.ubicacion)}</div>`:''}<svg class="jb" data-c="${esc(p.codigo)}"></svg>${o.p&&p.precio>0?`<div class="pr">${money(p.precio)}</div>`:''}</div>`;
+    return g?`<div class="pg">${e}</div>`:e+(ch?'':'<div class="l"></div>')}).join('');
   $('ticket').querySelectorAll('.jb').forEach(s=>{try{JsBarcode(s,s.dataset.c,{format:'CODE128',height:ch?30:44,fontSize:ch?9:13,margin:ch?4:2,width:ch?1:2,textMargin:1});
     if(ch){const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));if(w&&h){s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.removeAttribute('width');s.removeAttribute('height')}}}catch(e){}});
-  addEventListener('afterprint',()=>{const x=document.getElementById('pgst');x&&x.remove()},{once:true});
+  const t0=document.title;document.title=' ';
+  addEventListener('afterprint',()=>{const x=document.getElementById('pgst');x&&x.remove();document.title=t0},{once:true});
   setTimeout(()=>window.print(),200);
 }
 $('bImp').onclick=()=>$('fx').click();
 let eLista=[];
 $('bEtis').onclick=()=>{eLista=selE.size?[...selE.values()]:lista.slice();if(!eLista.length)return say('cMsg','No hay piezas. Marca con la casilla las que quieras imprimir.','bad');
-  const o=JSON.parse(localStorage.getItem('pv_et2')||'{}');$('e_n').value=o.n||1;$('e_t').value=o.t||'38x26';$('e_d').checked=o.d!==false;$('e_p').checked=o.p!==false;$('e_u').checked=!!o.u;
+  const o=JSON.parse(localStorage.getItem('pv_et2')||'{}');$('e_n').value=o.n||1;$('e_t').value=o.t||'38x26';$('e_g').value=String(o.g||0);$('e_d').checked=o.d!==false;$('e_p').checked=o.p!==false;$('e_u').checked=!!o.u;
   $('eTxt').textContent=`${eLista.length} pieza(s) ${selE.size?'marcada(s)':'en pantalla'}.`;$('dE').showModal()};
 $('eCan').onclick=()=>$('dE').close();
-$('eOk').onclick=()=>{const o={n:Math.max(1,Math.min(100,+$('e_n').value||1)),t:$('e_t').value,d:$('e_d').checked,p:$('e_p').checked,u:$('e_u').checked};
+$('eOk').onclick=()=>{const o={n:Math.max(1,Math.min(100,+$('e_n').value||1)),t:$('e_t').value,d:$('e_d').checked,p:$('e_p').checked,u:$('e_u').checked,g:+$('e_g').value};
   localStorage.setItem('pv_et2',JSON.stringify(o));$('dE').close();etiquetas(eLista.flatMap(p=>Array(o.n).fill(p)),o)};
 $('tabla').addEventListener('change',e=>{const t=e.target;
   if(t.id==='eAll'){lista.forEach(p=>t.checked?selE.set(p.id,p):selE.delete(p.id));$$('.esel').forEach(c=>c.checked=t.checked)}
