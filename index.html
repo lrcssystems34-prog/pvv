@@ -85,7 +85,19 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #4f46e51f}
 .scan input{box-shadow:0 8px 24px #4f46e51f}
 th{background:#f8fafc}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
 header h1{letter-spacing:.3px;font-size:19px}
-.th{float:left;width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:10px}.sinp{color:#dc2626;font-weight:700}.auto{background:#fde047;border-radius:6px;padding:1px 6px;color:#422006}tr.rojo td{background:#fef2f2}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.fc{background:#fff;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;box-shadow:0 4px 20px #0f172a14;border-top:6px solid var(--c,#4f46e5);transition:.15s;display:flex;flex-direction:column;gap:4px;align-items:center}.fc:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0f172a26}.fc .fi{font-size:46px;line-height:1.1}.fc small{color:var(--mut)}.fc.nuevo{border:2px dashed #94a3b8;background:transparent;box-shadow:none;color:#64748b;justify-content:center}.pick{display:flex;flex-wrap:wrap;gap:6px}.pk{padding:6px 10px;font-size:18px}.pk.on{outline:3px solid #4f46e5}.cc{width:30px;height:30px;border-radius:50%;padding:0}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .act{background:#eef2ff}
+.th{float:left;width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:10px}.sinp{color:#dc2626;font-weight:700}.auto{background:#fde047;border-radius:6px;padding:1px 6px;color:#422006}tr.rojo td{background:#fef2f2}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.fc{background:#fff;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;box-shadow:0 4px 20px #0f172a14;border-top:6px solid var(--c,#4f46e5);transition:.15s;display:flex;flex-direction:column;gap:4px;align-items:center}.fc:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0f172a26}.fc .fi{font-size:46px;line-height:1.1}.fc small{color:var(--mut)}.fc.nuevo{border:2px dashed #94a3b8;background:transparent;box-shadow:none;color:#64748b;justify-content:center}.pick{display:flex;flex-wrap:wrap;gap:6px}.pk{padding:6px 10px;font-size:18px}.pk.on{outline:3px solid #4f46e5}.cc{width:30px;height:30px;border-radius:50%;padding:0}
+.fc[hidden]{display:none}.fc{background:linear-gradient(180deg,#fff,#f1f5f9)}.fc b{font-size:16px}.fc.nuevo{color:var(--pri);border-color:var(--pri);background:#eef2ff}.fc.nuevo:hover{background:#e0e7ff}
+button.big{font-size:16px;padding:12px 22px;box-shadow:0 8px 22px #4f46e555}
+.titulo{margin:2px 0 16px}.titulo h2{margin:0;font-size:28px}.titulo p{margin:4px 0 12px;color:var(--mut)}.titulo input{max-width:340px}
+.saludo{font-size:15px;color:var(--mut);margin:0 0 10px;text-transform:capitalize}
+nav button.on{background:#312e81;box-shadow:0 4px 14px #4f46e566}
+.sync{background:#1e293b;padding:5px 12px;border-radius:20px}
+.chip:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0f172a1c}
+::selection{background:#c7d2fe}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c7d2fe;border-radius:10px}
+tbody tr{transition:.12s}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 22px;border-radius:14px;box-shadow:0 10px 30px #0f172a66;z-index:99;animation:ti .25s;max-width:90vw}
+.toast.out{opacity:0;transition:.4s}@keyframes ti{from{opacity:0;transform:translate(-50%,12px)}}
+#bAyuda{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;padding:0;font-size:24px;z-index:20;box-shadow:0 8px 24px #4f46e566}#bAyuda[hidden]{display:none}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .act{background:#eef2ff}
 #ticket{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#ticket){display:none!important}
 #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;color:#000;font:12px/1.3 Consolas,monospace}
@@ -107,7 +119,7 @@ header h1{letter-spacing:.3px;font-size:19px}
   <nav id="nav"></nav>
 </header><div class="haz"></div>
 <main>
-  <section id="v-venta">
+  <section id="v-venta"><div id="saludo" class="saludo"></div>
     <div class="chips"><div class="chip">🧾 Ventas hoy<b id="stV">–</b></div><div class="chip c2">💰 Total hoy<b id="stT">–</b></div><div class="chip c3" id="chB" style="cursor:pointer" title="Ver piezas por surtir">⚠️ Piezas por surtir<b id="stB">–</b></div></div>
     <div class="grid">
       <div>
@@ -125,9 +137,9 @@ header h1{letter-spacing:.3px;font-size:19px}
   </section>
 
   <section id="v-catalogo" hidden>
-    <div class="row"><input id="cq" placeholder="Escanea o busca en todo el catálogo"><button id="bNuevaC">＋ Nueva carpeta</button><button class="s" id="bImp">Importar Excel</button><button class="s" id="bExp">Exportar todo</button><input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden><select id="cSec" hidden></select></div>
+    <div class="row"><input id="cq" placeholder="Escanea o busca en todo el catálogo"><button id="bNuevaC" class="big">📁 Crear carpeta</button><button class="s" id="bImp">Importar Excel</button><button class="s" id="bExp">Exportar todo</button><input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden><select id="cSec" hidden></select></div>
     <div id="cMsg" class="msg"></div>
-    <div id="carpetas" class="fgrid"></div>
+    <div id="cTit" class="titulo"><h2>Tus carpetas</h2><p>Ordena tus piezas como quieras. Abre una carpeta para importar tu Excel, exportarlo o agregar piezas.</p><input id="fq" placeholder="Buscar una carpeta…"></div><div id="carpetas" class="fgrid"></div>
     <div id="lista" hidden>
       <div class="row" style="align-items:center"><button class="s" id="bAtras">‹ Carpetas</button><b id="cNom" style="font-size:20px;flex:1;min-width:160px"></b>
         <button id="bNuevo">＋ Nueva pieza</button><button class="s" id="bExpC">Exportar esta carpeta</button><button class="s" id="bEtis">Etiquetas</button><button class="s" id="bMover" hidden>Mover a…</button>
@@ -180,12 +192,14 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
+<dialog id="dH"><h2>Ayuda rápida</h2><div style="padding:6px 20px 18px;max-height:70vh;overflow:auto"><p><b>🛒 Vender:</b> escanea el código o escribe lo que busques (nombre, marca, vehículo, clave, ubicación). Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas.</p><p><b>🔴 Rojo</b> = pieza sin precio: se puede cobrar, escribe el precio y queda guardado. <b>🟡 Amarillo</b> = código creado automáticamente.</p><p><b>📁 Carpetas:</b> en Catálogo pulsa <b>Crear carpeta</b>, ábrela e importa tu Excel ahí. Puedes exportar, mover y borrar piezas (pide contraseña).</p><p><b>🖨️ Impresoras:</b> el icono <i>Punto de Venta</i> imprime directo; <i>Elegir impresora</i> sirve para etiquetas.</p><table><tr><th>Tecla</th><th>Qué hace</th></tr><tr><td><b>F2</b></td><td>Cobrar</td></tr><tr><td><b>F4</b></td><td>Ir al buscador</td></tr><tr><td><b>Esc</b></td><td>Cerrar la lista o limpiar la búsqueda</td></tr><tr><td><b>Enter</b></td><td>Agregar la pieza elegida</td></tr></table><div class="acc" style="margin-top:14px"><button id="hCerrar">Entendido</button></div></div></dialog>
 <dialog id="dN"><h2 id="nT">Nueva carpeta</h2><div class="f"><label class="w">Nombre<input id="n_nom" placeholder="Ej. Capós, Faros, Otras piezas"></label><div class="w"><small class="mut">Icono</small><div id="n_ic" class="pick"></div></div><div class="w"><small class="mut">Color</small><div id="n_co" class="pick"></div></div><div id="nErr" class="msg bad w"></div><div class="acc"><button class="s" id="nCan">Cancelar</button><button id="nOk">Crear carpeta</button></div></div></dialog>
 <dialog id="dM"><h2>Mover a carpeta</h2><div class="f"><div class="w mut" id="mTxt"></div><label class="w">Carpeta<select id="m_c"></select></label><div id="mErr" class="msg bad w"></div><div class="acc"><button class="s" id="mCan">Cancelar</button><button id="mOk">Mover</button></div></div></dialog>
 <dialog id="dX"><h2>Confirmar con contraseña</h2><div class="f"><div class="w" id="xTxt"></div><input class="w" type="password" id="xPin" placeholder="Contraseña de administrador"><label class="w" id="xChkL" style="flex-direction:row;gap:8px;align-items:center" hidden><input type="checkbox" id="xChk" style="width:auto"><span id="xChkT"></span></label><div id="xErr" class="msg bad w"></div><div class="acc"><button class="s" id="xCan">Cancelar</button><button class="d" id="xOk">Borrar</button></div></div></dialog>
 <dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label>Giro de la etiqueta<select id="e_g"><option value="0">Normal</option><option value="90">Girar 90°</option><option value="270">Girar 270°</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
 <dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
+<button id="bAyuda" hidden title="Ayuda">?</button>
 <div id="ticket"></div>
 
 <script>
@@ -197,7 +211,8 @@ const $$=(s)=>[...document.querySelectorAll(s)];
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2=n=>Math.round(n*100)/100;
-const say=(id,t,c)=>{$(id).textContent=t||'';$(id).className='msg '+(c||'')};
+const say=(id,t,c)=>{$(id).textContent=t||'';$(id).className='msg '+(c||'');if(t&&c==='ok')toast(t)};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent='✓ '+t;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3100)}
 const DEF={nombre:"REFACCIONARIA LOS PEPE'S SEPULVEDA",dueno:'JOSE SEPULVEDA RODRIGUEZ',direccion:'GRAL. ISMAEL LARES 103-A\nFRACC. ARBOLEDA C.P. 34114',rfc:'SERJ 541115-IR8',pie:'¡Gracias por su compra!'};
 let CFG={...DEF},vista='venta',carrito=[],desc=0,t1,t2;
 const ROL=()=>localStorage.getItem('pv_rol')||'caja';
@@ -241,7 +256,7 @@ async function iniciar(){
   const {data}=await db.from('pv_config').select('*');
   (data||[]).forEach(r=>CFG[r.k]=r.v);
   $('hNombre').textContent=CFG.nombre.replace(/\b\w/g,c=>c).slice(0,40);
-  armaNav();pintaModo();pintaCarrito();cargaStats();cargaFrec();foco();
+  armaNav();pintaModo();$('bAyuda').hidden=false;{const h=new Date().getHours();$('saludo').textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+' 👋 · '+new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})}pintaCarrito();cargaStats();cargaFrec();foco();
   db.channel('pv').on('postgres_changes',{event:'*',schema:'public',table:'pv_productos'},()=>{
       clearTimeout(t2);t2=setTimeout(()=>{if(vista==='catalogo')cargaCat();cargaStats();refrescaCarrito()},300)})
     .on('postgres_changes',{event:'*',schema:'public',table:'pv_ventas'},()=>{cargaStats();if(vista==='historial')cargaHisto()})
@@ -360,7 +375,7 @@ const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${se
   $('bMover').hidden=!selE.size;$('bMover').textContent=`Mover a… (${selE.size})`;const k=curC!==null&&curC!=='*';
   $('bRen').hidden=!(k&&curC!=='');$('bBorraSec').hidden=!k;$('bBorraSec').textContent=curC===''?'Borrar piezas sin carpeta':'Borrar carpeta'};
 function pintaCat(){
-  $('tabla').innerHTML=!lista.length?'<div class="vacio">Sin resultados. Escanea un código nuevo para registrarlo o importa tu Excel.</div>':
+  $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill">📂</div>'+(curC&&curC!=='*'&&!$('cq').value.trim()?'Esta carpeta está vacía.<br><small>Importa tu Excel con el botón de arriba o crea una pieza nueva.</small>':'Sin resultados.<br><small>Escanea un código nuevo para registrarlo o importa tu Excel.</small>')+'</div>':
   '<table><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Descripción</th><th>Clave</th><th>Código</th><th>Ubicación</th><th class="n">P. público</th><th class="n">Costo</th><th class="n">C. nuevo</th><th class="n">Exist.</th><th></th></tr></thead><tbody>'+
   lista.map(p=>`<tr class="${p.precio>0?'':'rojo'}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+esc(p.marca)+(p.sector?' · <b>'+esc(p.sector)+'</b>':'')+'</small>':''}</td><td>${esc(p.clave)}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td>${esc(p.ubicacion)}</td>
   <td class="n ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td><td class="n">${money(p.costo)}</td><td class="n">${money(p.costo_nuevo)}</td><td class="n">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
@@ -464,13 +479,13 @@ async function cargaSectores(){const {data}=await db.rpc('pv_carpetas_resumen');
   $('dlSec').innerHTML=CARP.filter(c=>c.nombre).map(c=>`<option value="${esc(c.nombre)}">`).join('');pintaCarpetas();updE()}
 function pintaCarpetas(){$('carpetas').innerHTML=(CARP.length?'':'<div class="mut" style="grid-column:1/-1">Aún no tienes carpetas. Crea una (por ejemplo Capós, Faros u Otras piezas) y dentro importa tu Excel.</div>')+
   CARP.map(c=>`<div class="fc" data-n="${esc(c.nombre)}" style="--c:${c.color}"><div class="fi">${esc(c.icono)}</div><b>${c.nombre?esc(c.nombre):'Sin carpeta'}</b><small>${c.n} pieza${c.n==1?'':'s'}${c.sin_precio>0?` · <span class="sinp">${c.sin_precio} sin precio</span>`:''}</small></div>`).join('')+
-  '<div class="fc nuevo" id="fcNueva"><div class="fi">＋</div><b>Nueva carpeta</b></div>'}
-function uiCar(){const k=curC&&curC!=='*';$('bNuevaC').hidden=curC!==null;$('bImp').textContent=k?'Importar Excel a esta carpeta':'Importar Excel';$('bExp').hidden=curC!==null&&curC!=='*'?false:false}
+  '<div class="fc nuevo" id="fcNueva"><div class="fi">📁</div><b>Crear carpeta</b><small>Pulsa aquí</small></div>'}
+function uiCar(){const k=curC&&curC!=='*';$('bImp').textContent=k?'Importar Excel a esta carpeta':'Importar Excel';$('bExp').hidden=curC!==null&&curC!=='*'?false:false}
 function mostrarLista(n){curC=n;const c=CARP.find(x=>x.nombre===n);
   $('cNom').textContent=n==='*'?'Resultados en todas las carpetas':n===''?'🗂️ Sin carpeta':`${c?c.icono:'📁'} ${n}`;
-  $('carpetas').hidden=true;$('lista').hidden=false;uiCar();updE()}
+  $('carpetas').hidden=true;$('cTit').hidden=true;$('lista').hidden=false;uiCar();updE()}
 function abreCarpeta(n){mostrarLista(n);cargaCat()}
-function volver(){curC=null;$('lista').hidden=true;$('carpetas').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
+function volver(){curC=null;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
 $('carpetas').onclick=e=>{const f=e.target.closest('.fc');if(!f)return;if(f.id==='fcNueva')return abreDlgCarpeta(null);abreCarpeta(f.getAttribute('data-n'))};
 $('bAtras').onclick=volver;
 function pintaPick(){$('n_ic').innerHTML=ICONOS.map(i=>`<button type="button" class="s pk${i===nIc?' on':''}" data-v="${i}">${i}</button>`).join('');
@@ -507,6 +522,8 @@ $('bBorraSec').onclick=()=>{const n=curC,c=CARP.find(x=>x.nombre===n),cnt=c?c.n:
   pideClave(`Se borrará la carpeta "${n}" (${cnt} pieza${cnt==1?'':'s'}).`,async(k,todo)=>{
     const {data,error}=await db.rpc('pv_borrar_carpeta',{nom:n,con_piezas:todo,clave:k});if(error)return error.message;
     volver();say('cMsg',todo?`Carpeta borrada junto con ${data} pieza(s).`:'Carpeta borrada. Sus piezas quedaron sin carpeta.','ok');return''},'Borrar también las piezas de esta carpeta')};
+$('bAyuda').onclick=()=>$('dH').showModal();$('hCerrar').onclick=()=>$('dH').close();
+$('fq').oninput=()=>{const q=sn($('fq').value);$$('#carpetas .fc[data-n]').forEach(f=>f.hidden=!sn(f.dataset.n||'sin carpeta').includes(q))};
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
