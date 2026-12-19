@@ -85,7 +85,7 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px #4f46e51f}
 .scan input{box-shadow:0 8px 24px #4f46e51f}
 th{background:#f8fafc}th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
 header h1{letter-spacing:.3px;font-size:19px}
-.th{float:left;width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:10px}.sinp{color:#dc2626;font-weight:700}.auto{background:#fde047;border-radius:6px;padding:1px 6px;color:#422006}tr.rojo td{background:#fef2f2}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .act{background:#eef2ff}
+.th{float:left;width:38px;height:38px;border-radius:12px;object-fit:cover;margin-right:10px}.sinp{color:#dc2626;font-weight:700}.auto{background:#fde047;border-radius:6px;padding:1px 6px;color:#422006}tr.rojo td{background:#fef2f2}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.fc{background:#fff;border-radius:18px;padding:20px 12px;text-align:center;cursor:pointer;box-shadow:0 4px 20px #0f172a14;border-top:6px solid var(--c,#4f46e5);transition:.15s;display:flex;flex-direction:column;gap:4px;align-items:center}.fc:hover{transform:translateY(-3px);box-shadow:0 10px 28px #0f172a26}.fc .fi{font-size:46px;line-height:1.1}.fc small{color:var(--mut)}.fc.nuevo{border:2px dashed #94a3b8;background:transparent;box-shadow:none;color:#64748b;justify-content:center}.pick{display:flex;flex-wrap:wrap;gap:6px}.pk{padding:6px 10px;font-size:18px}.pk.on{outline:3px solid #4f46e5}.cc{width:30px;height:30px;border-radius:50%;padding:0}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .act{background:#eef2ff}
 #ticket{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#ticket){display:none!important}
 #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;color:#000;font:12px/1.3 Consolas,monospace}
@@ -125,10 +125,18 @@ header h1{letter-spacing:.3px;font-size:19px}
   </section>
 
   <section id="v-catalogo" hidden>
-    <div class="row"><input id="cq" placeholder="Escanea o busca en el catálogo"><select id="cSec" style="width:auto"></select><select id="cFil" style="width:auto"><option value="">Todas</option><option value="sp">Sin precio</option><option value="au">Código automático</option></select><label style="display:flex;align-items:center;gap:6px;width:auto"><input type="checkbox" id="cBajo" style="width:auto">Solo por surtir</label>
-      <button id="bNuevo">Nueva pieza</button><button class="s" id="bImp">Importar Excel</button><button class="s" id="bExp">Exportar</button><button class="s" id="bEtis">Etiquetas</button><button class="d" id="bBorraSelP" hidden>Borrar seleccionadas</button><button class="d" id="bBorraSec" hidden>Borrar todo este sector</button>
-      <input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden></div>
-    <div class="mut" style="margin:-4px 0 8px;font-size:13px">Rojo = sin precio (se puede cobrar y el precio queda guardado) · <span class="auto">Amarillo</span> = código creado automáticamente</div><div id="cMsg" class="msg"></div><div class="card" id="tabla"></div>
+    <div class="row"><input id="cq" placeholder="Escanea o busca en todo el catálogo"><button id="bNuevaC">＋ Nueva carpeta</button><button class="s" id="bImp">Importar Excel</button><button class="s" id="bExp">Exportar todo</button><input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden><select id="cSec" hidden></select></div>
+    <div id="cMsg" class="msg"></div>
+    <div id="carpetas" class="fgrid"></div>
+    <div id="lista" hidden>
+      <div class="row" style="align-items:center"><button class="s" id="bAtras">‹ Carpetas</button><b id="cNom" style="font-size:20px;flex:1;min-width:160px"></b>
+        <button id="bNuevo">＋ Nueva pieza</button><button class="s" id="bExpC">Exportar esta carpeta</button><button class="s" id="bEtis">Etiquetas</button><button class="s" id="bMover" hidden>Mover a…</button>
+        <button class="d" id="bBorraSelP" hidden>Borrar seleccionadas</button><button class="s" id="bRen" hidden>Editar carpeta</button><button class="d" id="bBorraSec" hidden>Borrar carpeta</button></div>
+      <div class="row" style="align-items:center"><select id="cFil" style="width:auto"><option value="">Todas</option><option value="sp">Sin precio</option><option value="au">Código automático</option></select>
+        <label style="display:flex;align-items:center;gap:6px;width:auto"><input type="checkbox" id="cBajo" style="width:auto">Solo por surtir</label></div>
+      <div class="mut" style="margin:-4px 0 8px;font-size:13px">Rojo = sin precio (se puede cobrar y el precio queda guardado) · <span class="auto">Amarillo</span> = código creado automáticamente</div>
+      <div class="card" id="tabla"></div>
+    </div>
   </section>
 
   <section id="v-historial" hidden>
@@ -150,7 +158,8 @@ header h1{letter-spacing:.3px;font-size:19px}
 <details><summary><b>Etiquetas de código de barras</b></summary><p>En el Catálogo marca con la casilla las piezas que quieras (la casilla de arriba marca todas las de la pantalla) y pulsa <b>Etiquetas</b>. Elige cuántas copias de cada una, el tamaño (etiqueta 38×26 mm, rollo 80 mm o 58 mm) y qué mostrar.</p></details>
 <details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Las opciones de esta sección (ticket automático, copias, sonido) valen solo para esta computadora.</p></details>
 <details><summary><b>Administrador y cajas</b></summary><p>Cada PC arranca en <b>Solo venta</b>. El botón de arriba pide la contraseña para pasar a Administrador (catálogo, Excel, ajustes, cancelar ventas). Borrar piezas y borrar ventas canceladas siempre pide contraseña. Ponle nombre a cada caja arriba, para saber de cuál salió cada venta.</p></details>
-<details><summary><b>Sectores y borrar piezas</b></summary><p>Cada pieza puede tener un <b>Sector</b> (por ejemplo Frenos, Eléctrico, Tornillería). Al importar un Excel te pregunta a qué sector van; si lo dejas vacío usa la columna Sector del Excel. En Catálogo filtra por sector con el primer menú. Para borrar: marca piezas con la casilla y pulsa <b>Borrar seleccionadas</b>, o elige un sector y pulsa <b>Borrar todo este sector</b>. También hay <b>Sin sector</b> para limpiar lo que no tiene. Siempre pide la contraseña de administrador y no se puede deshacer.</p></details><details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
+<details><summary><b>Carpetas</b></summary><p>En <b>Catálogo</b> tus piezas viven en <b>carpetas</b> (cuadritos) que tú nombras: Capós, Faros, Otras piezas… Pulsa <b>＋ Nueva carpeta</b>, escribe el nombre y elige icono y color. Abre una carpeta y ahí usa <b>Importar Excel a esta carpeta</b> (todo el Excel entra en ella), <b>Exportar esta carpeta</b> para bajar solo esas piezas, o <b>＋ Nueva pieza</b>. Marca piezas con la casilla para <b>moverlas a otra carpeta</b>, imprimir etiquetas o borrarlas. <b>Editar carpeta</b> cambia nombre, icono y color. Escribir en el buscador busca en todas las carpetas. Borrar piezas o una carpeta siempre pide la contraseña de administrador y no se puede deshacer.</p></details>
+<details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
 
   </section>
 </main>
@@ -158,7 +167,7 @@ header h1{letter-spacing:.3px;font-size:19px}
 
 <dialog id="dP"><h2 id="dPt">Pieza</h2><div class="f">
   <input type="hidden" id="p_id">
-  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave (YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Sector<input id="p_sector" list="dlSec" placeholder="Ej. Frenos, Eléctrico"></label><datalist id="dlSec"></datalist>
+  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave (YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist>
   <label class="w">Descripción<input id="p_nombre"></label><label class="w">Compatibilidad<input id="p_compat" placeholder="Ej. Ford F-150 1990-1996"></label>
   <label>Precio público<input id="p_precio" type="number" step="0.01" min="0"></label><label>Costo<input id="p_costo" type="number" step="0.01" min="0"></label><label>Costo nuevo<input id="p_coston" type="number" step="0.01" min="0"></label><label>Existencia<input id="p_exist" type="number" step="1"></label>
   <label>Mínimo (alerta)<input id="p_min" type="number" step="1" min="0"></label><label>Foto<input id="p_foto" type="file" accept="image/*"></label><div class="bc w"><svg id="bcv"></svg></div><div id="pErr" class="msg bad w"></div>
@@ -171,7 +180,9 @@ header h1{letter-spacing:.3px;font-size:19px}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
-<dialog id="dX"><h2>Confirmar con contraseña</h2><div class="f"><div class="w" id="xTxt"></div><input class="w" type="password" id="xPin" placeholder="Contraseña de administrador"><div id="xErr" class="msg bad w"></div><div class="acc"><button class="s" id="xCan">Cancelar</button><button class="d" id="xOk">Borrar</button></div></div></dialog>
+<dialog id="dN"><h2 id="nT">Nueva carpeta</h2><div class="f"><label class="w">Nombre<input id="n_nom" placeholder="Ej. Capós, Faros, Otras piezas"></label><div class="w"><small class="mut">Icono</small><div id="n_ic" class="pick"></div></div><div class="w"><small class="mut">Color</small><div id="n_co" class="pick"></div></div><div id="nErr" class="msg bad w"></div><div class="acc"><button class="s" id="nCan">Cancelar</button><button id="nOk">Crear carpeta</button></div></div></dialog>
+<dialog id="dM"><h2>Mover a carpeta</h2><div class="f"><div class="w mut" id="mTxt"></div><label class="w">Carpeta<select id="m_c"></select></label><div id="mErr" class="msg bad w"></div><div class="acc"><button class="s" id="mCan">Cancelar</button><button id="mOk">Mover</button></div></div></dialog>
+<dialog id="dX"><h2>Confirmar con contraseña</h2><div class="f"><div class="w" id="xTxt"></div><input class="w" type="password" id="xPin" placeholder="Contraseña de administrador"><label class="w" id="xChkL" style="flex-direction:row;gap:8px;align-items:center" hidden><input type="checkbox" id="xChk" style="width:auto"><span id="xChkT"></span></label><div id="xErr" class="msg bad w"></div><div class="acc"><button class="s" id="xCan">Cancelar</button><button class="d" id="xOk">Borrar</button></div></div></dialog>
 <dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label>Giro de la etiqueta<select id="e_g"><option value="0">Normal</option><option value="90">Girar 90°</option><option value="270">Girar 270°</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
 <dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
@@ -219,7 +230,7 @@ $('nav').onclick=e=>{if(e.target.dataset.v)ir(e.target.dataset.v)};
 function ir(v){
   vista=v;['venta','catalogo','historial','config'].forEach(k=>$('v-'+k).hidden=k!==v);
   armaNav();
-  if(v==='catalogo'){cargaCat();cargaSectores()}if(v==='historial')cargaHisto();if(v==='config')pintaCfg();
+  if(v==='catalogo'){curC===null?cargaSectores():cargaCat()}if(v==='historial')cargaHisto();if(v==='config')pintaCfg();
   if(v==='venta'){cargaStats();cargaFrec()}
   foco();
 }
@@ -336,30 +347,33 @@ async function cargaCat(append){
   db.from('pv_productos').select('*',{count:'exact',head:true}).then(({count})=>{if(count!=null)$('cq').placeholder=`Escanea o busca en el catálogo`});
   if(append!==true)off=0;
   const q=limpia($('cq').value);let r=db.from('pv_productos').select('*').order('nombre').order('id').range(off,off+199);
-  r=buscaQ(r,$('cq').value);{const sv=$('cSec').value;if(sv==='__sin')r=r.eq('sector','');else if(sv)r=r.eq('sector',sv)}if($('cFil').value==='sp')r=r.lte('precio',0);if($('cFil').value==='au')r=r.eq('codigo_auto',true);
+  r=buscaQ(r,$('cq').value);if(curC==='')r=r.eq('sector','');else if(curC&&curC!=='*')r=r.eq('sector',curC);if($('cFil').value==='sp')r=r.lte('precio',0);if($('cFil').value==='au')r=r.eq('codigo_auto',true);
   if($('cBajo').checked)r=db.rpc('pv_bajo_stock');
-  const {data}=await r;const d=data||[];mas=!$('cBajo').checked&&d.length===200;
+  const {data}=await r;let d=data||[];if($('cBajo').checked&&curC!==null&&curC!=='*')d=d.filter(p=>p.sector===curC);mas=!$('cBajo').checked&&d.length===200;
   lista=append===true?lista.concat(d):d;pintaCat();
   if(mas)$('tabla').insertAdjacentHTML('beforeend','<div class="vacio"><button class="s" id="bMas">Mostrar más piezas</button></div>');
 }
 const fotoU=p=>p.foto?`${SUPA_URL}/storage/v1/object/public/pv-fotos/${p.foto}`:'';
 const thumb=p=>fotoU(p)?`<img class="th" loading="lazy" src="${fotoU(p)}">`:`<span class="av">${esc((p.nombre||'?')[0])}</span>`;
-const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${selE.size})`:'Etiquetas';$('bBorraSelP').hidden=!selE.size;$('bBorraSelP').textContent=`Borrar seleccionadas (${selE.size})`;{const sv=$('cSec').value;$('bBorraSec').hidden=!sv;$('bBorraSec').textContent=sv==='__sin'?'Borrar piezas sin sector':'Borrar todo este sector'}};
+let curC=null; // null = carpetas · '*' = todo el catálogo · '' = sin carpeta · nombre = esa carpeta
+const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${selE.size})`:'Etiquetas';$('bBorraSelP').hidden=!selE.size;$('bBorraSelP').textContent=`Borrar seleccionadas (${selE.size})`;
+  $('bMover').hidden=!selE.size;$('bMover').textContent=`Mover a… (${selE.size})`;const k=curC!==null&&curC!=='*';
+  $('bRen').hidden=!(k&&curC!=='');$('bBorraSec').hidden=!k;$('bBorraSec').textContent=curC===''?'Borrar piezas sin carpeta':'Borrar carpeta'};
 function pintaCat(){
   $('tabla').innerHTML=!lista.length?'<div class="vacio">Sin resultados. Escanea un código nuevo para registrarlo o importa tu Excel.</div>':
   '<table><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Descripción</th><th>Clave</th><th>Código</th><th>Ubicación</th><th class="n">P. público</th><th class="n">Costo</th><th class="n">C. nuevo</th><th class="n">Exist.</th><th></th></tr></thead><tbody>'+
   lista.map(p=>`<tr class="${p.precio>0?'':'rojo'}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+esc(p.marca)+(p.sector?' · <b>'+esc(p.sector)+'</b>':'')+'</small>':''}</td><td>${esc(p.clave)}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td>${esc(p.ubicacion)}</td>
   <td class="n ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td><td class="n">${money(p.costo)}</td><td class="n">${money(p.costo_nuevo)}</td><td class="n">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
 }
-$('cq').oninput=()=>{clearTimeout(tc);say('cMsg');tc=setTimeout(cargaCat,250)};
+$('cq').oninput=()=>{clearTimeout(tc);say('cMsg');if(curC===null&&$('cq').value.trim())mostrarLista('*');tc=setTimeout(cargaCat,250)};
 $('cBajo').onchange=()=>cargaCat();$('cFil').onchange=()=>cargaCat();$('cSec').onchange=()=>{updE();cargaCat()};$('chB').onclick=()=>{$('cBajo').checked=true;ir('catalogo')};
 $('cq').onkeydown=async e=>{if(e.key!=='Enter')return;clearTimeout(tc);const c=$('cq').value.trim();if(!c)return;
   const p=await porCodigo(c);
   if(p){lista=[p];mas=false;pintaCat();beep(1);abre(p);return}
-  await cargaCat();
+  if(curC===null)mostrarLista('*');await cargaCat();
   if(!lista.length){beep(0);if(/^[0-9A-Za-z-]{4,}$/.test(c)){say('cMsg','Código nuevo. Captura los datos.','bad');abre({codigo:c})}else say('cMsg','No encontré piezas con eso.','bad')}};
 $('tabla').onclick=e=>{if(e.target.id==='bMas'){off+=200;cargaCat(true);return}if(e.target.dataset.e)abre(lista.find(p=>String(p.id)===e.target.dataset.e))};
-$('bNuevo').onclick=()=>abre({});
+$('bNuevo').onclick=()=>abre({sector:curC&&curC!=='*'?curC:''});
 function abre(p){
   say('pErr');$('dPt').textContent=p.id?'Editar pieza':'Nueva pieza';
   const m={id:'id',codigo:'codigo',clave:'clave',ubic:'ubicacion',sector:'sector',costo:'costo',coston:'costo_nuevo',marca:'marca',nombre:'nombre',compat:'compatibilidad',precio:'precio',exist:'existencia',min:'minimo'};
@@ -443,20 +457,56 @@ function imprimeCorte(r,c){const px=document.getElementById('pgst');px&&px.remov
   ${c.top.length?'<div class="l"></div><div><b>Más vendido</b></div>'+c.top.map(t=>`<div>${esc(t.nombre)}</div>`+L(t.cant+' pzas',money(t.imp))).join(''):''}
   <div class="l"></div><div class="c">Impreso: ${new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'})}<br><br>Entrega: ____________<br><br>Recibe: ____________</div>`;
   setTimeout(()=>window.print(),150)}
-let SECT=[],accX=null;
-async function cargaSectores(){const {data}=await db.rpc('pv_sectores');SECT=data||[];const cur=$('cSec').value;
-  $('cSec').innerHTML='<option value="">Todos los sectores</option><option value="__sin">Sin sector</option>'+SECT.map(x=>`<option value="${esc(x.sector)}">${esc(x.sector)} (${x.n})</option>`).join('');
-  $('cSec').value=[...$('cSec').options].some(o=>o.value===cur)?cur:'';$('dlSec').innerHTML=SECT.map(x=>`<option value="${esc(x.sector)}">`).join('');updE()}
-function pideClave(txt,fn){accX=fn;$('xTxt').textContent=txt;$('xPin').value='';say('xErr');$('dX').showModal();$('xPin').focus()}
+let CARP=[],accX=null,nIc='📁',nCo='#4f46e5',nEd=null;
+const ICONOS=['📁','🚗','🔧','⚡','🛞','💡','🔩','🧰','🪟','⚙️','🛢️','🧲','🔋','🚙'],COLORES=['#4f46e5','#0ea5e9','#16a34a','#f59e0b','#dc2626','#9333ea','#0d9488','#64748b'];
+async function cargaSectores(){const {data}=await db.rpc('pv_carpetas_resumen');
+  CARP=(data||[]).sort((a,b)=>(a.nombre===''?1:0)-(b.nombre===''?1:0)||a.nombre.localeCompare(b.nombre,'es'));
+  $('dlSec').innerHTML=CARP.filter(c=>c.nombre).map(c=>`<option value="${esc(c.nombre)}">`).join('');pintaCarpetas();updE()}
+function pintaCarpetas(){$('carpetas').innerHTML=(CARP.length?'':'<div class="mut" style="grid-column:1/-1">Aún no tienes carpetas. Crea una (por ejemplo Capós, Faros u Otras piezas) y dentro importa tu Excel.</div>')+
+  CARP.map(c=>`<div class="fc" data-n="${esc(c.nombre)}" style="--c:${c.color}"><div class="fi">${esc(c.icono)}</div><b>${c.nombre?esc(c.nombre):'Sin carpeta'}</b><small>${c.n} pieza${c.n==1?'':'s'}${c.sin_precio>0?` · <span class="sinp">${c.sin_precio} sin precio</span>`:''}</small></div>`).join('')+
+  '<div class="fc nuevo" id="fcNueva"><div class="fi">＋</div><b>Nueva carpeta</b></div>'}
+function uiCar(){const k=curC&&curC!=='*';$('bNuevaC').hidden=curC!==null;$('bImp').textContent=k?'Importar Excel a esta carpeta':'Importar Excel';$('bExp').hidden=curC!==null&&curC!=='*'?false:false}
+function mostrarLista(n){curC=n;const c=CARP.find(x=>x.nombre===n);
+  $('cNom').textContent=n==='*'?'Resultados en todas las carpetas':n===''?'🗂️ Sin carpeta':`${c?c.icono:'📁'} ${n}`;
+  $('carpetas').hidden=true;$('lista').hidden=false;uiCar();updE()}
+function abreCarpeta(n){mostrarLista(n);cargaCat()}
+function volver(){curC=null;$('lista').hidden=true;$('carpetas').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
+$('carpetas').onclick=e=>{const f=e.target.closest('.fc');if(!f)return;if(f.id==='fcNueva')return abreDlgCarpeta(null);abreCarpeta(f.getAttribute('data-n'))};
+$('bAtras').onclick=volver;
+function pintaPick(){$('n_ic').innerHTML=ICONOS.map(i=>`<button type="button" class="s pk${i===nIc?' on':''}" data-v="${i}">${i}</button>`).join('');
+  $('n_co').innerHTML=COLORES.map(c=>`<button type="button" class="pk cc${c===nCo?' on':''}" data-v="${c}" style="background:${c}"></button>`).join('')}
+function abreDlgCarpeta(ed){nEd=ed;const c=ed!==null?CARP.find(x=>x.nombre===ed):null;nIc=c?c.icono:'📁';nCo=c?c.color:'#4f46e5';
+  $('n_nom').value=ed||'';$('nT').textContent=ed!==null?'Editar carpeta':'Nueva carpeta';$('nOk').textContent=ed!==null?'Guardar':'Crear carpeta';say('nErr');pintaPick();$('dN').showModal();$('n_nom').focus()}
+$('n_ic').onclick=e=>{const b=e.target.closest('[data-v]');if(b){nIc=b.dataset.v;pintaPick()}};
+$('n_co').onclick=e=>{const b=e.target.closest('[data-v]');if(b){nCo=b.dataset.v;pintaPick()}};
+$('nCan').onclick=()=>$('dN').close();$('n_nom').onkeydown=e=>{if(e.key==='Enter')$('nOk').click()};
+$('bNuevaC').onclick=()=>abreDlgCarpeta(null);$('bRen').onclick=()=>abreDlgCarpeta(curC);
+$('nOk').onclick=async()=>{const nom=$('n_nom').value.trim();if(!nom)return say('nErr','Escribe un nombre.','bad');
+  if(nEd===null){const {error}=await db.from('pv_carpetas').insert({nombre:nom,icono:nIc,color:nCo});
+    if(error)return say('nErr',error.code==='23505'?'Ya existe una carpeta con ese nombre.':error.message,'bad')}
+  else{if(nom!==nEd){const {error}=await db.rpc('pv_renombrar_carpeta',{viejo:nEd,nuevo:nom});if(error)return say('nErr',error.message,'bad')}
+    const {error}=await db.from('pv_carpetas').upsert({nombre:nom,icono:nIc,color:nCo},{onConflict:'nombre'});if(error)return say('nErr',error.message,'bad');
+    if(curC===nEd)curC=nom}
+  $('dN').close();await cargaSectores();if(curC!==null){mostrarLista(curC);cargaCat()}};
+$('bMover').onclick=()=>{$('mTxt').textContent=`${selE.size} pieza(s) seleccionada(s).`;
+  $('m_c').innerHTML='<option value="">🗂️ Sin carpeta</option>'+CARP.filter(c=>c.nombre).map(c=>`<option value="${esc(c.nombre)}">${esc(c.icono)} ${esc(c.nombre)}</option>`).join('');say('mErr');$('dM').showModal()};
+$('mCan').onclick=()=>$('dM').close();
+$('mOk').onclick=async()=>{const ids=[...selE.keys()],v=$('m_c').value;
+  for(let i=0;i<ids.length;i+=150){const {error}=await db.from('pv_productos').update({sector:v}).in('id',ids.slice(i,i+150));if(error)return say('mErr',error.message,'bad')}
+  $('dM').close();selE.clear();say('cMsg',`${ids.length} pieza(s) movida(s).`,'ok');cargaCat();cargaSectores()};
+function pideClave(txt,fn,chk){accX=fn;$('xTxt').textContent=txt;$('xPin').value='';say('xErr');$('xChkL').hidden=!chk;$('xChk').checked=false;if(chk)$('xChkT').textContent=chk;$('dX').showModal();$('xPin').focus()}
 $('xCan').onclick=()=>$('dX').close();$('xPin').onkeydown=e=>{if(e.key==='Enter')$('xOk').click()};
-$('xOk').onclick=async()=>{$('xOk').disabled=true;const r=await accX($('xPin').value);$('xOk').disabled=false;if(r)return say('xErr',r,'bad');$('dX').close()};
+$('xOk').onclick=async()=>{$('xOk').disabled=true;const r=await accX($('xPin').value,$('xChk').checked);$('xOk').disabled=false;if(r)return say('xErr',r,'bad');$('dX').close()};
 $('bBorraSelP').onclick=()=>pideClave(`Se borrarán ${selE.size} pieza(s) del catálogo de forma definitiva.`,async k=>{
   const {data,error}=await db.rpc('pv_borrar_productos',{ids:[...selE.keys()],clave:k});if(error)return error.message;
   selE.clear();say('cMsg',`${data} pieza(s) borrada(s).`,'ok');cargaCat();cargaSectores();return''});
-$('bBorraSec').onclick=()=>{const v=$('cSec').value,sc=v==='__sin'?'':v;
-  pideClave(v==='__sin'?'Se borrarán TODAS las piezas que no tienen sector, de forma definitiva.':`Se borrarán TODAS las piezas del sector "${sc}", de forma definitiva.`,async k=>{
-  const {data,error}=await db.rpc('pv_borrar_sector',{sec:sc,clave:k});if(error)return error.message;
-  $('cSec').value='';say('cMsg',`${data} pieza(s) borrada(s).`,'ok');cargaCat();cargaSectores();return''})};
+$('bBorraSec').onclick=()=>{const n=curC,c=CARP.find(x=>x.nombre===n),cnt=c?c.n:0;
+  if(n==='')return pideClave(`Se borrarán TODAS las piezas que no están en ninguna carpeta (${cnt}), de forma definitiva.`,async k=>{
+    const {data,error}=await db.rpc('pv_borrar_sector',{sec:'',clave:k});if(error)return error.message;
+    say('cMsg',`${data} pieza(s) borrada(s).`,'ok');cargaCat();cargaSectores();return''});
+  pideClave(`Se borrará la carpeta "${n}" (${cnt} pieza${cnt==1?'':'s'}).`,async(k,todo)=>{
+    const {data,error}=await db.rpc('pv_borrar_carpeta',{nom:n,con_piezas:todo,clave:k});if(error)return error.message;
+    volver();say('cMsg',todo?`Carpeta borrada junto con ${data} pieza(s).`:'Carpeta borrada. Sus piezas quedaron sin carpeta.','ok');return''},'Borrar también las piezas de esta carpeta')};
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
@@ -466,7 +516,7 @@ const ALIAS={clave:['clave','cve','claveyp','yp'],codigo:['codigo','barras','sku
   nombre:['nombre','descripcion','producto','articulo','pieza','concepto','detalle'],marca:['marca','fabricante'],
   compatibilidad:['compatibilidad','compatible','modelo','vehiculo','aplicacion','unidad'],precio:['precio','preciopublico','precioventa','pventa','publico','pvp','mostrador'],
   costonuevo:['costonuevo','costonvo','nuevocosto','nuevo'],costo:['costo','costoactual','preciocompra','compra'],
-  existencia:['existencia','stock','cantidad','inventario','piezas','cant'],minimo:['minimo','stockminimo','min'],sector:['sector','seccion','categoria','departamento','familia','linea','area']};
+  existencia:['existencia','stock','cantidad','inventario','piezas','cant'],minimo:['minimo','stockminimo','min'],sector:['sector','carpeta','seccion','categoria','departamento','familia','linea','area']};
 const num=v=>{const n=typeof v==='number'?v:parseFloat(String(v??'').replace(/[$,\s]/g,''));return isNaN(n)?0:n};
 const txt=v=>String(v??'').trim();
 function detecta(rows){ // encuentra solo la fila de encabezados y qué columna es cada dato
@@ -543,7 +593,7 @@ async function subeFotos(pend){ // pend: Map(código → imagen). Sube solo a pi
   await Promise.all([w(),w(),w(),w(),w()]);return ok;
 }
 $('fx').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';const SEC=(prompt('¿A qué sector van estas piezas?\n(Opcional: déjalo vacío si tu Excel ya trae una columna "Sector")','')||'').trim();say('cMsg','Leyendo tu Excel…');
+  const f=e.target.files[0];if(!f)return;e.target.value='';const SEC=(curC&&curC!=='*')?curC:(curC===''?'':(prompt('¿En qué carpeta guardo estas piezas?\nEscribe el nombre (si no existe, se crea).\nDéjalo vacío si tu Excel ya trae una columna "Carpeta".','')||'').trim());say('cMsg','Leyendo tu Excel…');
   try{
     const buf=await f.arrayBuffer(),wb=XLSX.read(buf),m=new Map(),gen=new Set(),byC=new Map(),byN=new Map(),pend=new Map();let hojas=0,seq=0,fotos={};
     try{if(window.JSZip&&/\.xlsx$/i.test(f.name))fotos=await fotosExcel(buf)}catch(err){}
@@ -571,15 +621,17 @@ $('fx').onchange=async e=>{
       const {error}=await db.from('pv_productos').upsert(lote.slice(i,i+500),{onConflict:'codigo'});
       if(error)return say('cMsg','Error: '+error.message,'bad');
     }
-    const nf=pend.size?await subeFotos(pend):0;
+    if(SEC)await db.from('pv_carpetas').upsert({nombre:SEC},{onConflict:'nombre',ignoreDuplicates:true});const nf=pend.size?await subeFotos(pend):0;
     say('cMsg',`Listo: ${lote.length} piezas importadas (${gen.size} con código automático, ${nf} fotos nuevas).`,'ok');cargaCat();cargaSectores();
     if(gen.size&&confirm(`¿Imprimir las etiquetas con código de barras de las ${gen.size} piezas nuevas?`))etiquetas(lote.filter(p=>gen.has(p.codigo)));
   }catch(err){say('cMsg','No pude leer ese archivo: '+err.message,'bad')}
 };
-$('bExp').onclick=async()=>{
-  let data=[];for(let o=0;;o+=1000){const r=await db.from('pv_productos').select('*').order('id').range(o,o+999);data=data.concat(r.data||[]);if(!r.data||r.data.length<1000)break}
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.map(p=>({'Foto':p.foto?'Sí':'','Clave':p.clave,'Código':p.codigo,'Ubicación':p.ubicacion,'Sector':p.sector,'Descripción':p.nombre,'Marca':p.marca,'Compatibilidad':p.compatibilidad,'Precio público':p.precio,'Costo':p.costo,'Costo nuevo':p.costo_nuevo,'Existencia':p.existencia,'Mínimo':p.minimo}))),'Productos');XLSX.writeFile(wb,'productos.xlsx');
-};
+async function exportar(sec){say('cMsg','Preparando el Excel…');let data=[];
+  for(let o=0;;o+=1000){let q=db.from('pv_productos').select('*').order('id').range(o,o+999);if(sec!==undefined&&sec!==null&&sec!=='*')q=q.eq('sector',sec);
+    const r=await q;data=data.concat(r.data||[]);if(!r.data||r.data.length<1000)break}
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.map(p=>({'Foto':p.foto?'Sí':'','Clave':p.clave,'Código':p.codigo,'Ubicación':p.ubicacion,'Carpeta':p.sector,'Descripción':p.nombre,'Marca':p.marca,'Compatibilidad':p.compatibilidad,'Precio público':p.precio,'Costo':p.costo,'Costo nuevo':p.costo_nuevo,'Existencia':p.existencia,'Mínimo':p.minimo}))),'Productos');
+  XLSX.writeFile(wb,(sec&&sec!=='*'?sec.replace(/[\\/:*?"<>|]/g,'_'):'productos')+'.xlsx');say('cMsg',`Excel listo: ${data.length} piezas.`,'ok')}
+$('bExp').onclick=()=>exportar();$('bExpC').onclick=()=>exportar(curC);
 
 /* ---------- Historial y corte ---------- */
 async function cargaHisto(){
