@@ -155,6 +155,15 @@ tbody tr{transition:.12s}
     <div class="card" style="margin-bottom:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><b>Corte</b><select id="cRango" style="width:auto"></select><input type="date" id="cDia" hidden style="width:auto"><button id="bCorte">Imprimir corte</button><button class="s" id="bCorteV">Ver en pantalla</button></div><div class="chips" id="corte"></div><div id="hBar" class="row" hidden><button class="d" id="bBorraSel">Borrar canceladas seleccionadas (<span id="nSel">0</span>)</button></div><div id="hMsg" class="msg"></div><div class="card" id="histo"></div>
   </section>
 
+  <section id="v-anticipos" hidden>
+    <div class="row" style="align-items:center"><button class="big" id="bNAnt">💵 Nuevo anticipo</button><select id="aFil" style="width:auto"><option value="abierto">Con saldo pendiente</option><option value="liquidado">Pagados (por entregar)</option><option value="entregado">Entregados</option><option value="cancelado">Cancelados</option><option value="">Todos</option></select><input id="aq" placeholder="Buscar por cliente, teléfono o pieza"></div>
+    <div class="chips" id="aChips"></div><div id="aMsg" class="msg"></div><div class="card" id="aLista"></div>
+  </section>
+  <section id="v-facturas" hidden>
+    <div class="titulo"><h2>Facturas</h2><p>Aquí quedan las solicitudes de factura (datos fiscales del cliente y montos con IVA). El timbrado ante el SAT todavía se hace con tu proveedor de facturación; al terminar, registra aquí el folio fiscal (UUID).</p></div>
+    <div class="row" style="align-items:center"><select id="fFil" style="width:auto"><option value="pendiente">Pendientes de timbrar</option><option value="facturada">Facturadas</option><option value="cancelada">Canceladas</option><option value="">Todas</option></select><button class="s" id="bExpF">Exportar a Excel</button></div>
+    <div id="fMsg" class="msg"></div><div class="card" id="fLista"></div>
+  </section>
   <section id="v-config" hidden>
     <div class="card"><div class="f" style="padding:0">
       <label>Nombre de la tienda<input id="k_nombre"></label><label>Dueño<input id="k_dueno"></label>
@@ -171,6 +180,8 @@ tbody tr{transition:.12s}
 <details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Las opciones de esta sección (ticket automático, copias, sonido) valen solo para esta computadora.</p></details>
 <details><summary><b>Administrador y cajas</b></summary><p>Cada PC arranca en <b>Solo venta</b>. El botón de arriba pide la contraseña para pasar a Administrador (catálogo, Excel, ajustes, cancelar ventas). Borrar piezas y borrar ventas canceladas siempre pide contraseña. Ponle nombre a cada caja arriba, para saber de cuál salió cada venta.</p></details>
 <details><summary><b>Carpetas</b></summary><p>En <b>Catálogo</b> tus piezas viven en <b>carpetas</b> (cuadritos) que tú nombras: Capós, Faros, Otras piezas… Pulsa <b>＋ Nueva carpeta</b>, escribe el nombre y elige icono y color. Abre una carpeta y ahí usa <b>Importar Excel a esta carpeta</b> (todo el Excel entra en ella), <b>Exportar esta carpeta</b> para bajar solo esas piezas, o <b>＋ Nueva pieza</b>. Marca piezas con la casilla para <b>moverlas a otra carpeta</b>, imprimir etiquetas o borrarlas. <b>Editar carpeta</b> cambia nombre, icono y color. Escribir en el buscador busca en todas las carpetas. Borrar piezas o una carpeta siempre pide la contraseña de administrador y no se puede deshacer.</p></details>
+<details><summary><b>Anticipos</b></summary><p>En la pestaña <b>Anticipos</b> registra lo que un cliente deja a cuenta de una pieza o pedido: nombre, teléfono, para qué es, precio total (opcional) y cuánto deja. Se imprime un comprobante. Cuando regrese, usa <b>Abonar</b> (si completa el total, queda como pagado) y al entregar la pieza pulsa <b>Entregado</b>. Los anticipos que recibes cada día salen en el <b>corte</b>. Cancelar un anticipo pide la contraseña de administrador.</p></details>
+<details><summary><b>Facturas</b></summary><p>En <b>Historial</b>, pulsa <b>Facturar</b> en la venta y captura los datos fiscales del cliente (RFC, razón social, régimen, código postal, uso del CFDI). El sistema calcula subtotal e IVA y la guarda en <b>Facturas</b> como pendiente. <b>Todavía no timbra ante el SAT</b>: genera la factura con tu proveedor de facturación y registra aquí su folio fiscal con <b>Marcar facturada</b>. También puedes bajar las pendientes a Excel.</p></details>
 <details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
 
   </section>
@@ -192,6 +203,9 @@ tbody tr{transition:.12s}
   <div class="cam w" id="cCam"></div><div id="cErr" class="msg bad w"></div>
   <div class="acc"><button class="s" id="cCan">Cancelar</button><button id="cOk">Cobrar e imprimir</button></div></div></dialog>
 <dialog id="dK"><h2>Contraseña de administrador</h2><div class="f"><input class="w" type="password" id="kPin" placeholder="Contraseña"><div id="kErr" class="msg bad w"></div><div class="acc"><button class="s" id="kCan">Cancelar</button><button class="d" id="kOk">Eliminar pieza</button></div></div></dialog>
+<dialog id="dAn"><h2>Nuevo anticipo</h2><div class="f"><label>Cliente<input id="a_cli"></label><label>Teléfono<input id="a_tel" type="tel"></label><label class="w">¿Para qué es? (pieza o pedido)<input id="a_con" placeholder="Ej. Defensa delantera Ford F-150 2008"></label><label>Precio total (opcional)<input id="a_tot" type="number" min="0" step="0.01"></label><label>Anticipo que deja hoy<input id="a_mon" type="number" min="0" step="0.01"></label><label class="w">Forma de pago<select id="a_met"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></label><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="anCan">Cancelar</button><button id="anOk">Guardar e imprimir comprobante</button></div></div></dialog>
+<dialog id="dAb"><h2>Abonar</h2><div class="f"><div class="w mut" id="abTxt"></div><label>Monto<input id="ab_m" type="number" min="0" step="0.01"></label><label>Forma de pago<select id="ab_met"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></label><div id="abErr" class="msg bad w"></div><div class="acc"><button class="s" id="abCan">Cancelar</button><button id="abOk">Abonar e imprimir</button></div></div></dialog>
+<dialog id="dF"><h2>Solicitar factura</h2><div class="f"><div class="w mut" id="fTxt"></div><label>RFC del cliente<input id="f_rfc" maxlength="13" style="text-transform:uppercase"></label><label>Código postal fiscal<input id="f_cp" maxlength="5" inputmode="numeric"></label><label class="w">Razón social (como en su constancia fiscal)<input id="f_razon" style="text-transform:uppercase"></label><label class="w">Régimen fiscal<select id="f_reg"></select></label><label>Uso del CFDI<select id="f_uso"></select></label><label>Correo para enviarla<input id="f_mail" type="email"></label><div id="fErr" class="msg bad w"></div><div class="acc"><button class="s" id="fCan">Cancelar</button><button id="fOk">Guardar solicitud</button></div></div></dialog>
 <dialog id="dH"><h2>Ayuda rápida</h2><div style="padding:6px 20px 18px;max-height:70vh;overflow:auto"><p><b>🛒 Vender:</b> escanea el código o escribe lo que busques (nombre, marca, vehículo, clave, ubicación). Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas.</p><p><b>🔴 Rojo</b> = pieza sin precio: se puede cobrar, escribe el precio y queda guardado. <b>🟡 Amarillo</b> = código creado automáticamente.</p><p><b>📁 Carpetas:</b> en Catálogo pulsa <b>Crear carpeta</b>, ábrela e importa tu Excel ahí. Puedes exportar, mover y borrar piezas (pide contraseña).</p><p><b>🖨️ Impresoras:</b> el icono <i>Punto de Venta</i> imprime directo; <i>Elegir impresora</i> sirve para etiquetas.</p><table><tr><th>Tecla</th><th>Qué hace</th></tr><tr><td><b>F2</b></td><td>Cobrar</td></tr><tr><td><b>F4</b></td><td>Ir al buscador</td></tr><tr><td><b>Esc</b></td><td>Cerrar la lista o limpiar la búsqueda</td></tr><tr><td><b>Enter</b></td><td>Agregar la pieza elegida</td></tr></table><div class="acc" style="margin-top:14px"><button id="hCerrar">Entendido</button></div></div></dialog>
 <dialog id="dN"><h2 id="nT">Nueva carpeta</h2><div class="f"><label class="w">Nombre<input id="n_nom" placeholder="Ej. Capós, Faros, Otras piezas"></label><div class="w"><small class="mut">Icono</small><div id="n_ic" class="pick"></div></div><div class="w"><small class="mut">Color</small><div id="n_co" class="pick"></div></div><div id="nErr" class="msg bad w"></div><div class="acc"><button class="s" id="nCan">Cancelar</button><button id="nOk">Crear carpeta</button></div></div></dialog>
 <dialog id="dM"><h2>Mover a carpeta</h2><div class="f"><div class="w mut" id="mTxt"></div><label class="w">Carpeta<select id="m_c"></select></label><div id="mErr" class="msg bad w"></div><div class="acc"><button class="s" id="mCan">Cancelar</button><button id="mOk">Mover</button></div></div></dialog>
@@ -237,15 +251,15 @@ $('bSalir').onclick=async()=>{await db.auth.signOut();location.reload()};
 
 /* ---------- Navegación ---------- */
 function armaNav(){
-  const t=[['venta','🛒 Venta'],['catalogo','📦 Catálogo'],['historial','🧾 Historial'],['config','⚙️ Ajustes']]
-    .filter(([k])=>ROL()==='principal'||k==='venta'||k==='historial');
+  const t=[['venta','🛒 Venta'],['catalogo','📦 Catálogo'],['historial','🧾 Historial'],['anticipos','💵 Anticipos'],['facturas','📄 Facturas'],['config','⚙️ Ajustes']]
+    .filter(([k])=>ROL()==='principal'||k==='venta'||k==='historial'||k==='anticipos');
   $('nav').innerHTML=t.map(([k,n])=>`<button data-v="${k}" class="${k===vista?'on':''}">${n}</button>`).join('');
 }
 $('nav').onclick=e=>{if(e.target.dataset.v)ir(e.target.dataset.v)};
 function ir(v){
-  vista=v;['venta','catalogo','historial','config'].forEach(k=>$('v-'+k).hidden=k!==v);
+  vista=v;['venta','catalogo','historial','anticipos','facturas','config'].forEach(k=>$('v-'+k).hidden=k!==v);
   armaNav();
-  if(v==='catalogo'){curC===null?cargaSectores():cargaCat()}if(v==='historial')cargaHisto();if(v==='config')pintaCfg();
+  if(v==='catalogo'){curC===null?cargaSectores():cargaCat()}if(v==='historial')cargaHisto();if(v==='config')pintaCfg();if(v==='anticipos')cargaAnt();if(v==='facturas')cargaFact();
   if(v==='venta'){cargaStats();cargaFrec()}
   foco();
 }
@@ -455,7 +469,7 @@ function rangoCorte(){const v=$('cRango').value,h=new Date();h.setHours(0,0,0,0)
   return{a:h,b:sigDia(h),t:'DEL DÍA',sem:false}}
 async function datosCorte(){const r=rangoCorte();if(!r){say('hMsg','Elige la fecha.','bad');return}
   const {data,error}=await db.rpc('pv_corte',{desde:r.a.toISOString(),hasta:r.b.toISOString(),tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Mexico_City'});
-  if(error){say('hMsg',error.message,'bad');return}return{r,c:data}}
+  if(error){say('hMsg',error.message,'bad');return}const an=await db.rpc('pv_corte_anticipos',{desde:r.a.toISOString(),hasta:r.b.toISOString()});data.ant=an.data||{n:0,total:0,metodos:{}};return{r,c:data}}
 $('bCorte').onclick=async()=>{const x=await datosCorte();if(!x)return;say('hMsg');imprimeCorte(x.r,x.c)};
 $('bCorteV').onclick=async()=>{const x=await datosCorte();if(!x)return;const c=x.c;say('hMsg');
   $('corte').innerHTML=`<div class="chip">Total<b>${money(c.total)}</b></div><div class="chip">Ventas<b>${c.ventas}</b></div><div class="chip">Piezas<b>${c.piezas}</b></div>`+Object.entries(c.metodos).map(([k,v])=>`<div class="chip">${esc(k)}<b>${money(v)}</b></div>`).join('')+(c.canceladas?`<div class="chip">Canceladas<b>${c.canceladas}</b></div>`:'')};
@@ -465,7 +479,7 @@ function imprimeCorte(r,c){const px=document.getElementById('pgst');px&&px.remov
   $('ticket').innerHTML=`<div class="c"><b>${esc(CFG.nombre)}</b><br><b>CORTE ${r.t}</b><br>${per}${CAJA()?'<br>'+esc(CAJA()):''}</div><div class="l"></div>
   ${L('Ventas',c.ventas)}${L('Piezas vendidas',c.piezas)}${c.descuento>0?L('Descuentos','-'+money(c.descuento)):''}<div class="l"></div>
   ${Object.entries(c.metodos).map(([k,v])=>L(esc(k),money(v))).join('')||'<div class="c">Sin ventas</div>'}<div class="l"></div>
-  ${L('TOTAL VENDIDO',money(c.total),'t')}
+  ${L('TOTAL VENDIDO',money(c.total),'t')}${c.ant&&c.ant.n?'<div class="l"></div><div><b>Anticipos recibidos ('+c.ant.n+')</b></div>'+Object.entries(c.ant.metodos).map(([k,v])=>L(esc(k),money(v))).join('')+L('Total anticipos',money(c.ant.total),'t'):''}
   ${c.canceladas?`<div class="l"></div>${L('Canceladas ('+c.canceladas+')',money(c.monto_canceladas))}`:''}
   ${Object.keys(c.cajas).length>1?'<div class="l"></div><div><b>Por caja</b></div>'+Object.entries(c.cajas).map(([k,v])=>L(esc(k),money(v))).join(''):''}
   ${r.sem&&c.dias.length?'<div class="l"></div><div><b>Por día</b></div>'+c.dias.map(d=>L(d.d+' ('+d.n+')',money(d.t))).join(''):''}
@@ -524,6 +538,68 @@ $('bBorraSec').onclick=()=>{const n=curC,c=CARP.find(x=>x.nombre===n),cnt=c?c.n:
     volver();say('cMsg',todo?`Carpeta borrada junto con ${data} pieza(s).`:'Carpeta borrada. Sus piezas quedaron sin carpeta.','ok');return''},'Borrar también las piezas de esta carpeta')};
 $('bAyuda').onclick=()=>$('dH').showModal();$('hCerrar').onclick=()=>$('dH').close();
 $('fq').oninput=()=>{const q=sn($('fq').value);$$('#carpetas .fc[data-n]').forEach(f=>f.hidden=!sn(f.dataset.n||'sin carpeta').includes(q))};
+/* ---------- Anticipos ---------- */
+let ANT=[],abId=0,ta;
+const EST={abierto:'🟠 Con saldo',liquidado:'🟢 Pagado',entregado:'✅ Entregado',cancelado:'⛔ Cancelado'},fa=n=>'A-'+String(n).padStart(5,'0');
+async function cargaAnt(){
+  let r=db.from('pv_anticipos').select('*,pv_anticipo_pagos(monto)').order('id',{ascending:false}).limit(300);
+  if($('aFil').value)r=r.eq('estado',$('aFil').value);
+  limpia($('aq').value).split(/\s+/).filter(Boolean).slice(0,4).forEach(w=>{r=r.or(`cliente.ilike.%${w}%,telefono.ilike.%${w}%,concepto.ilike.%${w}%`)});
+  const {data,error}=await r;if(error)return say('aMsg',error.message,'bad');
+  ANT=(data||[]).map(a=>({...a,pagado:a.pv_anticipo_pagos.reduce((s,p)=>s+Number(p.monto),0)}));
+  const ab=ANT.filter(a=>a.estado==='abierto');
+  $('aChips').innerHTML=`<div class="chip">Con saldo pendiente<b>${ab.length}</b></div><div class="chip c3">Saldo por cobrar<b>${money(ab.reduce((s,a)=>s+Math.max(0,a.total-a.pagado),0))}</b></div><div class="chip c2">Anticipos recibidos<b>${money(ab.reduce((s,a)=>s+a.pagado,0))}</b></div>`;
+  $('aLista').innerHTML=!ANT.length?'<div class="vacio"><div class="ill">💵</div>No hay anticipos aquí.<br><small>Pulsa "Nuevo anticipo" para registrar uno.</small></div>':
+  '<table><thead><tr><th>Folio</th><th>Cliente</th><th>Concepto</th><th class="n">Total</th><th class="n">Pagado</th><th class="n">Saldo</th><th>Estado</th><th></th></tr></thead><tbody>'+
+  ANT.map(a=>{const sal=a.total>0?a.total-a.pagado:null,vivo=a.estado==='abierto'||a.estado==='liquidado';
+    return `<tr><td>${fa(a.id)}<br><small>${new Date(a.fecha).toLocaleDateString('es-MX')}</small></td><td>${esc(a.cliente)}<br><small>${esc(a.telefono)}</small></td><td>${esc(a.concepto)}</td><td class="n">${a.total>0?money(a.total):'—'}</td><td class="n">${money(a.pagado)}</td><td class="n ${sal>0?'sinp':''}">${sal===null?'—':money(sal)}</td><td>${EST[a.estado]}</td><td style="white-space:nowrap">${a.estado==='abierto'?`<button data-ab="${a.id}">Abonar</button> `:''}<button class="s" data-ai="${a.id}">Comprobante</button>${vivo?` <button class="s" data-ae="${a.id}">Entregado</button>`:''}${vivo&&ROL()==='principal'?` <button class="d" data-ac="${a.id}">Cancelar</button>`:''}</td></tr>`}).join('')+'</tbody></table>';
+}
+$('aFil').onchange=cargaAnt;$('aq').oninput=()=>{clearTimeout(ta);ta=setTimeout(cargaAnt,250)};
+$('bNAnt').onclick=()=>{['a_cli','a_tel','a_con','a_tot','a_mon'].forEach(i=>$(i).value='');say('aErr');$('dAn').showModal();$('a_cli').focus()};
+$('anCan').onclick=()=>$('dAn').close();
+$('anOk').onclick=async()=>{const {data,error}=await db.rpc('pv_nuevo_anticipo',{cliente:$('a_cli').value.trim(),telefono:$('a_tel').value.trim(),concepto:$('a_con').value.trim(),total:Number($('a_tot').value)||0,monto:Number($('a_mon').value)||0,metodo:$('a_met').value,caja:CAJA()});
+  if(error)return say('aErr',error.message,'bad');$('dAn').close();say('aMsg',`Anticipo ${fa(data)} registrado.`,'ok');await cargaAnt();imprimeAntId(data)};
+$('aLista').onclick=async e=>{const d=e.target.dataset;
+  if(d.ab){const a=ANT.find(x=>x.id==d.ab),sal=a.total>0?a.total-a.pagado:0;abId=a.id;$('abTxt').textContent=`${a.cliente} · ${a.concepto}`+(a.total>0?` · Saldo ${money(sal)}`:'');$('ab_m').value=sal||'';say('abErr');$('dAb').showModal();$('ab_m').focus()}
+  if(d.ai)imprimeAntId(+d.ai);
+  if(d.ae&&confirm('¿Marcar como entregado? Ya no se podrá abonar.')){const {error}=await db.rpc('pv_entregar_anticipo',{aid:+d.ae});error?say('aMsg',error.message,'bad'):cargaAnt()}
+  if(d.ac)pideClave('Se cancelará este anticipo. Ya no cuenta en el corte; devuelve el dinero al cliente.',async k=>{const {error}=await db.rpc('pv_cancelar_anticipo',{aid:+d.ac,clave:k});if(error)return error.message;cargaAnt();return''})};
+$('abCan').onclick=()=>$('dAb').close();
+$('abOk').onclick=async()=>{const {error}=await db.rpc('pv_abonar',{aid:abId,monto:Number($('ab_m').value)||0,metodo:$('ab_met').value,caja:CAJA()});
+  if(error)return say('abErr',error.message,'bad');$('dAb').close();say('aMsg','Abono registrado.','ok');await cargaAnt();imprimeAntId(abId)};
+async function imprimeAntId(id){const {data:a}=await db.from('pv_anticipos').select('*,pv_anticipo_pagos(*)').eq('id',id).single();if(a)imprimeAnt(a)}
+function imprimeAnt(a){const px=document.getElementById('pgst');px&&px.remove();
+  const ps=(a.pv_anticipo_pagos||[]).sort((x,y)=>new Date(x.fecha)-new Date(y.fecha)),pag=ps.reduce((s,p)=>s+Number(p.monto),0),L=(x,y,k)=>`<div class="r${k?' '+k:''}"><span>${x}</span><span>${y}</span></div>`,fc=d=>new Date(d).toLocaleDateString('es-MX');
+  $('ticket').innerHTML=`<div class="c"><b>${esc(CFG.nombre)}</b><br><b>COMPROBANTE DE ANTICIPO</b></div><div class="l"></div>${L('Folio',fa(a.id))}${L('Fecha',fc(a.fecha))}<div>Cliente: ${esc(a.cliente)}</div>${a.telefono?`<div>Tel: ${esc(a.telefono)}</div>`:''}<div>Concepto: ${esc(a.concepto)}</div><div class="l"></div>
+  ${ps.map(p=>L(fc(p.fecha)+' '+esc(p.metodo),money(p.monto))).join('')}<div class="l"></div>${a.total>0?L('Total acordado',money(a.total)):''}${L('PAGADO',money(pag),'t')}${a.total>0?L('SALDO',money(Math.max(0,a.total-pag)),'t'):''}
+  ${a.estado==='cancelado'?'<div class="c"><b>** CANCELADO **</b></div>':''}<div class="l"></div><div class="c">Conserve este comprobante.<br>No es factura.<br><br>Firma: ____________</div>`;
+  setTimeout(()=>window.print(),150)}
+/* ---------- Facturas (solicitudes) ---------- */
+let fVid=0,FACT=[];
+const REG={'601':'General de Ley Personas Morales','603':'Personas Morales no lucrativas','605':'Sueldos y salarios','606':'Arrendamiento','612':'Personas Físicas con actividad empresarial','616':'Sin obligaciones fiscales','621':'Incorporación Fiscal','626':'RESICO'},USO={'G01':'Adquisición de mercancías','G03':'Gastos en general','S01':'Sin efectos fiscales'};
+$('f_reg').innerHTML=Object.entries(REG).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('');
+$('f_uso').innerHTML=Object.entries(USO).map(([k,v])=>`<option value="${k}">${k} · ${v}</option>`).join('');
+async function abreFact(vid){fVid=vid;const v=await ventaFull(vid),f=new Date(v.fecha),h=new Date(),fuera=f.getMonth()!==h.getMonth()||f.getFullYear()!==h.getFullYear();
+  $('fTxt').innerHTML=`Venta ${String(v.id).padStart(6,'0')} · ${money(v.total)} · ${esc(v.metodo)}${fuera?'<br><b class="sinp">Ojo: esta venta es de otro mes. Normalmente solo se puede facturar dentro del mes de la compra.</b>':''}`;
+  ['f_rfc','f_razon','f_cp','f_mail'].forEach(i=>$(i).value='');$('f_reg').value='612';$('f_uso').value='G03';say('fErr');$('dF').showModal();$('f_rfc').focus()}
+$('f_rfc').onblur=async()=>{const r=$('f_rfc').value.trim().toUpperCase();$('f_rfc').value=r;if(r.length<12)return;
+  const {data}=await db.from('pv_facturas').select('razon_social,regimen,cp,uso_cfdi,email').eq('rfc',r).order('id',{ascending:false}).limit(1);
+  if(data&&data[0]&&!$('f_razon').value){const x=data[0];$('f_razon').value=x.razon_social;$('f_reg').value=x.regimen;$('f_cp').value=x.cp;$('f_uso').value=x.uso_cfdi;$('f_mail').value=x.email}};
+$('fCan').onclick=()=>$('dF').close();
+$('fOk').onclick=async()=>{const {error}=await db.rpc('pv_solicitar_factura',{vid:fVid,rfc:$('f_rfc').value.trim().toUpperCase(),razon:$('f_razon').value.trim().toUpperCase(),regimen:$('f_reg').value,cp:$('f_cp').value.trim(),uso:$('f_uso').value,email:$('f_mail').value.trim()});
+  if(error)return say('fErr',error.message,'bad');$('dF').close();say('hMsg','Solicitud de factura guardada. Está en la pestaña Facturas.','ok')};
+async function cargaFact(){let r=db.from('pv_facturas').select('*').order('id',{ascending:false}).limit(500);if($('fFil').value)r=r.eq('estado',$('fFil').value);
+  const {data,error}=await r;if(error)return say('fMsg',error.message,'bad');FACT=data||[];
+  $('fLista').innerHTML=!FACT.length?'<div class="vacio"><div class="ill">📄</div>No hay facturas aquí.<br><small>En Historial pulsa "Facturar" en una venta para crear la solicitud.</small></div>':
+  '<table><thead><tr><th>Fecha</th><th>Venta</th><th>Cliente fiscal</th><th class="n">Subtotal</th><th class="n">IVA</th><th class="n">Total</th><th>Estado</th><th></th></tr></thead><tbody>'+
+  FACT.map(f=>`<tr><td>${new Date(f.fecha).toLocaleDateString('es-MX')}</td><td>${String(f.venta_id).padStart(6,'0')}</td><td><b>${esc(f.rfc)}</b><br><small>${esc(f.razon_social)} · CP ${esc(f.cp)}</small></td><td class="n">${money(f.subtotal)}</td><td class="n">${money(f.iva)}</td><td class="n">${money(f.total)}</td><td>${f.estado==='pendiente'?'🟠 Pendiente':f.estado==='facturada'?'✅ Facturada<br><small>'+esc(f.uuid)+'</small>':'⛔ Cancelada'}</td><td style="white-space:nowrap">${f.estado==='pendiente'?`<button data-fm="${f.id}">Marcar facturada</button> <button class="d" data-fc="${f.id}">Cancelar</button>`:''}</td></tr>`).join('')+'</tbody></table>'}
+$('fFil').onchange=cargaFact;
+$('fLista').onclick=async e=>{const d=e.target.dataset;
+  if(d.fm){const u=(prompt('Pega el folio fiscal (UUID) de la factura ya timbrada:','')||'').trim();if(!u)return;
+    if(!/^[0-9a-fA-F-]{36}$/.test(u))return say('fMsg','Ese folio fiscal no tiene el formato correcto (36 caracteres).','bad');
+    const se=(prompt('Serie y folio de la factura (opcional):','')||'').trim();const {error}=await db.rpc('pv_marcar_facturada',{fid:+d.fm,folio_fiscal:u.toUpperCase(),serie:se});error?say('fMsg',error.message,'bad'):cargaFact()}
+  if(d.fc&&confirm('¿Cancelar esta solicitud de factura?')){const {error}=await db.rpc('pv_cancelar_factura',{fid:+d.fc});error?say('fMsg',error.message,'bad'):cargaFact()}};
+$('bExpF').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(FACT.map(f=>({'Fecha':new Date(f.fecha).toLocaleDateString('es-MX'),'Venta':f.venta_id,'RFC':f.rfc,'Razón social':f.razon_social,'Régimen':f.regimen,'CP':f.cp,'Uso CFDI':f.uso_cfdi,'Forma de pago':f.forma_pago,'Subtotal':f.subtotal,'IVA':f.iva,'Total':f.total,'Correo':f.email,'Estado':f.estado,'UUID':f.uuid,'Folio':f.folio}))),'Facturas');XLSX.writeFile(wb,'facturas.xlsx')};
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
@@ -658,10 +734,10 @@ async function cargaHisto(){
   $('corte').innerHTML='<div class="chip">Corte de hoy<b>'+money(Object.values(pm).reduce((a,b)=>a+b,0))+'</b></div>'+Object.entries(pm).map(([k,v])=>`<div class="chip">${esc(k)}<b>${money(v)}</b></div>`).join('');
   $('histo').innerHTML=!l.length?'<div class="vacio">Aún no hay ventas.</div>':'<table><thead><tr><th>'+(ROL()==='principal'&&l.some(v=>v.cancelada)?'<input type="checkbox" id="selTodas" title="Seleccionar todas las canceladas" style="width:auto">':'')+'</th><th>Folio</th><th>Fecha</th><th>Caja</th><th>Pago</th><th class="n">Total</th><th></th></tr></thead><tbody>'+
   l.map(v=>`<tr class="${v.cancelada?'canc':''}"><td>${v.cancelada&&ROL()==='principal'?`<input type="checkbox" class="sel" data-id="${v.id}" style="width:auto">`:''}</td><td>${String(v.id).padStart(6,'0')}</td><td>${new Date(v.fecha).toLocaleString('es-MX')}</td><td>${esc(v.caja)}</td><td>${esc(v.metodo)}</td><td class="n">${money(v.total)}</td>
-  <td><button class="s" data-r="${v.id}">Reimprimir</button> ${v.cancelada?'<small>Cancelada</small>':ROL()==='principal'?`<button class="d" data-c="${v.id}">Cancelar</button>`:''}</td></tr>`).join('')+'</tbody></table>';
+  <td><button class="s" data-r="${v.id}">Reimprimir</button> ${v.cancelada?'':`<button class="s" data-f="${v.id}">Facturar</button>`} ${v.cancelada?'<small>Cancelada</small>':ROL()==='principal'?`<button class="d" data-c="${v.id}">Cancelar</button>`:''}</td></tr>`).join('')+'</tbody></table>';
 }
 $('histo').onclick=async e=>{const d=e.target.dataset;
-  if(d.r)imprime(await ventaFull(d.r));
+  if(d.r)imprime(await ventaFull(d.r));if(d.f)abreFact(+d.f);
   if(d.c&&confirm('¿Cancelar esta venta? Las piezas regresan a la existencia.')){const {error}=await db.rpc('pv_cancelar_venta',{vid:Number(d.c)});error?say('hMsg',error.message,'bad'):cargaHisto()}};
 
 /* ---------- Ajustes ---------- */
