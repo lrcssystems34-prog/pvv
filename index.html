@@ -97,7 +97,9 @@ nav button.on{background:#312e81;box-shadow:0 4px 14px #4f46e566}
 tbody tr{transition:.12s}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 22px;border-radius:14px;box-shadow:0 10px 30px #0f172a66;z-index:99;animation:ti .25s;max-width:90vw}
 .toast.out{opacity:0;transition:.4s}@keyframes ti{from{opacity:0;transform:translate(-50%,12px)}}
-#bAyuda{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;padding:0;font-size:24px;z-index:20;box-shadow:0 8px 24px #4f46e566}#bAyuda[hidden]{display:none}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .act{background:#eef2ff}
+#bAyuda{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;padding:0;font-size:24px;z-index:20;box-shadow:0 8px 24px #4f46e566}#bAyuda[hidden]{display:none}
+tr.plata td{background:linear-gradient(90deg,#e5e7eb,#f8fafc 50%,#cbd5e1)}
+#sug>div::after{content:'';display:block;clear:both}#sug img.th{cursor:zoom-in}img.th{cursor:zoom-in}#lb{position:fixed;inset:0;background:#0f172acc;display:flex;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}#lb[hidden]{display:none}#lb img{max-width:92vw;max-height:90vh;border-radius:14px;box-shadow:0 20px 60px #000a;background:#fff}#lb span{position:absolute;top:16px;right:26px;color:#fff;font-size:36px}.th{cursor:zoom-in}.frec{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.fr{padding:5px 12px;font-size:13px;border-radius:20px}details{margin:6px 0}summary{cursor:pointer;padding:4px 0}details p{margin:4px 0 8px;color:var(--mut)}.sug .rojo{background:#fef2f2}.sug .plata{background:linear-gradient(90deg,#e5e7eb,#f8fafc 50%,#cbd5e1)}.sug .act{background:#eef2ff}
 #ticket{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#ticket){display:none!important}
 #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;color:#000;font:12px/1.3 Consolas,monospace}
@@ -129,7 +131,7 @@ tbody tr{transition:.12s}
       </div>
       <div class="card tot">
         <div class="mut" style="color:#94a3b8">Total a cobrar</div><div class="big" id="total">$0.00</div>
-        <label style="color:#94a3b8;font-size:13px">Descuento $<input id="desc" type="number" min="0" step="0.01" value="0"></label>
+        <div style="display:flex;gap:8px"><label style="color:#94a3b8;font-size:13px;flex:1">Descuento %<input id="pct" type="number" min="0" max="100" step="0.1" value="0"></label><label style="color:#94a3b8;font-size:13px;flex:1">Descuento $<input id="desc" type="number" min="0" step="0.01" value="0"></label></div><div id="descTxt" style="font-size:13px;color:#fbbf24;min-height:18px;margin-top:4px"></div>
         <button class="go" id="bCobrar" disabled>Cobrar (F2)</button>
         <button class="s" id="bRei">Reimprimir último ticket</button><button class="s" id="bVaciar">Vaciar venta</button>
       </div>
@@ -171,7 +173,7 @@ tbody tr{transition:.12s}
       <label>RFC (opcional)<input id="k_rfc"></label><label>Mensaje al pie del ticket<input id="k_pie"></label>
       <label>Nombre de esta caja<input id="k_caja" placeholder="Ej. Caja 2"></label>
       
-      <label>Imprimir ticket al cobrar (esta PC)<select id="k_auto"><option value="si">Sí, automático</option><option value="no">No</option></select></label><label>Copias del ticket<select id="k_cop"><option>1</option><option>2</option><option>3</option></select></label><label>Sonido del lector<select id="k_son"><option value="si">Con sonido</option><option value="no">Sin sonido</option></select></label><div class="w"><button class="s" id="bPrueba" type="button">Imprimir ticket de prueba</button> <a href="ms-settings:printers" style="margin-left:10px">Abrir impresoras de Windows</a></div><label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
+      <label>Plateado si el costo es menor a $<input id="k_plata" type="number" min="0" step="0.01"></label><label>Imprimir ticket al cobrar (esta PC)<select id="k_auto"><option value="si">Sí, automático</option><option value="no">No</option></select></label><label>Copias del ticket<select id="k_cop"><option>1</option><option>2</option><option>3</option></select></label><label>Sonido del lector<select id="k_son"><option value="si">Con sonido</option><option value="no">Sin sonido</option></select></label><div class="w"><button class="s" id="bPrueba" type="button">Imprimir ticket de prueba</button> <a href="ms-settings:printers" style="margin-left:10px">Abrir impresoras de Windows</a></div><label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
       <div id="kMsg" class="msg w"></div></div></div><div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">Cómo usar el sistema</h3>
 <details open><summary><b>Vender</b></summary><p>Escanea el código de barras o escribe en el buscador: nombre, marca, vehículo, clave, ubicación o varias palabras juntas (<i>balata ford 150</i>); no importan acentos ni guiones. Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas. Abajo del buscador están las <b>más vendidas</b> para agregarlas con un clic. Presiona <b>F2</b> para cobrar.</p></details>
 <details><summary><b>Piezas sin precio (rojo)</b></summary><p>Se pueden vender: al agregarla el cursor salta al precio. Escríbelo, cobra, y ese precio queda guardado en el catálogo para la próxima vez.</p></details>
@@ -182,7 +184,7 @@ tbody tr{transition:.12s}
 <details><summary><b>Carpetas</b></summary><p>En <b>Catálogo</b> tus piezas viven en <b>carpetas</b> (cuadritos) que tú nombras: Capós, Faros, Otras piezas… Pulsa <b>＋ Nueva carpeta</b>, escribe el nombre y elige icono y color. Abre una carpeta y ahí usa <b>Importar Excel a esta carpeta</b> (todo el Excel entra en ella), <b>Exportar esta carpeta</b> para bajar solo esas piezas, o <b>＋ Nueva pieza</b>. Marca piezas con la casilla para <b>moverlas a otra carpeta</b>, imprimir etiquetas o borrarlas. <b>Editar carpeta</b> cambia nombre, icono y color. Escribir en el buscador busca en todas las carpetas. Borrar piezas o una carpeta siempre pide la contraseña de administrador y no se puede deshacer.</p></details>
 <details><summary><b>Anticipos</b></summary><p>En la pestaña <b>Anticipos</b> registra lo que un cliente deja a cuenta de una pieza o pedido: nombre, teléfono, para qué es, precio total (opcional) y cuánto deja. Se imprime un comprobante. Cuando regrese, usa <b>Abonar</b> (si completa el total, queda como pagado) y al entregar la pieza pulsa <b>Entregado</b>. Los anticipos que recibes cada día salen en el <b>corte</b>. Cancelar un anticipo pide la contraseña de administrador. Los entregados y cancelados se pueden borrar: márcalos con la casilla y pulsa <b>Borrar seleccionados</b> (pide contraseña, no se puede deshacer).</p></details>
 <details><summary><b>Facturas</b></summary><p>Primero, en <b>Facturas → Datos de la empresa</b>, captura una sola vez el RFC, razón social, régimen, código postal y serie de tu negocio. Quedan guardados para todas las facturas, y cambiarlos pide la contraseña de administrador. Después usa <b>Crear factura</b> (en la pestaña Facturas) con el folio de una venta, o sin folio para un importe libre. También hay un botón <b>Facturar</b> en cada venta del Historial. Captura los datos fiscales del cliente (RFC, razón social, régimen, código postal, uso del CFDI): el sistema calcula subtotal e IVA y la guarda como pendiente. <b>Todavía no timbra ante el SAT</b>: genera la factura con tu proveedor y registra aquí su folio fiscal con <b>Marcar facturada</b>. Cancelar una solicitud pide contraseña. Puedes bajar las pendientes a Excel.</p></details>
-<details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
+<details><summary><b>Importar un Excel (columnas)</b></summary><p>Al elegir un Excel se abre una ventana donde ves qué columna usó el sistema para cada dato (descripción, clave interna, código del proveedor, ubicación, existencia, costos…). Corrige cualquiera con el menú; se recuerda para el siguiente archivo igual. Tu formato AP (B foto, C cantidad, D clave, E código del proveedor, F y G ubicación 1 y 2, H descripción, I costo sin IVA, J costo con IVA, K precio público con IVA) se reconoce solo, y también hay un botón para aplicarlo. La <b>clave interna</b> (AP) es la del negocio y es la que se imprime en ticket y etiquetas. El <b>código del proveedor</b> se puede buscar, pero no se muestra al público (ni en tickets ni en etiquetas; solo lo ve el administrador). Si el Excel no trae costo con IVA, se calcula × 1.16.</p></details><details><summary><b>Colores, descuentos e imágenes</b></summary><p><b>Plateado</b> = costo menor al monto que fijes en Ajustes (por omisión $20). <b>Rojo</b> = sin precio. <b>Amarillo</b> = código automático. En la venta puedes dar descuento en <b>%</b> y en <b>$</b> a la vez. Toca cualquier foto para verla en grande; toca otra vez o Esc para cerrarla.</p></details><details><summary><b>Corte diario y semanal</b></summary><p>En <b>Historial</b> elige el periodo y pulsa <b>Imprimir corte</b> (sale en ticket) o <b>Ver en pantalla</b>. Trae ventas, piezas, total por forma de pago, descuentos, canceladas, total por caja, lo más vendido y espacio para firmas. La semana va de lunes a domingo. El corte de semana solo está en modo Administrador.</p></details><details><summary><b>Cancelar y borrar ventas</b></summary><p>En <b>Historial</b>, como administrador, cancela una venta (las piezas regresan al inventario). Las canceladas se pueden marcar con la casilla y borrar varias a la vez con contraseña.</p></details></div>
 
   </section>
 </main>
@@ -190,9 +192,9 @@ tbody tr{transition:.12s}
 
 <dialog id="dP"><h2 id="dPt">Pieza</h2><div class="f">
   <input type="hidden" id="p_id">
-  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave (YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist>
+  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave interna (AP / YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist><label>Código del proveedor (no sale al público)<input id="p_prov"></label>
   <label class="w">Descripción<input id="p_nombre"></label><label class="w">Compatibilidad<input id="p_compat" placeholder="Ej. Ford F-150 1990-1996"></label>
-  <label>Precio público<input id="p_precio" type="number" step="0.01" min="0"></label><label>Costo<input id="p_costo" type="number" step="0.01" min="0"></label><label>Costo nuevo<input id="p_coston" type="number" step="0.01" min="0"></label><label>Existencia<input id="p_exist" type="number" step="1"></label>
+  <label>Precio público<input id="p_precio" type="number" step="0.01" min="0"></label><label>Costo sin IVA<input id="p_costo" type="number" step="0.01" min="0"></label><label>Costo con IVA<input id="p_costoiva" type="number" step="0.01" min="0"></label><label>Costo nuevo<input id="p_coston" type="number" step="0.01" min="0"></label><label>Existencia<input id="p_exist" type="number" step="1"></label>
   <label>Mínimo (alerta)<input id="p_min" type="number" step="1" min="0"></label><label>Foto<input id="p_foto" type="file" accept="image/*"></label><div class="bc w"><svg id="bcv"></svg></div><div id="pErr" class="msg bad w"></div>
   <div class="acc"><button class="d" id="pDel" hidden>Eliminar</button><button class="s" id="pEt">Imprimir etiqueta</button><button class="s" id="pCan">Cancelar</button><button id="pOk">Guardar</button></div></div></dialog>
 
@@ -207,6 +209,12 @@ tbody tr{transition:.12s}
 <dialog id="dAb"><h2>Abonar</h2><div class="f"><div class="w mut" id="abTxt"></div><label>Monto<input id="ab_m" type="number" min="0" step="0.01"></label><label>Forma de pago<select id="ab_met"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></label><div id="abErr" class="msg bad w"></div><div class="acc"><button class="s" id="abCan">Cancelar</button><button id="abOk">Abonar e imprimir</button></div></div></dialog>
 <dialog id="dEm"><h2>Datos fiscales de la empresa</h2><div class="f"><div class="w mut">Se guardan una sola vez y se usan en todas tus facturas. Cambiarlos pide la contraseña de administrador.</div><label>RFC<input id="em_rfc" maxlength="13" style="text-transform:uppercase"></label><label>Código postal (lugar de expedición)<input id="em_cp" maxlength="5" inputmode="numeric"></label><label class="w">Razón social<input id="em_razon" style="text-transform:uppercase"></label><label class="w">Régimen fiscal<select id="em_reg"></select></label><label>Serie de facturas<input id="em_serie" maxlength="10" placeholder="Ej. A" style="text-transform:uppercase"></label><label>Teléfono<input id="em_tel" type="tel"></label><label class="w">Correo de la empresa<input id="em_mail" type="email"></label><div id="emErr" class="msg bad w"></div><div class="acc"><button class="s" id="emCan">Cancelar</button><button id="emOk">Guardar datos</button></div></div></dialog>
 <dialog id="dF"><h2>Crear factura</h2><div class="f"><div class="w mut" id="fTxt"></div><label>Folio de la venta<input id="f_vid" type="number" min="1" placeholder="Vacío = importe libre"></label><label>Forma de pago<select id="f_met"><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select></label><label class="w">Concepto (solo si no hay folio)<input id="f_con" placeholder="Ej. Defensa delantera F-150"></label><label>Importe con IVA (solo si no hay folio)<input id="f_mon" type="number" min="0" step="0.01"></label><div></div><label>RFC del cliente<input id="f_rfc" maxlength="13" style="text-transform:uppercase"></label><label>Código postal fiscal<input id="f_cp" maxlength="5" inputmode="numeric"></label><label class="w">Razón social (como en su constancia fiscal)<input id="f_razon" style="text-transform:uppercase"></label><label class="w">Régimen fiscal<select id="f_reg"></select></label><label>Uso del CFDI<select id="f_uso"></select></label><label>Correo para enviarla<input id="f_mail" type="email"></label><div id="fErr" class="msg bad w"></div><div class="acc"><button class="s" id="fCan">Cancelar</button><button id="fOk">Crear factura</button></div></div></dialog>
+<dialog id="dI" style="width:min(760px,96vw)"><h2>Importar Excel</h2><div class="f">
+<div class="w mut" id="iTxt"></div>
+<label>Hoja del Excel<select id="i_hoja"></select></label><label>Primera fila con datos<input id="i_fila" type="number" min="1"></label><div class="w"><button type="button" class="s" id="iAP">Usar el formato AP: B foto · C cantidad · D clave · E proveedor · F-G ubicación · H descripción · I-J costos · K precio</button></div>
+<div class="w" id="iMap" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:46vh;overflow:auto"></div>
+<label class="w" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="i_iva" checked style="width:auto"> Si el Excel no trae el costo con IVA, calcularlo (costo × 1.16)</label>
+<div id="iErr" class="msg bad w"></div><div class="acc"><button class="s" id="iCan">Cancelar</button><button id="iOk">Importar</button></div></div></dialog>
 <dialog id="dH"><h2>Ayuda rápida</h2><div style="padding:6px 20px 18px;max-height:70vh;overflow:auto"><p><b>🛒 Vender:</b> escanea el código o escribe lo que busques (nombre, marca, vehículo, clave, ubicación). Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas.</p><p><b>🔴 Rojo</b> = pieza sin precio: se puede cobrar, escribe el precio y queda guardado. <b>🟡 Amarillo</b> = código creado automáticamente.</p><p><b>📁 Carpetas:</b> en Catálogo pulsa <b>Crear carpeta</b>, ábrela e importa tu Excel ahí. Puedes exportar, mover y borrar piezas (pide contraseña).</p><p><b>🖨️ Impresoras:</b> el icono <i>Punto de Venta</i> imprime directo; <i>Elegir impresora</i> sirve para etiquetas.</p><table><tr><th>Tecla</th><th>Qué hace</th></tr><tr><td><b>F2</b></td><td>Cobrar</td></tr><tr><td><b>F4</b></td><td>Ir al buscador</td></tr><tr><td><b>Esc</b></td><td>Cerrar la lista o limpiar la búsqueda</td></tr><tr><td><b>Enter</b></td><td>Agregar la pieza elegida</td></tr></table><div class="acc" style="margin-top:14px"><button id="hCerrar">Entendido</button></div></div></dialog>
 <dialog id="dN"><h2 id="nT">Nueva carpeta</h2><div class="f"><label class="w">Nombre<input id="n_nom" placeholder="Ej. Capós, Faros, Otras piezas"></label><div class="w"><small class="mut">Icono</small><div id="n_ic" class="pick"></div></div><div class="w"><small class="mut">Color</small><div id="n_co" class="pick"></div></div><div id="nErr" class="msg bad w"></div><div class="acc"><button class="s" id="nCan">Cancelar</button><button id="nOk">Crear carpeta</button></div></div></dialog>
 <dialog id="dM"><h2>Mover a carpeta</h2><div class="f"><div class="w mut" id="mTxt"></div><label class="w">Carpeta<select id="m_c"></select></label><div id="mErr" class="msg bad w"></div><div class="acc"><button class="s" id="mCan">Cancelar</button><button id="mOk">Mover</button></div></div></dialog>
@@ -214,6 +222,7 @@ tbody tr{transition:.12s}
 <dialog id="dE"><h2>Imprimir etiquetas</h2><div class="f"><div class="w mut" id="eTxt"></div><label>Copias de cada una<input id="e_n" type="number" min="1" max="100" value="1"></label><label>Tamaño<select id="e_t"><option value="38x26">Etiqueta 38×26 mm (la tuya)</option><option value="80">Rollo 80 mm</option><option value="58">Rollo 58 mm</option><option value="50x25">Etiqueta 50×25 mm</option></select></label><label>Giro de la etiqueta<select id="e_g"><option value="0">Normal</option><option value="90">Girar 90°</option><option value="270">Girar 270°</option></select></label><label class="w" style="flex-direction:row;gap:16px;align-items:center"><span><input type="checkbox" id="e_d" checked style="width:auto"> Descripción</span><span><input type="checkbox" id="e_p" checked style="width:auto"> Precio</span><span><input type="checkbox" id="e_u" style="width:auto"> Ubicación</span></label><div class="w mut" style="font-size:12px">Las etiquetas van en otra impresora: abre el sistema con el icono <b>Punto de Venta - Elegir impresora</b> y escoge tu impresora de etiquetas.</div><div class="acc"><button class="s" id="eCan">Cancelar</button><button id="eOk">Imprimir</button></div></div></dialog>
 <dialog id="dB"><h2>Borrar ventas canceladas</h2><div class="f"><div class="w mut" id="bTxt"></div><input class="w" type="password" id="bPin" placeholder="Contraseña de administrador"><div id="bErr" class="msg bad w"></div><div class="acc"><button class="s" id="bCan">Cancelar</button><button class="d" id="bOk">Borrar</button></div></div></dialog>
 <dialog id="dA"><h2>Entrar como administrador</h2><div class="f"><input class="w" type="password" id="aPin" placeholder="Contraseña de administrador"><div id="aErr" class="msg bad w"></div><div class="acc"><button class="s" id="aCan">Cancelar</button><button id="aOk">Entrar</button></div></div></dialog>
+<div id="lb" hidden><img id="lbImg" alt=""><span>✕</span></div>
 <button id="bAyuda" hidden title="Ayuda">?</button>
 <div id="ticket"></div>
 
@@ -226,10 +235,11 @@ const $$=(s)=>[...document.querySelectorAll(s)];
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r2=n=>Math.round(n*100)/100;
+const baja=p=>{const u=Number(CFG.plata)||20,c=Number(p.costo);return c>0&&c<u};
 const say=(id,t,c)=>{$(id).textContent=t||'';$(id).className='msg '+(c||'');if(t&&c==='ok')toast(t)};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent='✓ '+t;document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),2600);setTimeout(()=>d.remove(),3100)}
-const DEF={nombre:"REFACCIONARIA LOS PEPE'S SEPULVEDA",dueno:'JOSE SEPULVEDA RODRIGUEZ',direccion:'GRAL. ISMAEL LARES 103-A\nFRACC. ARBOLEDA C.P. 34114',rfc:'SERJ 541115-IR8',pie:'¡Gracias por su compra!'};
-let CFG={...DEF},vista='venta',carrito=[],desc=0,t1,t2;
+const DEF={nombre:"REFACCIONARIA LOS PEPE'S SEPULVEDA",dueno:'JOSE SEPULVEDA RODRIGUEZ',direccion:'GRAL. ISMAEL LARES 103-A\nFRACC. ARBOLEDA C.P. 34114',rfc:'SERJ 541115-IR8',pie:'¡Gracias por su compra!',plata:'20'};
+let CFG={...DEF},vista='venta',carrito=[],desc=0,pct=0,t1,t2;
 const ROL=()=>localStorage.getItem('pv_rol')||'caja';
 const CAJA=()=>localStorage.getItem('pv_caja')||'';
 
@@ -294,17 +304,17 @@ async function cargaStats(){
 
 /* ---------- Venta ---------- */
 const sub=()=>r2(carrito.reduce((a,i)=>a+i.precio*i.cantidad,0));
-const totalF=()=>r2(Math.max(0,sub()-Math.min(desc,sub())));
+const descTot=()=>Math.min(sub(),r2(sub()*Math.min(100,pct)/100+desc)),totalF=()=>r2(Math.max(0,sub()-descTot()));
 function agrega(p){
   const x=carrito.find(i=>i.id===p.id);
-  if(x)x.cantidad++;else carrito.push({id:p.id,codigo:p.codigo,nombre:p.nombre,precio:Number(p.precio),cantidad:1,existencia:p.existencia,foto:p.foto,ubicacion:p.ubicacion,auto:p.codigo_auto});
+  if(x)x.cantidad++;else carrito.push({id:p.id,codigo:p.codigo,nombre:p.nombre,precio:Number(p.precio),cantidad:1,existencia:p.existencia,foto:p.foto,ubicacion:p.ubicacion,auto:p.codigo_auto,costo:p.costo});
   pintaCarrito();
 }
 function pintaCarrito(){
-  $('total').textContent=money(totalF());$('bCobrar').disabled=!carrito.length;
+  $('total').textContent=money(totalF());$('descTxt').textContent=descTot()>0?`Descuento aplicado: -${money(descTot())}`:'';$('bCobrar').disabled=!carrito.length;
   $('carrito').innerHTML=!carrito.length?'<div class="vacio"><div class="ill">🛒</div>Escanea una pieza para empezar la venta<br><small>El lector de código de barras funciona solo, sin hacer clic</small></div>':
   '<table><thead><tr><th>Pieza</th><th class="n">Precio</th><th class="n">Cant.</th><th class="n">Importe</th><th></th></tr></thead><tbody>'+
-  carrito.map((i,n)=>`<tr class="${i.precio>0?'':'rojo'}"><td>${thumb(i)}${esc(i.nombre)}<br><small>${i.ubicacion?'📍 '+esc(i.ubicacion)+' · ':''}<span class="${i.auto?'auto':''}">${esc(i.codigo)}</span></small>${i.precio>0?'':' <span class="tag">Escribe el precio</span>'}</td>
+  carrito.map((i,n)=>`<tr class="${baja(i)?'plata':(i.precio>0?'':'rojo')}"><td>${thumb(i)}${esc(i.nombre)}<br><small>${i.ubicacion?'📍 '+esc(i.ubicacion)+' · ':''}<span class="${i.auto?'auto':''}">${esc(i.codigo)}</span></small>${i.precio>0?'':' <span class="tag">Escribe el precio</span>'}</td>
   <td class="n"><input type="number" step="0.01" min="0" data-n="${n}" data-c="precio" value="${i.precio||''}" placeholder="Precio"${i.precio>0?'':' style="border:2px solid #dc2626;background:#fef2f2"'}></td>
   <td class="n"><input type="number" min="1" data-n="${n}" data-c="cantidad" value="${i.cantidad}" style="width:64px"></td>
   <td class="n">${money(i.precio*i.cantidad)}</td><td><button class="s" data-x="${n}">✕</button></td></tr>`).join('')+'</tbody></table>';
@@ -317,7 +327,7 @@ const sn=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const buscaQ=(r,q)=>{sn(limpia(q)).split(/\s+/).filter(Boolean).slice(0,6).forEach(w=>{const k=w.replace(/[^a-z0-9]/g,'');r=r.or(`busqueda.ilike.%${w}%`+(k.length>2&&k!==w?`,busqueda.ilike.%${k}%`:''))});return r};
 async function porCodigo(c){c=c.replace(/[,()]/g,'');const u=c.toUpperCase();const {data}=await db.from('pv_productos').select('*').or(`codigo.eq.${c},clave.eq.${c},codigo.eq.${u},clave.eq.${u}`).limit(1);return data&&data[0]}
 let sel=-1,res=[],tk=0;
-function pintaSug(){$('sug').hidden=!res.length;$('sug').innerHTML=res.map((p,i)=>`<div data-i="${i}" class="${i===sel?'act':''} ${p.precio>0?'':'rojo'}">${esc(p.nombre)} <b class="${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</b><br><small>${p.ubicacion?'📍 '+esc(p.ubicacion)+' · ':''}<span class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</span>${p.clave?' · '+esc(p.clave):''} · ${esc(p.marca)} ${esc(p.compatibilidad)}</small></div>`).join('')}
+function pintaSug(){$('sug').hidden=!res.length;$('sug').innerHTML=res.map((p,i)=>`<div data-i="${i}" class="${i===sel?'act':''} ${baja(p)?'plata':(p.precio>0?'':'rojo')}">${p.foto?thumb(p):''}${esc(p.nombre)} <b class="${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</b><br><small>${p.ubicacion?'📍 '+esc(p.ubicacion)+' · ':''}<span class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</span>${p.clave?' · '+esc(p.clave):''}${ROL()==='principal'&&p.codigo_prov?' · 🏷️ '+esc(p.codigo_prov):''} · ${esc(p.marca)} ${esc(p.compatibilidad)}</small></div>`).join('')}
 $('q').onkeydown=async e=>{
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;pintaSug();return}
   if(e.key==='Escape'){if(!res.length)$('q').value='';res=[];sel=-1;pintaSug();return}
@@ -335,9 +345,10 @@ $('q').onkeydown=async e=>{
 $('q').oninput=()=>{clearTimeout(t1);sel=-1;const my=++tk,q=$('q').value.replace(/^\d{1,2}\*/,'').trim();
   if(limpia(q).length<2){res=[];pintaSug();return}
   t1=setTimeout(async()=>{const {data}=await buscaQ(db.from('pv_productos').select('*'),q).order('nombre').limit(10);if(my!==tk)return;res=data||[];pintaSug()},200)};
-$('sug').onclick=e=>{const d=e.target.closest('div[data-i]');if(!d)return;agrega(res[+d.dataset.i]);res=[];sel=-1;pintaSug();$('q').value='';foco()};
+$('sug').onclick=e=>{if(e.target.closest('img.th'))return;const d=e.target.closest('div[data-i]');if(!d)return;agrega(res[+d.dataset.i]);res=[];sel=-1;pintaSug();$('q').value='';foco()};
 $('desc').oninput=()=>{desc=Math.max(0,Number($('desc').value)||0);pintaCarrito()};
-$('bVaciar').onclick=()=>{if(carrito.length&&!confirm('¿Vaciar la venta actual?'))return;carrito=[];desc=0;$('desc').value=0;pintaCarrito();say('vMsg');foco()};
+$('pct').oninput=()=>{pct=Math.min(100,Math.max(0,Number($('pct').value)||0));pintaCarrito()};
+$('bVaciar').onclick=()=>{if(carrito.length&&!confirm('¿Vaciar la venta actual?'))return;carrito=[];desc=0;pct=0;$('desc').value=0;$('pct').value=0;pintaCarrito();say('vMsg');foco()};
 
 const calcCam=()=>{const f=(Number($('c_pago').value)||0)<totalF();$('cCam').textContent=f?'':'Cambio: '+money(Number($('c_pago').value)-totalF());$('cOk').disabled=f};
 $('bCobrar').onclick=()=>{if(carrito.some(i=>!(i.precio>0))&&!confirm('Hay piezas sin precio ($0.00). ¿Cobrar así?'))return;say('cErr');$('qk').innerHTML='<button class="s" data-m="0">Exacto</button>'+[50,100,200,500,1000].filter(m=>m>=totalF()).slice(0,4).map(m=>`<button class="s" data-m="${m}">${money(m)}</button>`).join('');$('cTot').textContent=money(totalF());$('c_pago').value=totalF();calcCam();$('dC').showModal();$('c_pago').select()};
@@ -345,10 +356,10 @@ $('c_pago').oninput=calcCam;$('qk').onclick=e=>{if(e.target.dataset.m===undefine
 $('c_pago').onkeydown=e=>{if(e.key==='Enter'&&!$('cOk').disabled)$('cOk').click()};
 $('cOk').onclick=async()=>{
   $('cOk').disabled=true;
-  const {data:id,error}=await db.rpc('pv_registrar_venta',{items:carrito.map(i=>({id:i.id,cantidad:i.cantidad,precio:i.precio})),pago:Number($('c_pago').value),descuento:desc,metodo:$('c_met').value,caja:CAJA()});
+  const {data:id,error}=await db.rpc('pv_registrar_venta',{items:carrito.map(i=>({id:i.id,cantidad:i.cantidad,precio:i.precio})),pago:Number($('c_pago').value),descuento:descTot(),metodo:$('c_met').value,caja:CAJA()});
   if(error){say('cErr',error.message,'bad');$('cOk').disabled=false;return}
   $('dC').close();const v=await ventaFull(id);
-  carrito=[];desc=0;$('desc').value=0;pintaCarrito();beep(1);
+  carrito=[];desc=0;pct=0;$('desc').value=0;$('pct').value=0;pintaCarrito();beep(1);
   say('vMsg',`Venta #${id} registrada. Cambio: ${money(v.cambio)}`,'ok');cargaStats();if(localStorage.getItem('pv_auto')!=='no')imprime(v);
 };
 async function ventaFull(id){
@@ -363,7 +374,7 @@ function imprime(v){const px=document.getElementById('pgst');px&&px.remove();
   const f=new Date(v.fecha).toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'});
   $('ticket').innerHTML=`${CFG.logo?`<img id="tkLogo" src="${CFG.logo}">`:''}<div class="c"><b>${esc(CFG.nombre)}</b><br>${esc(CFG.dueno)}<br>${esc(CFG.direccion).replace(/\n/g,'<br>')}${CFG.rfc?'<br>RFC: '+esc(CFG.rfc):''}</div><div class="l"></div>
   <div class="r"><span>Folio: ${String(v.id).padStart(6,'0')}</span><span>${f}</span></div><div>Pago: ${esc(v.metodo)}${v.caja?' · '+esc(v.caja):''}</div><div class="l"></div>
-  ${v.items.map(i=>`<div>${esc(i.nombre)}</div><div class="r"><span>${i.cantidad} x ${money(i.precio)}</span><span>${money(i.importe)}</span></div>`).join('')}<div class="l"></div>
+  ${v.items.map(i=>`<div>${i.clave?'['+esc(i.clave)+'] ':''}${esc(i.nombre)}</div><div class="r"><span>${i.cantidad} x ${money(i.precio)}</span><span>${money(i.importe)}</span></div>`).join('')}<div class="l"></div>
   ${v.descuento>0?`<div class="r"><span>Descuento</span><span>-${money(v.descuento)}</span></div>`:''}
   <div class="r t"><span>TOTAL</span><span>${money(v.total)}</span></div><div class="r"><span>Pago</span><span>${money(v.pago)}</span></div>
   <div class="r"><span>Cambio</span><span>${money(v.cambio)}</span></div><div class="l"></div><div class="c">${esc(CFG.pie)}</div>`;
@@ -391,9 +402,9 @@ const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${se
   $('bRen').hidden=!(k&&curC!=='');$('bBorraSec').hidden=!k;$('bBorraSec').textContent=curC===''?'Borrar piezas sin carpeta':'Borrar carpeta'};
 function pintaCat(){
   $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill">📂</div>'+(curC&&curC!=='*'&&!$('cq').value.trim()?'Esta carpeta está vacía.<br><small>Importa tu Excel con el botón de arriba o crea una pieza nueva.</small>':'Sin resultados.<br><small>Escanea un código nuevo para registrarlo o importa tu Excel.</small>')+'</div>':
-  '<table><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Descripción</th><th>Clave</th><th>Código</th><th>Ubicación</th><th class="n">P. público</th><th class="n">Costo</th><th class="n">C. nuevo</th><th class="n">Exist.</th><th></th></tr></thead><tbody>'+
-  lista.map(p=>`<tr class="${p.precio>0?'':'rojo'}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+esc(p.marca)+(p.sector?' · <b>'+esc(p.sector)+'</b>':'')+'</small>':''}</td><td>${esc(p.clave)}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td>${esc(p.ubicacion)}</td>
-  <td class="n ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td><td class="n">${money(p.costo)}</td><td class="n">${money(p.costo_nuevo)}</td><td class="n">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
+  '<table><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Descripción</th><th>Clave</th><th>Código</th><th>Cód. proveedor</th><th>Ubicación</th><th class="n">P. público</th><th class="n">Costo s/IVA</th><th class="n">Costo c/IVA</th><th class="n">C. nuevo</th><th class="n">Exist.</th><th></th></tr></thead><tbody>'+
+  lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+esc(p.marca)+(p.sector?' · <b>'+esc(p.sector)+'</b>':'')+'</small>':''}</td><td>${esc(p.clave)}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td><small>${esc(p.codigo_prov)}</small></td><td>${esc(p.ubicacion)}</td>
+  <td class="n ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td><td class="n">${money(p.costo)}</td><td class="n">${money(p.costo_iva)}</td><td class="n">${money(p.costo_nuevo)}</td><td class="n">${p.existencia}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
 }
 $('cq').oninput=()=>{clearTimeout(tc);say('cMsg');if(curC===null&&$('cq').value.trim())mostrarLista('*');tc=setTimeout(cargaCat,250)};
 $('cBajo').onchange=()=>cargaCat();$('cFil').onchange=()=>cargaCat();$('cSec').onchange=()=>{updE();cargaCat()};$('chB').onclick=()=>{$('cBajo').checked=true;ir('catalogo')};
@@ -406,18 +417,18 @@ $('tabla').onclick=e=>{if(e.target.id==='bMas'){off+=200;cargaCat(true);return}i
 $('bNuevo').onclick=()=>abre({sector:curC&&curC!=='*'?curC:''});
 function abre(p){
   say('pErr');$('dPt').textContent=p.id?'Editar pieza':'Nueva pieza';
-  const m={id:'id',codigo:'codigo',clave:'clave',ubic:'ubicacion',sector:'sector',costo:'costo',coston:'costo_nuevo',marca:'marca',nombre:'nombre',compat:'compatibilidad',precio:'precio',exist:'existencia',min:'minimo'};
-  for(const k in m)$('p_'+k).value=p[m[k]]??(['precio','exist','min','costo','coston'].includes(k)?0:'');
+  const m={id:'id',codigo:'codigo',clave:'clave',ubic:'ubicacion',sector:'sector',costo:'costo',coston:'costo_nuevo',prov:'codigo_prov',costoiva:'costo_iva',marca:'marca',nombre:'nombre',compat:'compatibilidad',precio:'precio',exist:'existencia',min:'minimo'};
+  for(const k in m)$('p_'+k).value=p[m[k]]??(['precio','exist','min','costo','coston','costoiva'].includes(k)?0:'');
   $('p_foto').value='';$('pDel').hidden=!p.id;$('dP').showModal();pintaBC();(p.codigo?$('p_nombre'):$('p_codigo')).focus();
 }
 const id0=()=>$('p_id').value;$('pCan').onclick=()=>$('dP').close();$('dP').onclose=foco;
 const reducir=(f,max)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('imagen')),'image/jpeg',.8)};i.onerror=()=>no(new Error('imagen no válida'));i.src=URL.createObjectURL(f)});
 $('pOk').onclick=async()=>{
   const v=k=>$(k).value.trim(),nu=k=>Number($(k).value)||0,id=$('p_id').value;
-  const b={codigo:v('p_codigo'),clave:v('p_clave'),ubicacion:v('p_ubic'),sector:v('p_sector'),nombre:v('p_nombre'),marca:v('p_marca'),compatibilidad:v('p_compat'),
+  const b={codigo:v('p_codigo'),clave:v('p_clave'),ubicacion:v('p_ubic'),sector:v('p_sector'),codigo_prov:v('p_prov'),costo_iva:nu('p_costoiva'),nombre:v('p_nombre'),marca:v('p_marca'),compatibilidad:v('p_compat'),
     precio:nu('p_precio'),costo:nu('p_costo'),costo_nuevo:nu('p_coston'),existencia:parseInt($('p_exist').value)||0,minimo:parseInt($('p_min').value)||0,actualizado:new Date().toISOString()};
   if(!b.codigo&&!id){b.codigo=b.clave||Date.now().toString().slice(-10);b.codigo_auto=!b.clave;$('p_codigo').value=b.codigo;pintaBC()}
-  const o=lista.find(p=>String(p.id)===id);if(o&&o.codigo!==b.codigo)b.codigo_auto=false;
+  if(b.costo>0&&!b.costo_iva)b.costo_iva=r2(b.costo*1.16);const o=lista.find(p=>String(p.id)===id);if(o&&o.codigo!==b.codigo)b.codigo_auto=false;
   if(!b.codigo||!b.nombre)return say('pErr','La descripción es obligatoria.','bad');
   const r=id?await db.from('pv_productos').update(b).eq('id',id).select().single():await db.from('pv_productos').insert(b).select().single();
   if(r.error)return say('pErr',r.error.code==='23505'?'Ya existe una pieza con ese código.':r.error.message,'bad');
@@ -622,15 +633,18 @@ $('fLista').onclick=async e=>{const d=e.target.dataset;
     const se=(prompt('Serie y folio de la factura (opcional):','')||'').trim();const {error}=await db.rpc('pv_marcar_facturada',{fid:+d.fm,folio_fiscal:u.toUpperCase(),serie:se});error?say('fMsg',error.message,'bad'):cargaFact()}
   if(d.fc)pideClave('Se cancelará esta solicitud de factura.',async k=>{const {error}=await db.rpc('pv_cancelar_factura',{fid:+d.fc,clave:k});if(error)return error.message;cargaFact();return''})};
 $('bExpF').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(FACT.map(f=>({'Fecha':new Date(f.fecha).toLocaleDateString('es-MX'),'Venta':f.venta_id||'','Concepto':f.concepto,'RFC emisor':f.emisor_rfc,'RFC':f.rfc,'Razón social':f.razon_social,'Régimen':f.regimen,'CP':f.cp,'Uso CFDI':f.uso_cfdi,'Forma de pago':f.forma_pago,'Subtotal':f.subtotal,'IVA':f.iva,'Total':f.total,'Correo':f.email,'Estado':f.estado,'UUID':f.uuid,'Folio':f.folio}))),'Facturas');XLSX.writeFile(wb,'facturas.xlsx')};
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('img.th');if(i){$('lbImg').src=i.src;$('lb').hidden=false}else if(!$('lb').hidden)$('lb').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('lb').hidden)$('lb').hidden=true});
 let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('bInst').hidden=false});
 $('bInst').onclick=()=>{ip&&ip.prompt();$('bInst').hidden=true};
 
 /* ---------- Excel: importar / exportar ---------- */
 const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-const ALIAS={clave:['clave','cve','claveyp','yp'],codigo:['codigo','barras','sku','code','ean','upc','referencia','noparte','numerodeparte','parte'],ubicacion:['ubicacion','ub','ubic','pasillo','anaquel'],
+const ALIAS={clave:['clave','cve','claveyp','yp','claveap','ap'],proveedor:['codigoproveedor','codproveedor','codigouniversal','universal','proveedor','codigoprov'],
+  codigo:['codigo','barras','sku','code','ean','upc','referencia','noparte','numerodeparte','parte'],ubicacion:['ubicacion','ub','ubi','ubic','pasillo','anaquel'],
   nombre:['nombre','descripcion','producto','articulo','pieza','concepto','detalle'],marca:['marca','fabricante'],
   compatibilidad:['compatibilidad','compatible','modelo','vehiculo','aplicacion','unidad'],precio:['precio','preciopublico','precioventa','pventa','publico','pvp','mostrador'],
-  costonuevo:['costonuevo','costonvo','nuevocosto','nuevo'],costo:['costo','costoactual','preciocompra','compra'],
+  costonuevo:['costonuevo','costonvo','nuevocosto','nuevo'],costoiva:['costoconiva','costociva','costocoiva','civa','coniva'],costo:['costo','costosiniva','costosiva','costoactual','preciocompra','compra'],
   existencia:['existencia','stock','cantidad','inventario','piezas','cant'],minimo:['minimo','stockminimo','min'],sector:['sector','carpeta','seccion','categoria','departamento','familia','linea','area']};
 const num=v=>{const n=typeof v==='number'?v:parseFloat(String(v??'').replace(/[$,\s]/g,''));return isNaN(n)?0:n};
 const txt=v=>String(v??'').trim();
@@ -707,44 +721,98 @@ async function subeFotos(pend){ // pend: Map(código → imagen). Sube solo a pi
     say('cMsg',`Subiendo fotos… ${Math.min(k,todo.length)} de ${todo.length}`)}};
   await Promise.all([w(),w(),w(),w(),w()]);return ok;
 }
+const CAMPOS=[['nombre','Descripción *'],['clave','Clave interna (ej. AP1)'],['codigo','Código de barras (si el Excel trae uno)'],['proveedor','Código del proveedor (no sale al público)'],['ubicacion','Ubicación 1'],['ubicacion2','Ubicación 2'],['existencia','Cantidad / existencia'],['costo','Costo sin IVA'],['costoiva','Costo con IVA'],['precio','Precio público con IVA'],['costonuevo','Costo nuevo'],['marca','Marca'],['compatibilidad','Compatibilidad'],['minimo','Mínimo'],['sector','Carpeta']];
+let IMP=null;
+const letra=i=>{let s='',n=i+1;while(n>0){s=String.fromCharCode(65+(n-1)%26)+s;n=Math.floor((n-1)/26)}return s};
+function adivina(rows){ // hoja sin encabezados: reconoce las columnas por lo que trae cada una
+  const top=rows.slice(0,400),w=Math.max(0,...top.map(r=>r.length)),pat=/^[A-Za-z]{1,4}-?\d+[A-Za-z]?$/;
+  const col=i=>top.map(r=>r[i]).filter(x=>x!==''&&x!=null),hay=i=>col(i).length;
+  let cl=-1,best=0;for(let i=0;i<w;i++){const v=col(i),n=v.filter(x=>pat.test(String(x).trim())).length;if(v.length>=5&&n/v.length>.6&&n>best){best=n;cl=i}}
+  let nom=0,mx=-1;for(let i=0;i<w;i++){const v=col(i).filter(x=>typeof x==='string'),a=v.length>=3?v.reduce((s,x)=>s+x.length,0)/v.length:0;if(a>mx){mx=a;nom=i}}
+  if(cl===3&&w>=9){const c2={clave:3,existencia:2,proveedor:4,ubicacion:5,ubicacion2:6,nombre:7,costo:8};if(w>=10)c2.costoiva=9;if(w>=11)c2.precio=10;
+    const f0=top.findIndex(r=>pat.test(String(r[3]??'').trim()));return{h:(f0<0?1:f0)-1,cols:c2,n:0}}
+  const cols={nombre:nom};if(cl>=0)cols.clave=cl;
+  const fr=cl>=0?top.findIndex(r=>pat.test(String(r[cl]??'').trim())):1;
+  const ints=i=>hay(i)>=5&&col(i).filter(x=>typeof x==='number'&&Number.isInteger(x)&&x>=0).length/hay(i)>.9,nums=i=>hay(i)>=5&&col(i).filter(x=>typeof x==='number').length/hay(i)>.8;
+  for(let i=(cl>=0?cl:nom)-1;i>=0;i--)if(ints(i)){cols.existencia=i;break}
+  for(let i=nom+1;i<w;i++)if(nums(i)){cols.costo=i;break}
+  if(cl>=0&&cl+1<nom&&hay(cl+1)>=3)cols.proveedor=cl+1;
+  const ini=(cols.proveedor!==undefined?cols.proveedor:cl)+1,libres=[];
+  for(let i=ini;i<nom;i++)if(hay(i)>=3)libres.push(i);
+  if(libres.length){cols.ubicacion=libres[0];if(libres.length>1)cols.ubicacion2=libres[libres.length-1]}
+  return{h:(fr<0?0:fr)-1,cols,n:0};
+}
+const firma=(rows,d,w)=>w+'|'+(d.h>=0?(rows[d.h]||[]).join('|').slice(0,160):'sin-encabezado');
+function infoHoja(nm){IMP.sh=IMP.sh||{};if(IMP.sh[nm])return IMP.sh[nm];
+  const rows=XLSX.utils.sheet_to_json(IMP.wb.Sheets[nm],{header:1,defval:'',range:0}),w=Math.max(0,...rows.slice(0,400).map(r=>r.length));
+  let d=detecta(rows);if(!d||d.n<2||d.cols.nombre===undefined)d=adivina(rows);
+  const fk=firma(rows,d,w),rec=JSON.parse(localStorage.getItem('pv_maps')||'{}')[fk];if(rec)d={h:rec.h,cols:rec.cols};
+  return IMP.sh[nm]={rows,w,h:d.h,cols:d.cols,fk}}
+function pintaMapeo(){const S=infoHoja($('i_hoja').value),cx=S.cols;$('i_fila').value=S.h+2;
+  const ej=i=>{const a=[];for(let r=Math.max(0,S.h+1);r<S.rows.length&&a.length<2;r++){const v=S.rows[r][i];if(v!==''&&v!=null)a.push(String(v).slice(0,14))}return a.join(', ')};
+  const opts='<option value="">— no usar —</option>'+[...Array(S.w)].map((_,i)=>{const h0=S.h>=0&&S.rows[S.h]&&S.rows[S.h][i]!==''&&S.rows[S.h][i]!=null?String(S.rows[S.h][i]).slice(0,16)+' — ':'';return `<option value="${i}">${letra(i)} · ${esc(h0+ej(i))}</option>`}).join('');
+  $('iMap').innerHTML=CAMPOS.map(([k,t])=>`<label>${t}<select data-k="${k}">${opts}</select></label>`).join('');
+  $$('#iMap select').forEach(x=>{if(cx[x.dataset.k]!==undefined)x.value=String(cx[x.dataset.k])})}
 $('fx').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;e.target.value='';const SEC=(curC&&curC!=='*')?curC:(curC===''?'':(prompt('¿En qué carpeta guardo estas piezas?\nEscribe el nombre (si no existe, se crea).\nDéjalo vacío si tu Excel ya trae una columna "Carpeta".','')||'').trim());say('cMsg','Leyendo tu Excel…');
-  try{
-    const buf=await f.arrayBuffer(),wb=XLSX.read(buf),m=new Map(),gen=new Set(),byC=new Map(),byN=new Map(),pend=new Map();let hojas=0,seq=0,fotos={};
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  const SEC=(curC&&curC!=='*')?curC:(curC===''?'':(prompt('¿En qué carpeta guardo estas piezas?\nEscribe el nombre (si no existe, se crea).\nDéjalo vacío si tu Excel ya trae una columna "Carpeta".','')||'').trim());
+  say('cMsg','Leyendo tu Excel…');
+  try{const buf=await f.arrayBuffer(),wb=XLSX.read(buf);let fotos={};
     try{if(window.JSZip&&/\.xlsx$/i.test(f.name))fotos=await fotosExcel(buf)}catch(err){}
+    IMP={wb,fotos,SEC,sh:{}};
+    const tam=n=>XLSX.utils.decode_range(wb.Sheets[n]['!ref']||'A1').e.r+1;
+    $('i_hoja').innerHTML=wb.SheetNames.map(n=>`<option value="${esc(n)}">${esc(n)} (${tam(n)} filas)</option>`).join('');
+    $('i_hoja').value=wb.SheetNames.reduce((a,b)=>tam(b)>tam(a)?b:a);
+    $('iTxt').textContent=`Archivo: ${f.name}. Revisa que cada dato esté en su columna. Lo que elijas se recuerda para la próxima vez.`;
+    say('cMsg');say('iErr');pintaMapeo();$('dI').showModal()}
+  catch(err){say('cMsg','No pude leer ese archivo: '+err.message,'bad')}
+};
+$('iAP').onclick=()=>{const S=infoHoja($('i_hoja').value),p=S.rows.findIndex(r=>/^[A-Za-z]{1,4}-?\d+[A-Za-z]?$/.test(String(r[3]??'').trim())),m={clave:3,existencia:2,proveedor:4,ubicacion:5,ubicacion2:6,nombre:7,costo:8,costoiva:9,precio:10};
+  $$('#iMap select').forEach(x=>{const v=m[x.dataset.k];x.value=v!==undefined&&v<S.w?String(v):''});$('i_fila').value=(p<0?2:p)+1};
+$('i_hoja').onchange=pintaMapeo;$('iCan').onclick=()=>$('dI').close();
+$('iOk').onclick=async()=>{const nm=$('i_hoja').value,S=infoHoja(nm),cols={};
+  $$('#iMap select').forEach(x=>{if(x.value!=='')cols[x.dataset.k]=+x.value});
+  if(cols.nombre===undefined)return say('iErr','Elige la columna de la descripción.','bad');
+  const fila=Math.max(1,+$('i_fila').value||1)-1;
+  try{const m=JSON.parse(localStorage.getItem('pv_maps')||'{}');m[S.fk]={h:fila-1,cols};Object.keys(m).slice(0,-30).forEach(k=>delete m[k]);localStorage.setItem('pv_maps',JSON.stringify(m))}catch(e){}
+  $('dI').close();await corre(nm,S.rows,cols,fila,$('i_iva').checked)};
+async function corre(nm,rows,cols,fila,IVA){
+  const SEC=IMP.SEC,fotos=IMP.fotos;
+  try{
+    const m=new Map(),gen=new Set(),byC=new Map(),byN=new Map(),pend=new Map();let seq=0;
+    say('cMsg','Revisando lo que ya tienes…');
     for(let o=0;;o+=1000){const {data}=await db.from('pv_productos').select('*').order('id').range(o,o+999);
       (data||[]).forEach(p=>{byC.set(p.codigo,p);byN.set(norm(p.nombre+p.marca),p)});if(!data||data.length<1000)break}
     const base=String(Date.now()%1e8).padStart(8,'0');
-    for(const nm of wb.SheetNames){
-      const rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,defval:'',range:0});
-      const d=detecta(rows);if(!d||d.cols.nombre===undefined)continue;hojas++;
-      rows.slice(d.h+1).forEach((r,ix)=>{const c=k=>d.cols[k]===undefined?'':r[d.cols[k]];
-        const nombre=txt(c('nombre'));if(!nombre||/^(total|suma)/i.test(nombre))return;
-        const clave=txt(c('clave')),marca=txt(c('marca'));let codigo=txt(c('codigo'))||clave,auto=false;
-        if(!codigo){const o=byN.get(norm(nombre+marca));if(o){codigo=o.codigo;auto=o.codigo_auto}else{codigo='2'+base+String(++seq).padStart(4,'0');gen.add(codigo);auto=true}}
-        const old=byC.get(codigo),pick=(k,cv,key,def)=>{const v=c(k);return v!==''?cv(v):(old?old[key]:def)},ent=v=>Math.trunc(num(v));
-        m.set(codigo,{codigo,codigo_auto:auto,nombre,sector:(c('sector')!==''?txt(c('sector')):(SEC||(old?old.sector:''))),clave:pick('clave',txt,'clave',''),ubicacion:pick('ubicacion',txt,'ubicacion',''),marca:pick('marca',txt,'marca',''),
-          compatibilidad:pick('compatibilidad',txt,'compatibilidad',''),precio:pick('precio',num,'precio',0),costo:pick('costo',num,'costo',0),costo_nuevo:pick('costonuevo',num,'costo_nuevo',0),
-          existencia:pick('existencia',ent,'existencia',0),minimo:pick('minimo',ent,'minimo',0),actualizado:new Date().toISOString()});
-        const im=fotos[nm]&&fotos[nm].get(d.h+1+ix);if(im)pend.set(codigo,im)});
-    }
+    rows.slice(fila).forEach((r,ix)=>{const c=k=>cols[k]===undefined?'':r[cols[k]];
+      const nombre=txt(c('nombre'));if(!nombre||/^(total|suma)/i.test(nombre))return;
+      const clave=txt(c('clave')),marca=txt(c('marca'));let codigo=txt(c('codigo'))||clave,auto=false;
+      if(!codigo){const o=byN.get(norm(nombre+marca));if(o){codigo=o.codigo;auto=o.codigo_auto}else{codigo='2'+base+String(++seq).padStart(4,'0');gen.add(codigo);auto=true}}
+      const old=byC.get(codigo),pick=(k,cv,key,def)=>{const v=c(k);return v!==''?cv(v):(old?old[key]:def)},ent=v=>Math.trunc(num(v));
+      const ub=[txt(c('ubicacion')),txt(c('ubicacion2'))].filter(Boolean).join(' / '),cv=num(c('costo')),ci=c('costoiva');
+      m.set(codigo,{codigo,codigo_auto:auto,nombre,sector:(c('sector')!==''?txt(c('sector')):(SEC||(old?old.sector:''))),clave:pick('clave',txt,'clave',''),codigo_prov:pick('proveedor',txt,'codigo_prov',''),
+        ubicacion:ub||(old?old.ubicacion:''),marca:pick('marca',txt,'marca',''),compatibilidad:pick('compatibilidad',txt,'compatibilidad',''),precio:pick('precio',num,'precio',0),
+        costo:pick('costo',num,'costo',0),costo_iva:ci!==''?num(ci):(IVA&&cv>0?r2(cv*1.16):(old?old.costo_iva:0)),costo_nuevo:pick('costonuevo',num,'costo_nuevo',0),
+        existencia:pick('existencia',ent,'existencia',0),minimo:pick('minimo',ent,'minimo',0),actualizado:new Date().toISOString()});
+      const im=fotos[nm]&&fotos[nm].get(fila+ix);if(im)pend.set(codigo,im)});
     const lote=[...m.values()],sp=lote.filter(p=>!(p.precio>0)).length;
-    if(!lote.length)return say('cMsg','No encontré piezas. Necesito al menos una columna con la descripción.','bad');
-    if(!confirm(`Encontré ${lote.length} piezas en ${hojas} hoja(s).\n${pend.size} traen foto en el Excel (se suben solas).\n${gen.size} no traían código: se crea uno automático (se marcan en amarillo).\n${sp} no tienen precio (se marcan en rojo, pero se pueden cobrar).\nLo que venga vacío en el Excel no borra lo que ya tenías.\n\n¿Importar?`))return say('cMsg');
+    if(!lote.length)return say('cMsg','No encontré piezas con esas columnas. Revisa la columna de la descripción y la primera fila de datos.','bad');
+    if(!confirm(`Encontré ${lote.length} piezas.\n${pend.size} traen foto en el Excel (se suben solas).\n${gen.size} no traían código: se crea uno automático (amarillo).\n${sp} no tienen precio (rojo, pero se pueden cobrar).\nLo que venga vacío en el Excel no borra lo que ya tenías.\n\n¿Importar?`))return say('cMsg');
     for(let i=0;i<lote.length;i+=500){
       say('cMsg',`Importando ${Math.min(i+500,lote.length)} de ${lote.length}…`);
       const {error}=await db.from('pv_productos').upsert(lote.slice(i,i+500),{onConflict:'codigo'});
       if(error)return say('cMsg','Error: '+error.message,'bad');
     }
-    if(SEC)await db.from('pv_carpetas').upsert({nombre:SEC},{onConflict:'nombre',ignoreDuplicates:true});const nf=pend.size?await subeFotos(pend):0;
+    if(SEC)await db.from('pv_carpetas').upsert({nombre:SEC},{onConflict:'nombre',ignoreDuplicates:true});
+    const nf=pend.size?await subeFotos(pend):0;
     say('cMsg',`Listo: ${lote.length} piezas importadas (${gen.size} con código automático, ${nf} fotos nuevas).`,'ok');cargaCat();cargaSectores();
     if(gen.size&&confirm(`¿Imprimir las etiquetas con código de barras de las ${gen.size} piezas nuevas?`))etiquetas(lote.filter(p=>gen.has(p.codigo)));
-  }catch(err){say('cMsg','No pude leer ese archivo: '+err.message,'bad')}
-};
+  }catch(err){say('cMsg','No pude importar: '+err.message,'bad')}
+}
 async function exportar(sec){say('cMsg','Preparando el Excel…');let data=[];
   for(let o=0;;o+=1000){let q=db.from('pv_productos').select('*').order('id').range(o,o+999);if(sec!==undefined&&sec!==null&&sec!=='*')q=q.eq('sector',sec);
     const r=await q;data=data.concat(r.data||[]);if(!r.data||r.data.length<1000)break}
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.map(p=>({'Foto':p.foto?'Sí':'','Clave':p.clave,'Código':p.codigo,'Ubicación':p.ubicacion,'Carpeta':p.sector,'Descripción':p.nombre,'Marca':p.marca,'Compatibilidad':p.compatibilidad,'Precio público':p.precio,'Costo':p.costo,'Costo nuevo':p.costo_nuevo,'Existencia':p.existencia,'Mínimo':p.minimo}))),'Productos');
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.map(p=>({'Foto':p.foto?'Sí':'','Clave':p.clave,'Código':p.codigo,'Código proveedor':p.codigo_prov,'Ubicación':p.ubicacion,'Carpeta':p.sector,'Descripción':p.nombre,'Marca':p.marca,'Compatibilidad':p.compatibilidad,'Precio público':p.precio,'Costo sin IVA':p.costo,'Costo con IVA':p.costo_iva,'Costo nuevo':p.costo_nuevo,'Existencia':p.existencia,'Mínimo':p.minimo}))),'Productos');
   XLSX.writeFile(wb,(sec&&sec!=='*'?sec.replace(/[\\/:*?"<>|]/g,'_'):'productos')+'.xlsx');say('cMsg',`Excel listo: ${data.length} piezas.`,'ok')}
 $('bExp').onclick=()=>exportar();$('bExpC').onclick=()=>exportar(curC);
 
@@ -763,7 +831,7 @@ $('histo').onclick=async e=>{const d=e.target.dataset;
   if(d.c&&confirm('¿Cancelar esta venta? Las piezas regresan a la existencia.')){const {error}=await db.rpc('pv_cancelar_venta',{vid:Number(d.c)});error?say('hMsg',error.message,'bad'):cargaHisto()}};
 
 /* ---------- Ajustes ---------- */
-function pintaCfg(){['nombre','dueno','direccion','rfc','pie'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_auto').value=localStorage.getItem('pv_auto')||'si';$('k_cop').value=localStorage.getItem('pv_copias')||'1';$('k_son').value=localStorage.getItem('pv_sonido')||'si';pintaLogo()}
+function pintaCfg(){['nombre','dueno','direccion','rfc','pie','plata'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_auto').value=localStorage.getItem('pv_auto')||'si';$('k_cop').value=localStorage.getItem('pv_copias')||'1';$('k_son').value=localStorage.getItem('pv_sonido')||'si';pintaLogo()}
 const pintaLogo=()=>{$('lgBox').innerHTML=CFG.logo?'<img class="lg" src="'+CFG.logo+'"> <button class="d" id="lgQuita" type="button">Quitar logo</button>':'<small>Sin logo. Sube una imagen; mientras más simple y con buen contraste, mejor se imprime.</small>'};
 $('k_logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
@@ -775,7 +843,7 @@ $('k_logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   pintaLogo();error?say('kMsg',error.message,'bad'):say('kMsg','Logo guardado. Saldrá en los tickets de todas las cajas.','ok');e.target.value=''};
 $('lgBox').onclick=async e=>{if(e.target.id!=='lgQuita')return;CFG.logo='';await db.from('pv_config').upsert({k:'logo',v:''},{onConflict:'k'});pintaLogo()};
 $('bGuardaCfg').onclick=async()=>{
-  const ks=['nombre','dueno','direccion','rfc','pie'];ks.forEach(k=>CFG[k]=$('k_'+k).value);
+  const ks=['nombre','dueno','direccion','rfc','pie','plata'];ks.forEach(k=>CFG[k]=$('k_'+k).value);
   const {error}=await db.from('pv_config').upsert(ks.map(k=>({k,v:CFG[k]})),{onConflict:'k'});
   localStorage.setItem('pv_caja',$('k_caja').value.trim());localStorage.setItem('pv_auto',$('k_auto').value);localStorage.setItem('pv_copias',$('k_cop').value);localStorage.setItem('pv_sonido',$('k_son').value);armaNav();
   error?say('kMsg',error.message,'bad'):say('kMsg','Guardado. Los cambios se ven en todas las computadoras.','ok');
