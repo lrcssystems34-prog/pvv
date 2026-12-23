@@ -698,15 +698,16 @@ function detecta(rows){ // encuentra solo la fila de encabezados y qué columna 
 
 /* ---------- Etiquetas directas (TSPL a la Xprinter) ---------- */
 const aAscii=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,' ').replace(/["\\]/g,"'").replace(/\s+/g,' ').trim();
-function tsplEtiq(l,o){const dim={'38x26':[38,26],'50x25':[50,25]}[o.t]||[38,26],W=Math.round(dim[0]*8),H=Math.round(dim[1]*8),cpl=Math.floor((W-16)/12);
-  const dir=(+o.g===180)?0:1;let c=`SIZE ${dim[0]} mm,${dim[1]} mm\r\nGAP 3 mm,0\r\nDIRECTION ${dir}\r\nREFERENCE 0,0\r\nSPEED 3\r\nDENSITY 10\r\n`;
+function tsplEtiq(l,o){const dim={'38x26':[38,26],'50x25':[50,25]}[o.t]||[38,26],W=Math.round(dim[0]*8),H=Math.round(dim[1]*8),cpl=Math.floor((W-28)/12);
+  const dir=(+o.g===180)?0:1;let c=`SIZE ${dim[0]} mm,${dim[1]} mm\r\nGAP 3 mm,0\r\nDIRECTION ${dir}\r\nREFERENCE 8,0\r\nSPEED 3\r\nDENSITY 10\r\n`;
   l.forEach(p=>{let y=6;c+='CLS\r\n';
     if(o.d){const ws=aAscii(p.nombre).toUpperCase().split(' '),ln=[''];ws.forEach(w=>{const k=ln.length-1;if((ln[k]+' '+w).trim().length<=cpl)ln[k]=(ln[k]+' '+w).trim();else if(ln.length<2)ln.push(w.slice(0,cpl));});
       ln.slice(0,2).forEach(t=>{if(t){c+=`TEXT ${Math.max(8,Math.round((W-12*t.length)/2))},${y},"2",0,1,1,"${t}"\r\n`;y+=22}})}
     if(o.u&&p.ubicacion){const t=('UBI: '+aAscii(p.ubicacion)).slice(0,Math.floor((W-16)/8));c+=`TEXT ${Math.max(8,Math.round((W-8*t.length)/2))},${y},"1",0,1,1,"${t}"\r\n`;y+=16}
     y+=4;const cod=aAscii(p.codigo).replace(/ /g,''),precio=o.p&&p.precio>0,pt=precio?'$'+Number(p.precio).toFixed(2):'';
-    const mod=11*cod.length+35,nar=mod*2<=W-12?2:1,bw=mod*nar,bh=Math.max(40,Math.min(96,H-y-22-(precio?34:6)));
-    c+=`BARCODE ${Math.max(6,Math.round((W-bw)/2))},${y},"128",${bh},1,0,${nar},${nar*2},"${cod}"\r\n`;
+    let mod=11*cod.length+35;try{const ob={};JsBarcode(ob,cod,{format:'CODE128'});mod=ob.encodings.reduce((a,e)=>a+e.data.length,0)||mod}catch(e){}
+    const nar=mod*2<=W-40?2:1,bw=mod*nar,bh=Math.max(40,Math.min(96,H-y-22-(precio?34:6)));
+    c+=`BARCODE ${Math.max(12,Math.round((W-bw)/2))},${y},"128",${bh},1,0,${nar},${nar*2},"${cod}"\r\n`;
     if(precio)c+=`TEXT ${Math.max(8,Math.round((W-16*pt.length)/2))},${H-30},"3",0,1,1,"${pt}"\r\n`;
     c+='PRINT 1,1\r\n'});
   return c}
