@@ -173,13 +173,13 @@ tr.plata td{background:linear-gradient(90deg,#e5e7eb,#f8fafc 50%,#cbd5e1)}
       <label>RFC (opcional)<input id="k_rfc"></label><label>Mensaje al pie del ticket<input id="k_pie"></label>
       <label>Nombre de esta caja<input id="k_caja" placeholder="Ej. Caja 2"></label>
       
-      <label>Plateado si el costo es menor a $<input id="k_plata" type="number" min="0" step="0.01"></label><label>Imprimir ticket al cobrar (esta PC)<select id="k_auto"><option value="si">Sí, automático</option><option value="no">No</option></select></label><label>Copias del ticket<select id="k_cop"><option>1</option><option>2</option><option>3</option></select></label><label>Sonido del lector<select id="k_son"><option value="si">Con sonido</option><option value="no">Sin sonido</option></select></label><div class="w"><button class="s" id="bPrueba" type="button">Imprimir ticket de prueba</button> <a href="ms-settings:printers" style="margin-left:10px">Abrir impresoras de Windows</a></div><div class="w"><b>Respaldo</b><br><small>Baja a un Excel todo tu catálogo, ventas, devoluciones, anticipos y facturas. Guárdalo en una USB o en tu correo de vez en cuando.</small><br><button class="s" id="bResp" type="button">💾 Descargar respaldo (Excel)</button></div><label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
+      <label>Plateado si el costo es menor a $<input id="k_plata" type="number" min="0" step="0.01"></label><label>Imprimir ticket al cobrar (esta PC)<select id="k_auto"><option value="si">Sí, automático</option><option value="no">No</option></select></label><label>Copias del ticket<select id="k_cop"><option>1</option><option>2</option><option>3</option></select></label><label>Sonido del lector<select id="k_son"><option value="si">Con sonido</option><option value="no">Sin sonido</option></select></label><label>Impresora de tickets (esta PC)<input id="k_imp_t" placeholder="Ej. EPSON  (parte del nombre)"></label><label>Impresora de etiquetas (esta PC)<input id="k_imp_e" placeholder="Ej. Label  (parte del nombre)"></label><div class="w mut" style="font-size:13px">Escribe una parte del nombre tal como aparece en Windows. El sistema cambia solo a esa impresora antes de imprimir tickets o etiquetas. Requiere haber ejecutado <b>instalar-impresoras</b> una vez en esta PC. Déjalo vacío para usar la impresora de Windows de siempre.</div><div class="w"><button class="s" id="bPrueba" type="button">Imprimir ticket de prueba</button> <a href="ms-settings:printers" style="margin-left:10px">Abrir impresoras de Windows</a></div><div class="w"><b>Respaldo</b><br><small>Baja a un Excel todo tu catálogo, ventas, devoluciones, anticipos y facturas. Guárdalo en una USB o en tu correo de vez en cuando.</small><br><button class="s" id="bResp" type="button">💾 Descargar respaldo (Excel)</button></div><label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
       <div id="kMsg" class="msg w"></div></div></div><div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">Cómo usar el sistema</h3>
 <details open><summary><b>Vender</b></summary><p>Escanea el código de barras o escribe en el buscador: nombre, marca, vehículo, clave, ubicación o varias palabras juntas (<i>balata ford 150</i>); no importan acentos ni guiones. Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas. Abajo del buscador están las <b>más vendidas</b> para agregarlas con un clic. Presiona <b>F2</b> para cobrar.</p></details>
 <details><summary><b>Piezas sin precio (rojo)</b></summary><p>Se pueden vender: al agregarla el cursor salta al precio. Escríbelo, cobra, y ese precio queda guardado en el catálogo para la próxima vez.</p></details>
 <details><summary><b>Catálogo y Excel</b></summary><p>En modo Administrador abre <b>Catálogo → Importar Excel</b>. Acepta cualquier Excel: encuentra solo los encabezados (clave, código, ubicación, descripción, precio público, costo, costo nuevo) y sube las <b>fotos que trae el Excel</b>. Si una pieza no trae código se crea uno automático (amarillo). Lo que venga vacío no borra lo que ya tenías. Con 30 mil piezas la primera importación tarda; espera al mensaje "Listo".</p></details>
 <details><summary><b>Etiquetas de código de barras</b></summary><p>En el Catálogo marca con la casilla las piezas que quieras (la casilla de arriba marca todas las de la pantalla) y pulsa <b>Etiquetas</b>. Elige cuántas copias de cada una, el tamaño (etiqueta 38×26 mm, rollo 80 mm o 58 mm) y qué mostrar.</p></details>
-<details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Las opciones de esta sección (ticket automático, copias, sonido) valen solo para esta computadora.</p></details>
+<details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Para que <b>tickets y etiquetas salgan en impresoras distintas</b> sin hacer nada: ejecuta una vez <b>instalar-impresoras</b> (viene en la carpeta del sistema), y en esta sección escribe una parte del nombre de cada impresora. El sistema cambia solo la predeterminada de Windows antes de imprimir. Las opciones de esta sección valen solo para esta computadora.</p></details>
 <details><summary><b>Administrador y cajas</b></summary><p>Cada PC arranca en <b>Solo venta</b>. El botón de arriba pide la contraseña para pasar a Administrador (catálogo, Excel, ajustes, cancelar ventas). Borrar piezas y borrar ventas canceladas siempre pide contraseña. Ponle nombre a cada caja arriba, para saber de cuál salió cada venta.</p></details>
 <details><summary><b>Carpetas</b></summary><p>En <b>Catálogo</b> tus piezas viven en <b>carpetas</b> (cuadritos) que tú nombras: Capós, Faros, Otras piezas… Pulsa <b>＋ Nueva carpeta</b>, escribe el nombre y elige icono y color. Abre una carpeta y ahí usa <b>Importar Excel a esta carpeta</b> (todo el Excel entra en ella), <b>Exportar esta carpeta</b> para bajar solo esas piezas, o <b>＋ Nueva pieza</b>. Marca piezas con la casilla para <b>moverlas a otra carpeta</b>, imprimir etiquetas o borrarlas. <b>Editar carpeta</b> cambia nombre, icono y color. Escribir en el buscador busca en todas las carpetas. Borrar piezas o una carpeta siempre pide la contraseña de administrador y no se puede deshacer.</p></details>
 <details><summary><b>Anticipos</b></summary><p>En la pestaña <b>Anticipos</b> registra lo que un cliente deja a cuenta de una pieza o pedido: nombre, teléfono, para qué es, precio total (opcional) y cuánto deja. Se imprime un comprobante. Cuando regrese, usa <b>Abonar</b> (si completa el total, queda como pagado) y al entregar la pieza pulsa <b>Entregado</b>. Los anticipos que recibes cada día salen en el <b>corte</b>. Cancelar un anticipo pide la contraseña de administrador. Los entregados y cancelados se pueden borrar: márcalos con la casilla y pulsa <b>Borrar seleccionados</b> (pide contraseña, no se puede deshacer).</p></details>
@@ -239,6 +239,11 @@ const $=id=>document.getElementById(id);
 const $$=(s)=>[...document.querySelectorAll(s)];
 const money=n=>'$'+Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let impAct='',cola=Promise.resolve();
+function cambiaImp(t){const n=(localStorage.getItem(t==='e'?'pv_imp_e':'pv_imp_t')||'').trim();if(!n||n===impAct)return Promise.resolve();impAct=n;
+  try{const a=document.createElement('a');a.href='pvimp:'+encodeURIComponent(n);a.style.display='none';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  return new Promise(r=>setTimeout(r,1500))}
+const imprimirCon=t=>{cola=cola.then(async()=>{await cambiaImp(t);window.print();await new Promise(r=>setTimeout(r,500))}).catch(()=>{})};
 const r2=n=>Math.round(n*100)/100;
 const baja=p=>{const u=Number(CFG.plata)||20,c=Number(p.costo);return c>0&&c<u};
 const say=(id,t,c)=>{$(id).textContent=t||'';$(id).className='msg '+(c||'');if(t&&c==='ok')toast(t)};
@@ -383,7 +388,7 @@ function imprime(v){const px=document.getElementById('pgst');px&&px.remove();
   ${v.descuento>0?`<div class="r"><span>Descuento</span><span>-${money(v.descuento)}</span></div>`:''}
   <div class="r t"><span>TOTAL</span><span>${money(v.total)}</span></div><div class="r"><span>Pago</span><span>${money(v.pago)}</span></div>
   <div class="r"><span>Cambio</span><span>${money(v.cambio)}</span></div><div class="l"></div><div class="c">${esc(CFG.pie)}</div>`;
-  const im=$('tkLogo'),go=()=>{const n=+localStorage.getItem('pv_copias')||1;for(let i=0;i<n;i++)setTimeout(()=>window.print(),150+i*1500)};im&&!im.complete?(im.onload=go,im.onerror=go):go();
+  const im=$('tkLogo'),go=()=>{const n=+localStorage.getItem('pv_copias')||1;for(let i=0;i<n;i++)setTimeout(()=>imprimirCon('t'),150+i*1500)};im&&!im.complete?(im.onload=go,im.onerror=go):go();
 }
 
 /* ---------- Catálogo ---------- */
@@ -502,7 +507,7 @@ function imprimeCorte(r,c){const px=document.getElementById('pgst');px&&px.remov
   ${r.sem&&c.dias.length?'<div class="l"></div><div><b>Por día</b></div>'+c.dias.map(d=>L(d.d+' ('+d.n+')',money(d.t))).join(''):''}
   ${c.top.length?'<div class="l"></div><div><b>Más vendido</b></div>'+c.top.map(t=>`<div>${esc(t.nombre)}</div>`+L(t.cant+' pzas',money(t.imp))).join(''):''}
   <div class="l"></div><div class="c">Impreso: ${new Date().toLocaleString('es-MX',{dateStyle:'short',timeStyle:'short'})}<br><br>Entrega: ____________<br><br>Recibe: ____________</div>`;
-  setTimeout(()=>window.print(),150)}
+  setTimeout(()=>imprimirCon('t'),150)}
 let CARP=[],accX=null,nIc='📁',nCo='#4f46e5',nEd=null;
 const ICONOS=['📁','🚗','🔧','⚡','🛞','💡','🔩','🧰','🪟','⚙️','🛢️','🧲','🔋','🚙'],COLORES=['#4f46e5','#0ea5e9','#16a34a','#f59e0b','#dc2626','#9333ea','#0d9488','#64748b'];
 async function cargaSectores(){const {data}=await db.rpc('pv_carpetas_resumen');
@@ -594,7 +599,7 @@ function imprimeAnt(a){const px=document.getElementById('pgst');px&&px.remove();
   $('ticket').innerHTML=`<div class="c"><b>${esc(CFG.nombre)}</b><br><b>COMPROBANTE DE ANTICIPO</b></div><div class="l"></div>${L('Folio',fa(a.id))}${L('Fecha',fc(a.fecha))}<div>Cliente: ${esc(a.cliente)}</div>${a.telefono?`<div>Tel: ${esc(a.telefono)}</div>`:''}<div>Concepto: ${esc(a.concepto)}</div><div class="l"></div>
   ${ps.map(p=>L(fc(p.fecha)+' '+esc(p.metodo),money(p.monto))).join('')}<div class="l"></div>${a.total>0?L('Total acordado',money(a.total)):''}${L('PAGADO',money(pag),'t')}${a.total>0?L('SALDO',money(Math.max(0,a.total-pag)),'t'):''}
   ${a.estado==='cancelado'?'<div class="c"><b>** CANCELADO **</b></div>':''}<div class="l"></div><div class="c">Conserve este comprobante.<br>No es factura.<br><br>Firma: ____________</div>`;
-  setTimeout(()=>window.print(),150)}
+  setTimeout(()=>imprimirCon('t'),150)}
 /* ---------- Facturas (solicitudes) ---------- */
 let fVid=0,FACT=[];
 const REG={'601':'General de Ley Personas Morales','603':'Personas Morales no lucrativas','605':'Sueldos y salarios','606':'Arrendamiento','612':'Personas Físicas con actividad empresarial','616':'Sin obligaciones fiscales','621':'Incorporación Fiscal','626':'RESICO'},USO={'G01':'Adquisición de mercancías','G03':'Gastos en general','S01':'Sin efectos fiscales'};
@@ -685,7 +690,7 @@ function etiquetas(l,o){
     if(ch){const w=parseFloat(s.getAttribute('width')),h=parseFloat(s.getAttribute('height'));if(w&&h){s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.removeAttribute('width');s.removeAttribute('height')}}}catch(e){}});
   const t0=document.title;document.title=' ';
   addEventListener('afterprint',()=>{const x=document.getElementById('pgst');x&&x.remove();document.title=t0},{once:true});
-  setTimeout(()=>window.print(),200);
+  setTimeout(()=>imprimirCon('e'),200);
 }
 $('bImp').onclick=()=>$('fx').click();
 let eLista=[];
@@ -844,7 +849,7 @@ function imprimeCot(){const px=document.getElementById('pgst');px&&px.remove();
   ${carrito.map(i=>`<div>${i.clave?'['+esc(i.clave)+'] ':''}${esc(i.nombre)}</div>${L(i.cantidad+' x '+money(i.precio),money(i.precio*i.cantidad))}`).join('')}<div class="l"></div>
   ${descTot()>0?L('Subtotal',money(sub()))+L('Descuento','-'+money(descTot())):''}${L('TOTAL',money(totalF()),'t')}<div class="l"></div>
   <div class="c">Cotización válida por 7 días.<br>Precios y existencia sujetos a cambio sin previo aviso.<br>Este documento no es comprobante de venta.</div><div class="l"></div><div class="c">${esc(CFG.pie)}</div>`;
-  const im=$('tkLogo'),go=()=>setTimeout(()=>window.print(),150);im&&!im.complete?(im.onload=go,im.onerror=go):go()}
+  const im=$('tkLogo'),go=()=>setTimeout(()=>imprimirCon('t'),150);im&&!im.complete?(im.onload=go,im.onerror=go):go()}
 $('bCot').onclick=()=>{if(!carrito.length){say('vMsg','Agrega piezas a la venta para poder cotizar.','bad');return}
   if(carrito.some(i=>!(i.precio>0))&&!confirm('Hay piezas sin precio ($0.00). ¿Cotizar así?'))return;say('vMsg');imprimeCot()};
 
@@ -871,7 +876,7 @@ function imprimeDev(d){const px=document.getElementById('pgst');px&&px.remove();
   ${L('Devolución',String(d.id).padStart(6,'0'))}${L('De la venta',String(d.venta).padStart(6,'0'))}${d.motivo?`<div>Motivo: ${esc(d.motivo)}</div>`:''}<div class="l"></div>
   ${d.items.map(i=>`<div>${i.clave?'['+esc(i.clave)+'] ':''}${esc(i.nombre)}</div>${L(i.cantidad+' pza(s)','')}`).join('')}<div class="l"></div>
   ${L('TOTAL A DEVOLVER',money(d.total),'t')}<div class="l"></div><div class="c"><br>Cliente: ____________<br><br>Autoriza: ____________</div>`;
-  setTimeout(()=>window.print(),150)}
+  setTimeout(()=>imprimirCon('t'),150)}
 
 /* ---------- Respaldo ---------- */
 async function pagAll(t,ord){const o=[];for(let n=0;;n+=1000){const {data,error}=await db.from(t).select('*').order(ord).range(n,n+999);if(error)throw new Error(t+': '+error.message);o.push(...(data||[]));if(!data||data.length<1000)break}return o}
@@ -887,7 +892,7 @@ $('bResp').onclick=async()=>{const b=$('bResp');b.disabled=true;try{
  }catch(e){say('kMsg','No se pudo hacer el respaldo: '+e.message,'bad')}b.disabled=false};
 
 /* ---------- Ajustes ---------- */
-function pintaCfg(){['nombre','dueno','direccion','rfc','pie','plata'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_auto').value=localStorage.getItem('pv_auto')||'si';$('k_cop').value=localStorage.getItem('pv_copias')||'1';$('k_son').value=localStorage.getItem('pv_sonido')||'si';pintaLogo()}
+function pintaCfg(){['nombre','dueno','direccion','rfc','pie','plata'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_auto').value=localStorage.getItem('pv_auto')||'si';$('k_cop').value=localStorage.getItem('pv_copias')||'1';$('k_son').value=localStorage.getItem('pv_sonido')||'si';$('k_imp_t').value=localStorage.getItem('pv_imp_t')||'';$('k_imp_e').value=localStorage.getItem('pv_imp_e')||'';pintaLogo()}
 const pintaLogo=()=>{$('lgBox').innerHTML=CFG.logo?'<img class="lg" src="'+CFG.logo+'"> <button class="d" id="lgQuita" type="button">Quitar logo</button>':'<small>Sin logo. Sube una imagen; mientras más simple y con buen contraste, mejor se imprime.</small>'};
 $('k_logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
@@ -901,7 +906,7 @@ $('lgBox').onclick=async e=>{if(e.target.id!=='lgQuita')return;CFG.logo='';await
 $('bGuardaCfg').onclick=async()=>{
   const ks=['nombre','dueno','direccion','rfc','pie','plata'];ks.forEach(k=>CFG[k]=$('k_'+k).value);
   const {error}=await db.from('pv_config').upsert(ks.map(k=>({k,v:CFG[k]})),{onConflict:'k'});
-  localStorage.setItem('pv_caja',$('k_caja').value.trim());localStorage.setItem('pv_auto',$('k_auto').value);localStorage.setItem('pv_copias',$('k_cop').value);localStorage.setItem('pv_sonido',$('k_son').value);armaNav();
+  localStorage.setItem('pv_caja',$('k_caja').value.trim());localStorage.setItem('pv_auto',$('k_auto').value);localStorage.setItem('pv_copias',$('k_cop').value);localStorage.setItem('pv_sonido',$('k_son').value);localStorage.setItem('pv_imp_t',$('k_imp_t').value.trim());localStorage.setItem('pv_imp_e',$('k_imp_e').value.trim());impAct='';armaNav();
   error?say('kMsg',error.message,'bad'):say('kMsg','Guardado. Los cambios se ven en todas las computadoras.','ok');
 };
 
