@@ -113,7 +113,7 @@ tr.plata td{background:linear-gradient(90deg,#e5e7eb,#f8fafc 50%,#cbd5e1)}
 <body>
 <div id="login" class="login card">
   <div class="ill">⚙️</div><h1>Punto de Venta</h1><p class="mut">Entra con la cuenta de tu tienda.</p>
-  <input id="lMail" type="email" placeholder="Correo"><input id="lPass" type="password" placeholder="Contraseña">
+  <input id="lMail" type="text" autocapitalize="none" autocomplete="username" placeholder="Usuario o correo"><input id="lPass" type="password" placeholder="Contraseña">
   <button id="lGo" style="width:100%">Entrar</button><div id="lMsg" class="msg bad"></div>
 </div>
 
@@ -184,11 +184,17 @@ tr.plata td{background:linear-gradient(90deg,#e5e7eb,#f8fafc 50%,#cbd5e1)}
       <label>Nombre de esta caja<input id="k_caja" placeholder="Ej. Caja 2"></label>
       
       <label>Plateado si el costo es menor a $<input id="k_plata" type="number" min="0" step="0.01"></label><label>Imprimir ticket al cobrar (esta PC)<select id="k_auto"><option value="si">Sí, automático</option><option value="no">No</option></select></label><label>Copias del ticket<select id="k_cop"><option>1</option><option>2</option><option>3</option></select></label><label>Sonido del lector<select id="k_son"><option value="si">Con sonido</option><option value="no">Sin sonido</option></select></label><div class="w mut" style="font-size:13px">🖨️ La impresora de tickets y de etiquetas se elige con el botón <b>Impresoras</b> que está a la izquierda de la pantalla.</div><div class="w"><button class="s" id="bPrueba" type="button">Imprimir ticket de prueba</button> <a href="ms-settings:printers" style="margin-left:10px">Abrir impresoras de Windows</a></div><div class="w"><b>Respaldo</b><br><small>Baja a un Excel todo tu catálogo, ventas, devoluciones, anticipos y facturas. Guárdalo en una USB o en tu correo de vez en cuando.</small><br><button class="s" id="bResp" type="button">💾 Descargar respaldo (Excel)</button></div><label class="w">Logo del ticket (se vuelve blanco y negro)<input type="file" id="k_logo" accept="image/*"></label><div class="w" id="lgBox"></div><div class="acc"><button class="s" id="bSalir">Cerrar sesión</button><button id="bGuardaCfg">Guardar</button></div>
-      <div id="kMsg" class="msg w"></div></div></div><div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">Cómo usar el sistema</h3>
+      <div id="kMsg" class="msg w"></div></div></div><div class="card" style="margin-top:16px" id="cUsu"><h3 style="margin:0 0 8px">👥 Usuarios (quién puede entrar)</h3>
+<div class="mut" style="font-size:13px;margin-bottom:8px">Cada caja entra con su propio usuario y contraseña. <b>Caja</b> solo vende, cobra, hace anticipos y ve el historial; no puede borrar, cancelar, devolver ni tocar el catálogo. <b>Administrador</b> puede todo. Para confirmar cambios se pide <b>tu</b> contraseña de administrador.</div>
+<div id="uLista"></div>
+<div class="f" style="margin-top:12px"><label>Usuario (ej. caja2)<input id="u_us" autocapitalize="none" placeholder="caja2"></label><label>Nombre que sale en el ticket<input id="u_nom" placeholder="Caja 2"></label><label>Contraseña nueva<input id="u_pw" placeholder="mínimo 4 caracteres"></label><label>Tipo<select id="u_rol"><option value="caja">Caja (solo venta)</option><option value="admin">Administrador</option></select></label>
+<label class="w">Tu contraseña de administrador<input id="u_adm" type="password"></label><div class="w"><button id="uCrea" type="button">Crear usuario</button></div><div id="uMsg" class="msg w"></div></div></div>
+<div class="card" style="margin-top:16px"><h3 style="margin:0 0 8px">Cómo usar el sistema</h3>
 <details open><summary><b>Vender</b></summary><p>Escanea el código de barras o escribe en el buscador: nombre, marca, vehículo, clave, ubicación o varias palabras juntas (<i>balata ford 150</i>); no importan acentos ni guiones. Con ↑ ↓ y Enter eliges. Escribe <b>3*código</b> para agregar 3 piezas. Abajo del buscador están las <b>más vendidas</b> para agregarlas con un clic. Presiona <b>F2</b> para cobrar.</p></details>
 <details><summary><b>Piezas sin precio (rojo)</b></summary><p>Se pueden vender: al agregarla el cursor salta al precio. Escríbelo, cobra, y ese precio queda guardado en el catálogo para la próxima vez.</p></details>
 <details><summary><b>Catálogo y Excel</b></summary><p>En modo Administrador abre <b>Catálogo → Importar Excel</b>. Acepta cualquier Excel: encuentra solo los encabezados (clave, código, ubicación, descripción, precio público, costo, costo nuevo) y sube las <b>fotos que trae el Excel</b>. Si una pieza no trae código se crea uno automático (amarillo). Lo que venga vacío no borra lo que ya tenías. Con 30 mil piezas la primera importación tarda; espera al mensaje "Listo".</p></details>
 <details><summary><b>Etiquetas de código de barras</b></summary><p>En el Catálogo marca con la casilla las piezas que quieras (la casilla de arriba marca todas las de la pantalla) y pulsa <b>Etiquetas</b>. Elige cuántas copias de cada una, el tamaño (etiqueta 38×26 mm, rollo 80 mm o 58 mm) y qué mostrar.</p></details>
+<details><summary><b>Usuarios y permisos</b></summary><p>En <b>Ajustes → Usuarios</b> creas un usuario para cada caja (ej. <i>caja2</i>) con su contraseña. Esa persona entra con ese usuario y solo puede vender, cobrar, hacer anticipos y ver el historial. Si alguien deja de trabajar, pulsa <b>Desactivar</b> y ya no podrá entrar. Los permisos los cuida la base de datos, no solo la pantalla.</p></details>
 <details><summary><b>Impresoras</b></summary><p>El icono <b>Punto de Venta</b> imprime directo en la impresora predeterminada de Windows. El icono <b>Punto de Venta - Elegir impresora</b> te deja escoger la impresora cada vez (se crea con <b>crear-acceso</b>). Arriba puedes imprimir un ticket de prueba y abrir las impresoras de Windows para cambiar la predeterminada. Para que <b>tickets y etiquetas salgan en impresoras distintas</b> sin hacer nada: ejecuta una vez <b>instalar-impresoras</b> (viene en la carpeta del sistema), y en esta sección escribe una parte del nombre de cada impresora. El sistema cambia solo la predeterminada de Windows antes de imprimir. Las opciones de esta sección valen solo para esta computadora.</p></details>
 <details><summary><b>Administrador y cajas</b></summary><p>Cada PC arranca en <b>Solo venta</b>. El botón de arriba pide la contraseña para pasar a Administrador (catálogo, Excel, ajustes, cancelar ventas). Borrar piezas y borrar ventas canceladas siempre pide contraseña. Ponle nombre a cada caja arriba, para saber de cuál salió cada venta.</p></details>
 <details><summary><b>Carpetas</b></summary><p>En <b>Catálogo</b> tus piezas viven en <b>carpetas</b> (cuadritos) que tú nombras: Capós, Faros, Otras piezas… Pulsa <b>＋ Nueva carpeta</b>, escribe el nombre y elige icono y color. Abre una carpeta y ahí usa <b>Importar Excel a esta carpeta</b> (todo el Excel entra en ella), <b>Exportar esta carpeta</b> para bajar solo esas piezas, o <b>＋ Nueva pieza</b>. Marca piezas con la casilla para <b>moverlas a otra carpeta</b>, imprimir etiquetas o borrarlas. <b>Editar carpeta</b> cambia nombre, icono y color. Escribir en el buscador busca en todas las carpetas. Borrar piezas o una carpeta siempre pide la contraseña de administrador y no se puede deshacer.</p></details>
@@ -262,6 +268,7 @@ const DEF={nombre:"REFACCIONARIA LOS PEPE'S SEPULVEDA",dueno:'JOSE SEPULVEDA ROD
 let CFG={...DEF},vista='venta',carrito=[],desc=0,pct=0,t1,t2;
 const ROL=()=>localStorage.getItem('pv_rol')||'caja';
 const CAJA=()=>localStorage.getItem('pv_caja')||'';
+let PERFIL=null;const DOM='@lospepes.example',aCorreo=v=>{v=(v||'').trim();return v.includes('@')?v:v+DOM};
 
 function beep(ok){if(localStorage.getItem('pv_sonido')==='no')return;try{const a=new AudioContext(),o=a.createOscillator();o.frequency.value=ok?880:220;o.connect(a.destination);o.start();o.stop(a.currentTime+(ok?.08:.3))}catch(e){}}
 
@@ -270,11 +277,15 @@ async function entrar(){
   if(!db){say('lMsg','No cargó el sistema. Revisa tu internet y recarga con Ctrl+F5.','bad');return}
   try{const {data}=await db.auth.getSession();
     $('login').hidden=!!data.session;$('app').hidden=!data.session;
-    if(data.session)iniciar();else $('lMail').focus();
+    if(!data.session){$('lMail').focus();return}
+    const {data:pf}=await db.rpc('pv_mi_perfil');
+    if(!pf){await db.auth.signOut();$('login').hidden=false;$('app').hidden=true;say('lMsg','Tu usuario no tiene permiso en este sistema. Pide al administrador que lo active.','bad');return}
+    PERFIL=pf;if(pf.rol!=='admin'){localStorage.setItem('pv_rol','caja');localStorage.setItem('pv_caja',pf.nombre)}
+    iniciar();
   }catch(e){say('lMsg','Error al iniciar: '+e.message,'bad')}
 }
 $('lGo').onclick=async()=>{
-  const {error}=await db.auth.signInWithPassword({email:$('lMail').value.trim(),password:$('lPass').value});
+  const {error}=await db.auth.signInWithPassword({email:aCorreo($('lMail').value),password:$('lPass').value});
   if(error)say('lMsg','Correo o contraseña incorrectos.','bad');else entrar();
 };
 $('lPass').onkeydown=e=>{if(e.key==='Enter')$('lGo').click()};
@@ -290,7 +301,7 @@ $('nav').onclick=e=>{if(e.target.dataset.v)ir(e.target.dataset.v)};
 function ir(v){
   vista=v;['venta','catalogo','historial','anticipos','facturas','config'].forEach(k=>$('v-'+k).hidden=k!==v);
   armaNav();
-  if(v==='catalogo'){curC===null?cargaSectores():cargaCat()}if(v==='historial')cargaHisto();if(v==='config')pintaCfg();if(v==='anticipos')cargaAnt();if(v==='facturas')cargaFact();
+  if(v==='catalogo'){curC===null?cargaSectores():cargaCat()}if(v==='historial')cargaHisto();if(v==='config'){pintaCfg();cargaUsu()}if(v==='anticipos')cargaAnt();if(v==='facturas')cargaFact();
   if(v==='venta'){cargaStats();cargaFrec()}
   foco();
 }
@@ -467,7 +478,7 @@ $('p_codigo').oninput=pintaBC;
 $('pEt').onclick=()=>{const c=$('p_codigo').value.trim();if(!c)return say('pErr','Primero escribe o guarda el código.','bad');
   const n=Math.min(60,parseInt(prompt('¿Cuántas etiquetas imprimir?','1'))||0);if(!n)return;
   etiquetas(Array(n).fill({nombre:$('p_nombre').value,codigo:c,precio:Number($('p_precio').value)||0,ubicacion:$('p_ubic').value}))};
-const pintaModo=()=>{$('bModo').textContent=ROL()==='principal'?'🔓 Administrador · salir':'🔒 Solo venta · entrar como admin'};
+const pintaModo=()=>{$('bModo').hidden=!!PERFIL&&PERFIL.rol!=='admin';$('bModo').textContent=ROL()==='principal'?'🔓 Administrador · salir':'🔒 Solo venta · entrar como admin'};
 $('bModo').onclick=()=>{if(ROL()==='principal'){localStorage.setItem('pv_rol','caja');armaNav();pintaModo();ir('venta')}else{$('aPin').value='';say('aErr');$('dA').showModal();$('aPin').focus()}};
 $('aCan').onclick=()=>$('dA').close();$('aPin').onkeydown=e=>{if(e.key==='Enter')$('aOk').click()};
 $('aOk').onclick=async()=>{const {data,error}=await db.rpc('pv_verificar_clave',{clave:$('aPin').value});
@@ -922,6 +933,19 @@ $('impBusca').onclick=async()=>{impMsg('Buscando impresoras de esta PC…');try{
   for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,800));try{if(impLee(await navigator.clipboard.readText()))return}catch(e){}}
   impMsg('No se pudo leer la lista. Si ya instalaste el ayudante, pulsa "Pegar lista". Si no, ejecuta instalar-impresoras.bat y vuelve a intentar.','bad')};
 impPinta();
+
+/* ---------- Usuarios ---------- */
+async function cargaUsu(){if(!PERFIL||PERFIL.rol!=='admin'){$('cUsu').hidden=true;return}$('cUsu').hidden=false;
+  const {data,error}=await db.rpc('pv_usuarios');if(error){$('uLista').textContent=error.message;return}
+  $('uLista').innerHTML='<table><thead><tr><th>Usuario</th><th>Nombre</th><th>Tipo</th><th>Estado</th><th></th></tr></thead><tbody>'+data.map(u=>`<tr class="${u.activo?'':'canc'}"><td>${esc(u.email.replace(DOM,''))}</td><td>${esc(u.nombre)}</td><td>${u.rol==='admin'?'Administrador':'Caja'}</td><td>${u.activo?'Activo':'Desactivado'}</td><td><button class="s" data-uc="${u.id}" data-n="${esc(u.nombre)}">Cambiar contraseña</button> <button class="s" data-ue="${u.id}" data-a="${u.activo?0:1}">${u.activo?'Desactivar':'Activar'}</button></td></tr>`).join('')+'</tbody></table>'}
+$('uCrea').onclick=async()=>{const clave=$('u_adm').value;if(!clave)return say('uMsg','Escribe tu contraseña de administrador.','bad');
+  const {error}=await db.rpc('pv_crear_usuario',{correo:aCorreo($('u_us').value),pass:$('u_pw').value,nombre:$('u_nom').value,rol:$('u_rol').value,clave});
+  if(error)return say('uMsg',error.message,'bad');say('uMsg','Usuario creado. Ya puede entrar con su usuario y contraseña.','ok');['u_us','u_nom','u_pw'].forEach(k=>$(k).value='');cargaUsu()};
+$('uLista').onclick=async e=>{const d=e.target.dataset,clave=$('u_adm').value;if(!d.uc&&!d.ue)return;
+  if(!clave)return say('uMsg','Escribe tu contraseña de administrador (abajo) y vuelve a pulsar.','bad');
+  if(d.uc){const n=prompt('Nueva contraseña para '+d.n+' (mínimo 4 caracteres):','');if(!n)return;
+    const {error}=await db.rpc('pv_usuario_clave',{uid:d.uc,nueva:n,clave});return error?say('uMsg',error.message,'bad'):say('uMsg','Contraseña cambiada.','ok')}
+  const {error}=await db.rpc('pv_usuario_estado',{uid:d.ue,nuevo:d.a==='1',clave});error?say('uMsg',error.message,'bad'):(say('uMsg',d.a==='1'?'Usuario activado.':'Usuario desactivado. Ya no puede entrar.','ok'),cargaUsu())};
 
 /* ---------- Ajustes ---------- */
 function pintaCfg(){['nombre','dueno','direccion','rfc','pie','plata'].forEach(k=>$('k_'+k).value=CFG[k]||'');$('k_caja').value=CAJA();$('k_auto').value=localStorage.getItem('pv_auto')||'si';$('k_cop').value=localStorage.getItem('pv_copias')||'1';$('k_son').value=localStorage.getItem('pv_sonido')||'si';pintaLogo()}
