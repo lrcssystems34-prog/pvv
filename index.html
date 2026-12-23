@@ -242,7 +242,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let impAct='',cola=Promise.resolve();
 function cambiaImp(t){const n=(localStorage.getItem(t==='e'?'pv_imp_e':'pv_imp_t')||'').trim();if(!n||n===impAct)return Promise.resolve();impAct=n;
   try{const a=document.createElement('a');a.href='pvimp:'+encodeURIComponent(n);a.style.display='none';document.body.appendChild(a);a.click();a.remove()}catch(e){}
-  return new Promise(r=>setTimeout(r,1500))}
+  return new Promise(r=>setTimeout(r,3500))}
 const imprimirCon=t=>{cola=cola.then(async()=>{await cambiaImp(t);window.print();await new Promise(r=>setTimeout(r,500))}).catch(()=>{})};
 const r2=n=>Math.round(n*100)/100;
 const baja=p=>{const u=Number(CFG.plata)||20,c=Number(p.costo);return c>0&&c<u};
