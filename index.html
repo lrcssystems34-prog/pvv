@@ -701,8 +701,11 @@ const aAscii=t=>String(t==null?'':t).normalize('NFD').replace(/[\u0300-\u036f]/g
 function tsplEtiq(l,o){const dim={'38x26':[38,26],'50x25':[50,25]}[o.t]||[38,26],W=Math.round(dim[0]*8),H=Math.round(dim[1]*8),cpl=Math.floor((W-28)/12);
   const dir=(+o.g===180)?0:1;let c=`SIZE ${dim[0]} mm,${dim[1]} mm\r\nGAP 3 mm,0\r\nDIRECTION ${dir}\r\nREFERENCE 8,0\r\nSPEED 3\r\nDENSITY 10\r\n`;
   l.forEach(p=>{let y=6;c+='CLS\r\n';
-    if(o.d){const ws=aAscii(p.nombre).toUpperCase().split(' '),ln=[''];ws.forEach(w=>{const k=ln.length-1;if((ln[k]+' '+w).trim().length<=cpl)ln[k]=(ln[k]+' '+w).trim();else if(ln.length<2)ln.push(w.slice(0,cpl));});
-      ln.slice(0,2).forEach(t=>{if(t){c+=`TEXT ${Math.max(8,Math.round((W-12*t.length)/2))},${y},"2",0,1,1,"${t}"\r\n`;y+=22}})}
+    if(o.d){const tx=aAscii(p.nombre).toUpperCase(),wrap=(t,cw,m)=>{const ln=[''];for(const w of t.split(' ')){const k=ln.length-1;if((ln[k]+' '+w).trim().length<=cw)ln[k]=(ln[k]+' '+w).trim();else if(ln.length<m)ln.push(w.slice(0,cw));else return null}return ln};
+      let f='2',aw=12,lh=22,ln=wrap(tx,cpl,2)||wrap(tx,cpl,3);
+      if(!ln){f='1';aw=8;lh=14;const c1=Math.floor((W-28)/8);ln=wrap(tx,c1,4);
+        if(!ln){ln=wrap(tx.slice(0,c1*4-6).replace(/\s+\S*$/,''),c1,4)||[tx.slice(0,c1-2)];const k=ln.length-1;ln[k]=ln[k].slice(0,c1-2)+'..'}}
+      ln.forEach(t=>{if(t){c+=`TEXT ${Math.max(10,Math.round((W-aw*t.length)/2))},${y},"${f}",0,1,1,"${t}"\r\n`;y+=lh}})}
     if(o.u&&p.ubicacion){const t=('UBI: '+aAscii(p.ubicacion)).slice(0,Math.floor((W-16)/8));c+=`TEXT ${Math.max(8,Math.round((W-8*t.length)/2))},${y},"1",0,1,1,"${t}"\r\n`;y+=16}
     y+=4;const cod=aAscii(p.codigo).replace(/ /g,''),precio=o.p&&p.precio>0,pt=precio?'$'+Number(p.precio).toFixed(2):'';
     let mod=11*cod.length+35;try{const ob={};JsBarcode(ob,cod,{format:'CODE128'});mod=ob.encodings.reduce((a,e)=>a+e.data.length,0)||mod}catch(e){}
