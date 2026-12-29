@@ -660,8 +660,8 @@ function uiCar(){const k=curC&&curC!=='*';$('bImpT').textContent=k?'Importar Exc
 function mostrarLista(n){curC=n;const c=CARP.find(x=>x.nombre===n);
   $('cNom').innerHTML=n==='*'?'Todo el catálogo':`<span class="fi" style="--c:${c&&/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#64748b'}">${icF(c?c.icono:'')}</span><span>${n===''?'Sin carpeta':esc(n)}</span>`;
   $('carpetas').hidden=true;$('cTit').hidden=true;$('lista').hidden=false;uiCar();updE()}
-function abreCarpeta(n){$('cFil').value='';$('cBajo').checked=false;mostrarLista(n);cargaCat()}
-function volver(){curC=null;$('cFil').value='';$('cBajo').checked=false;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
+function abreCarpeta(n){CN={};$('cFil').value='';$('cBajo').checked=false;mostrarLista(n);cargaCat()}
+function volver(){CN={};curC=null;$('cFil').value='';$('cBajo').checked=false;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
 $('carpetas').onclick=e=>{const f=e.target.closest('.fc');if(!f)return;if(f.id==='fcNueva')return abreDlgCarpeta(null);abreCarpeta(f.getAttribute('data-n'))};
 $('bAtras').onclick=volver;
 /* ---------- Pendientes del catálogo: botones para encontrar lo que falta ---------- */
@@ -674,7 +674,8 @@ const ALC=q=>curC===''?q.eq('sector',''):(curC&&curC!=='*'?q.eq('sector',curC):q
 const qi=(p,c)=>{const q=QE[$('cFil').value];if(!q||q.c!==c)return '';const n=q.t==='number';
   return `<input class="qe" type="${q.t}"${n?' step="0.01" min="0" inputmode="decimal"':' autocomplete="off"'} data-id="${p.id}" data-c="${c}" placeholder="${q.ph}" value="${n&&!(p[c]>0)?'':esc(p[c]??'')}">`};
 function pintaChips(){if(!$('fchips'))return;const f=$('cFil').value;
-  $('fchips').innerHTML=CH.map(([k,t])=>{const n=CN[k];return `<button type="button" class="s chp${f===k?' on':''}${k&&n===0?' ok0':''}" data-k="${k}">${t}${k&&n!=null?`<b>${n}</b>`:''}</button>`}).join('');
+  if(curC===null){$('fchips').innerHTML='';$('fHint').hidden=true;return}
+  $('fchips').innerHTML=CH.filter(([k])=>!k||k===f||(CN[k]>0)).map(([k,t])=>{const n=CN[k];return `<button type="button" class="s chp${f===k?' on':''}${k&&n===0?' ok0':''}" data-k="${k}">${t}${k&&n!=null?`<b>${n}</b>`:''}</button>`}).join('');
   const h=$('fHint'),q=QE[f];h.hidden=!f;if(f)h.innerHTML=`Mostrando solo piezas <b>${CHT[f]}</b>. `+(q?'Escribe el dato en la columna y pulsa <b>Enter</b>: la pieza sale de la lista.':f==='sf'?'Pulsa <b>Subir foto</b> en cada pieza.':'Pulsa <b>Editar</b> para completar cada pieza.')}
 function cuentaChips(){if(!ADM())return;pintaChips();clearTimeout(tcc);tcc=setTimeout(async()=>{
   const ks=Object.keys(FQ),base=()=>ALC(db.from('pv_productos').select('id',{count:'exact',head:true}));
