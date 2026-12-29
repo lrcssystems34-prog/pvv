@@ -166,6 +166,19 @@ details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:12px 2px
 main{padding:16px 12px 90px}.grid{grid-template-columns:minmax(0,1fr)}.tot{position:static}#impP{left:12px;right:12px;width:auto;bottom:12px}#tabla{max-height:none}.placa .big{font-size:56px}}
 @media(max-width:560px){.f{grid-template-columns:1fr}.f>*{grid-column:1/-1}.chip{flex:1 1 40%;padding:9px 14px}.chips{width:100%!important}kbd{display:none}#carrito thead{display:none}#carrito table,#carrito tbody{display:block}#carrito tr{display:grid;grid-template-columns:auto auto 1fr 52px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:10px}#carrito tr:last-child{border:0}#carrito td{border:0;height:auto;padding:0 0 0 12px;background:none!important}#carrito td:first-child{grid-column:1/-1;padding:12px 12px 10px 70px;box-shadow:none}#carrito tr.rojo{background:var(--badbg)}td input{width:84px}.scan input::placeholder{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Pendientes del catálogo */
+#fchips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+button.chp{min-height:36px;padding:6px 8px 6px 13px;font-weight:500;font-size:14.5px;gap:9px;border-color:#c9d2de}
+button.chp b{font:700 13px/1 Barlow,sans-serif;background:var(--badbg);color:var(--bad);border-radius:99px;padding:4px 8px;min-width:24px;text-align:center}
+button.chp:not(:has(b)){padding-right:13px}
+button.chp.ok0 b{background:#e1f3e8;color:var(--ok)}:root[data-tema=noche] button.chp.ok0 b{background:#17382b}
+button.chp.on,button.chp.on:hover:not(:disabled){background:var(--pri);border-color:var(--pri);color:#fff}
+button.chp.on b{background:#ffffff33;color:#fff}
+#fHint{margin:-2px 0 12px;padding:9px 13px;background:var(--tint);border-radius:7px;color:var(--ink);font-size:14.5px}
+input.qe{width:112px;border:2px solid #e0a000;background:var(--warnbg);color:var(--ink)}input.qe[type=text]{text-align:left;width:150px}input.qe:focus{border-color:var(--pri);background:var(--card)}
+button.fotoB{display:flex;margin-top:6px;white-space:nowrap}
+body:not(.vende) .soloV{display:none!important}
 @media print{body:after{display:none!important}:root{color-scheme:light!important}body{background:#fff!important}}
 #ticket{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#ticket){display:none!important}
@@ -216,15 +229,16 @@ main{padding:16px 12px 90px}.grid{grid-template-columns:minmax(0,1fr)}.tot{posit
   </section>
 
   <section id="v-catalogo" hidden>
-    <div class="barra"><h2>Catálogo</h2><button class="s adm" id="bExp"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Exportar todo</button><button class="s adm" id="bImp"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span id="bImpT">Importar Excel</span></button><button id="bNuevaC" class="adm"><svg class="i" aria-hidden="true"><use href="#i-folder-plus"/></svg>Crear carpeta</button><input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden><select id="cSec" hidden></select></div>
+    <div class="barra"><h2>Catálogo</h2><button class="s adm" id="bExp"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Exportar todo</button><button class="s adm" id="bImp"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span id="bImpT">Importar Excel</span></button><button id="bNuevaC" class="adm"><svg class="i" aria-hidden="true"><use href="#i-folder-plus"/></svg>Crear carpeta</button><input type="file" id="fx" accept=".xlsx,.xls,.csv" hidden><input type="file" id="qFoto" accept="image/*" hidden><select id="cSec" hidden></select></div>
     <div class="lupa"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="cq" autocomplete="off" placeholder="Escanea el código o busca por nombre, clave o vehículo en todo el catálogo"></div>
     <div id="cMsg" class="msg"></div>
+    <div id="fchips" class="adm" role="group" aria-label="Piezas por completar"></div><div id="fHint" class="mut ley adm" hidden></div>
     <div id="cTit" class="barra"><b class="sep">Carpetas</b><input id="fq" placeholder="Buscar una carpeta…" style="max-width:260px"></div><div id="carpetas" class="fgrid"></div>
     <div id="lista" hidden>
       <div class="barra"><button class="s" id="bAtras"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Carpetas</button><b id="cNom"></b>
         <button class="d adm" id="bBorraSec" hidden>Borrar carpeta</button><button class="s adm" id="bRen" hidden>Editar carpeta</button><button class="s adm" id="bExpC">Exportar esta carpeta</button><button id="bNuevo" class="adm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nueva pieza</button></div>
-      <div class="barra"><select id="cFil" style="width:auto"><option value="">Todas las piezas</option><option value="sp">Sin precio</option><option value="au">Código automático</option></select>
-        <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cBajo">Solo por surtir</label><span class="sep"></span>
+      <div class="barra"><select id="cFil" class="soloV" style="width:auto"><option value="">Todas las piezas</option><option value="sp">Sin precio</option><option value="xb">Por surtir</option><option value="au">Código automático</option><option value="sf">Sin foto</option><option value="su">Sin ubicación</option><option value="sc">Sin costo</option><option value="sk">Sin clave</option><option value="sv">Sin cód. proveedor</option><option value="s0">Sin existencia</option></select>
+        <label class="soloV" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cBajo">Solo por surtir</label><span class="sep"></span>
         <button class="d adm" id="bBorraSelP" hidden>Borrar seleccionadas</button><button class="s adm" id="bMover" hidden>Mover a…</button><button class="s adm" id="bEtis">Etiquetas</button></div>
       <div class="mut ley"><b class="sinp">Rojo</b>: sin precio<span class="adm"> (se puede cobrar y el precio queda guardado)</span>. <span class="auto">Amarillo</span>: código creado automáticamente.</div>
       <div class="card" id="tabla"></div>
@@ -386,7 +400,7 @@ async function iniciar(){
   $('hNombre').textContent=CFG.nombre.replace(/\b\w/g,c=>c).slice(0,40);
   armaNav();pintaModo();$('bAyuda').hidden=false;{$('saludo').innerHTML='<b>Nueva venta</b><span>'+new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'})+'</span>'}pintaCarrito();cargaStats();cargaFrec();foco();
   db.channel('pv').on('postgres_changes',{event:'*',schema:'public',table:'pv_productos'},()=>{
-      clearTimeout(t2);t2=setTimeout(()=>{if(vista==='catalogo')cargaCat();cargaStats();refrescaCarrito()},300)})
+      clearTimeout(t2);t2=setTimeout(()=>{if(vista==='catalogo'&&!(document.activeElement&&document.activeElement.classList.contains('qe')))cargaCat();cargaStats();refrescaCarrito()},300)})
     .on('postgres_changes',{event:'*',schema:'public',table:'pv_ventas'},()=>{cargaStats();if(vista==='historial')cargaHisto()})
     .subscribe(s=>{const ok=s==='SUBSCRIBED';$('dot').className='dot'+(ok?' on':'');$('syncTxt').textContent=ok?'Sincronizado en vivo'+(CAJA()?' · '+CAJA():''):'Sin conexión'});
 }
@@ -491,10 +505,10 @@ async function cargaCat(append){
   db.from('pv_productos').select('*',{count:'exact',head:true}).then(({count})=>{if(count!=null)$('cq').placeholder=`Escanea o busca en el catálogo`});
   if(append!==true)off=0;
   const q=limpia($('cq').value);let r=db.from('pv_productos').select('*').order('nombre').order('id').range(off,off+199);
-  r=buscaQ(r,$('cq').value);if(curC==='')r=r.eq('sector','');else if(curC&&curC!=='*')r=r.eq('sector',curC);if($('cFil').value==='sp')r=r.lte('precio',0);if($('cFil').value==='au')r=r.eq('codigo_auto',true);
-  if($('cBajo').checked)r=db.rpc('pv_bajo_stock');
-  const {data}=await r;let d=data||[];if($('cBajo').checked&&curC!==null&&curC!=='*')d=d.filter(p=>p.sector===curC);mas=!$('cBajo').checked&&d.length===200;
-  lista=append===true?lista.concat(d):d;pintaCat();
+  r=buscaQ(r,$('cq').value);if(curC==='')r=r.eq('sector','');else if(curC&&curC!=='*')r=r.eq('sector',curC);{const fq=FQ[$('cFil').value];if(fq)r=fq(r)}
+  const BJ=$('cBajo').checked||$('cFil').value==='xb';if(BJ)r=db.rpc('pv_bajo_stock');
+  const {data}=await r;let d=data||[];if(BJ&&curC!==null&&curC!=='*')d=d.filter(p=>p.sector===curC);mas=!BJ&&d.length===200;
+  lista=append===true?lista.concat(d):d;pintaCat();if(append!==true){cuentaChips();pintaChips()}
   if(mas)$('tabla').insertAdjacentHTML('beforeend','<div class="vacio"><button class="s" id="bMas">Mostrar más piezas</button></div>');
 }
 const fotoU=p=>p.foto?`${SUPA_URL}/storage/v1/object/public/pv-fotos/${p.foto}`:'';
@@ -504,10 +518,10 @@ const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${se
   $('bMover').hidden=!selE.size;$('bMover').textContent=`Mover a… (${selE.size})`;const k=curC!==null&&curC!=='*';
   $('bRen').hidden=!(k&&curC!=='');$('bBorraSec').hidden=!k;$('bBorraSec').textContent=curC===''?'Borrar piezas sin carpeta':'Borrar carpeta'};
 function pintaCat(){if(!ADM())return pintaConsulta();
-  $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill"><svg class="i" aria-hidden="true"><use href="#i-folder-open"/></svg></div>'+(curC&&curC!=='*'&&!$('cq').value.trim()?'Esta carpeta está vacía.<br><small>Importa tu Excel con el botón de arriba o crea una pieza nueva.</small>':'Sin resultados.<br><small>Escanea un código nuevo para registrarlo o importa tu Excel.</small>')+'</div>':
+  $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill"><svg class="i" aria-hidden="true"><use href="#i-folder-open"/></svg></div>'+($('cFil').value&&!$('cq').value.trim()?'Nada pendiente aquí.<br><small>Todo está completo.</small>':curC&&curC!=='*'&&!$('cq').value.trim()?'Esta carpeta está vacía.<br><small>Importa tu Excel con el botón de arriba o crea una pieza nueva.</small>':'Sin resultados.<br><small>Escanea un código nuevo para registrarlo o importa tu Excel.</small>')+'</div>':
   '<table class="ed"><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Foto</th><th class="n">Cant.</th><th>Clave</th><th>Ubicación</th><th>Descripción</th><th class="n">Costo s/IVA</th><th class="n">Costo c/IVA</th><th class="n">P. público</th><th>Cód. proveedor</th><th>Código</th><th class="n">C. nuevo</th><th></th></tr></thead><tbody>'+
-  lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}</td><td class="n"><b>${p.existencia}</b></td><td><b>${esc(p.clave)}</b></td><td>${esc(p.ubicacion)}</td><td class="de">${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+[p.marca,p.sector].filter(Boolean).map(esc).join(' · ')+'</small>':''}</td>
-  <td class="n">${money(p.costo)}</td><td class="n">${money(p.costo_iva)}</td><td class="n pp ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td><td><small>${esc(p.codigo_prov)}</small></td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td class="n">${money(p.costo_nuevo)}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
+  lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${$('cFil').value==='sf'&&!p.foto?`<button class="s fotoB" data-f="${p.id}">Subir foto</button>`:''}</td><td class="n">${qi(p,'existencia')||`<b>${p.existencia}</b>`}</td><td>${qi(p,'clave')||`<b>${esc(p.clave)}</b>`}</td><td>${qi(p,'ubicacion')||esc(p.ubicacion)}</td><td class="de">${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+[p.marca,p.sector].filter(Boolean).map(esc).join(' · ')+'</small>':''}</td>
+  <td class="n">${qi(p,'costo')||money(p.costo)}</td><td class="n">${money(p.costo_iva)}</td><td class="n pp ${p.precio>0?'':'sinp'}">${qi(p,'precio')||(p.precio>0?money(p.precio):'Sin precio')}</td><td>${qi(p,'codigo_prov')||`<small>${esc(p.codigo_prov)}</small>`}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td class="n">${money(p.costo_nuevo)}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
 }
 function pintaConsulta(){
   $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill">'+ic('folder-open')+'</div>'+($('cq').value.trim()?'Sin resultados.<br><small>Prueba con menos palabras, la clave o el vehículo.</small>':'No hay piezas aquí.')+'</div>':
@@ -515,7 +529,7 @@ function pintaConsulta(){
   lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td style="width:66px">${thumb(p)}</td><td><b>${esc(p.clave)}</b></td><td class="de">${esc(p.nombre)}${(p.marca||p.compatibilidad)?'<br><small>'+[p.marca,p.compatibilidad].filter(Boolean).map(esc).join(' · ')+'</small>':''}</td><td>${esc(p.ubicacion)}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td class="n">${p.existencia}</td><td class="n pp ${p.precio>0?'':'sinp'}">${p.precio>0?money(p.precio):'Sin precio'}</td></tr>`).join('')+'</tbody></table>';
 }
 $('cq').oninput=()=>{clearTimeout(tc);say('cMsg');if(curC===null&&$('cq').value.trim())mostrarLista('*');tc=setTimeout(cargaCat,250)};
-$('cBajo').onchange=()=>cargaCat();$('cFil').onchange=()=>cargaCat();$('cSec').onchange=()=>{updE();cargaCat()};$('chB').onclick=()=>{$('cBajo').checked=true;ir('catalogo')};
+$('cBajo').onchange=()=>cargaCat();$('cFil').onchange=()=>cargaCat();$('cSec').onchange=()=>{updE();cargaCat()};$('chB').onclick=()=>{$('cFil').value='xb';$('cBajo').checked=false;ir('catalogo');if(curC===null)mostrarLista('*');cargaCat()};
 $('cq').onkeydown=async e=>{if(e.key!=='Enter')return;clearTimeout(tc);const c=$('cq').value.trim();if(!c)return;
   const p=await porCodigo(c);
   if(p){lista=[p];mas=false;pintaCat();beep(1);abre(p);return}
@@ -638,18 +652,57 @@ let CARP=[],accX=null,nIc='📁',nCo='#4f46e5',nEd=null;
 const ICONOS=['📁','🚗','🔧','⚡','🛞','💡','🔩','🧰','🪟','⚙️','🛢️','🧲','🔋','🚙'],COLORES=['#4f46e5','#0ea5e9','#16a34a','#f59e0b','#dc2626','#9333ea','#0d9488','#64748b'];
 async function cargaSectores(){const {data}=await db.rpc('pv_carpetas_resumen');
   CARP=(data||[]).sort((a,b)=>(a.nombre===''?1:0)-(b.nombre===''?1:0)||a.nombre.localeCompare(b.nombre,'es'));
-  $('dlSec').innerHTML=CARP.filter(c=>c.nombre).map(c=>`<option value="${esc(c.nombre)}">`).join('');pintaCarpetas();updE()}
+  $('dlSec').innerHTML=CARP.filter(c=>c.nombre).map(c=>`<option value="${esc(c.nombre)}">`).join('');pintaCarpetas();updE();cuentaChips()}
 function pintaCarpetas(){$('carpetas').innerHTML=(CARP.length?'':'<div class="mut" style="grid-column:1/-1">'+(ADM()?'Aún no tienes carpetas. Crea una (por ejemplo Capós, Faros u Otras piezas) y dentro importa tu Excel.':'Todavía no hay piezas en el catálogo.')+'</div>')+
   CARP.map(c=>`<div class="fc" data-n="${esc(c.nombre)}" style="--c:${c.color}"><div class="fi">${icF(c.icono)}</div><b>${c.nombre?esc(c.nombre):'Sin carpeta'}</b><small>${c.n} pieza${c.n==1?'':'s'}${c.sin_precio>0?` · <span class="sinp">${c.sin_precio} sin precio</span>`:''}</small></div>`).join('')+
   (ADM()?'<div class="fc nuevo" id="fcNueva"><div class="fi">'+ic('folder-plus')+'</div><b>Crear carpeta</b><small>Para importar o agregar piezas</small></div>':'')}
 function uiCar(){const k=curC&&curC!=='*';$('bImpT').textContent=k?'Importar Excel a esta carpeta':'Importar Excel';$('bExp').hidden=curC!==null&&curC!=='*'?false:false}
 function mostrarLista(n){curC=n;const c=CARP.find(x=>x.nombre===n);
-  $('cNom').innerHTML=n==='*'?'Resultados en todas las carpetas':`<span class="fi" style="--c:${c&&/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#64748b'}">${icF(c?c.icono:'')}</span><span>${n===''?'Sin carpeta':esc(n)}</span>`;
+  $('cNom').innerHTML=n==='*'?'Todo el catálogo':`<span class="fi" style="--c:${c&&/^#[0-9a-f]{3,8}$/i.test(c.color)?c.color:'#64748b'}">${icF(c?c.icono:'')}</span><span>${n===''?'Sin carpeta':esc(n)}</span>`;
   $('carpetas').hidden=true;$('cTit').hidden=true;$('lista').hidden=false;uiCar();updE()}
-function abreCarpeta(n){mostrarLista(n);cargaCat()}
-function volver(){curC=null;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
+function abreCarpeta(n){$('cFil').value='';$('cBajo').checked=false;mostrarLista(n);cargaCat()}
+function volver(){curC=null;$('cFil').value='';$('cBajo').checked=false;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
 $('carpetas').onclick=e=>{const f=e.target.closest('.fc');if(!f)return;if(f.id==='fcNueva')return abreDlgCarpeta(null);abreCarpeta(f.getAttribute('data-n'))};
 $('bAtras').onclick=volver;
+/* ---------- Pendientes del catálogo: botones para encontrar lo que falta ---------- */
+const FQ={sp:q=>q.lte('precio',0),sf:q=>q.or('foto.is.null,foto.eq.'),su:q=>q.or('ubicacion.is.null,ubicacion.eq.'),sc:q=>q.or('costo.is.null,costo.lte.0'),sk:q=>q.or('clave.is.null,clave.eq.'),sv:q=>q.or('codigo_prov.is.null,codigo_prov.eq.'),s0:q=>q.lte('existencia',0),au:q=>q.eq('codigo_auto',true)};
+const QE={sp:{c:'precio',t:'number',ph:'Precio'},sc:{c:'costo',t:'number',ph:'Costo'},s0:{c:'existencia',t:'number',ph:'Cant.'},su:{c:'ubicacion',t:'text',ph:'Ubicación'},sk:{c:'clave',t:'text',ph:'Clave'},sv:{c:'codigo_prov',t:'text',ph:'Cód. proveedor'}};
+const CH=[['','Todas'],['sp','Sin precio'],['sf','Sin foto'],['su','Sin ubicación'],['sc','Sin costo'],['sk','Sin clave'],['sv','Sin cód. proveedor'],['s0','Sin existencia'],['xb','Por surtir'],['au','Código automático']];
+const CHT={sp:'sin precio',sf:'sin foto',su:'sin ubicación',sc:'sin costo',sk:'sin clave',sv:'sin código de proveedor',s0:'sin existencia',xb:'por surtir',au:'con código automático'};
+let CN={},tcc;
+const ALC=q=>curC===''?q.eq('sector',''):(curC&&curC!=='*'?q.eq('sector',curC):q);
+const qi=(p,c)=>{const q=QE[$('cFil').value];if(!q||q.c!==c)return '';const n=q.t==='number';
+  return `<input class="qe" type="${q.t}"${n?' step="0.01" min="0" inputmode="decimal"':' autocomplete="off"'} data-id="${p.id}" data-c="${c}" placeholder="${q.ph}" value="${n&&!(p[c]>0)?'':esc(p[c]??'')}">`};
+function pintaChips(){if(!$('fchips'))return;const f=$('cFil').value;
+  $('fchips').innerHTML=CH.map(([k,t])=>{const n=CN[k];return `<button type="button" class="s chp${f===k?' on':''}${k&&n===0?' ok0':''}" data-k="${k}">${t}${k&&n!=null?`<b>${n}</b>`:''}</button>`}).join('');
+  const h=$('fHint'),q=QE[f];h.hidden=!f;if(f)h.innerHTML=`Mostrando solo piezas <b>${CHT[f]}</b>. `+(q?'Escribe el dato en la columna y pulsa <b>Enter</b>: la pieza sale de la lista.':f==='sf'?'Pulsa <b>Subir foto</b> en cada pieza.':'Pulsa <b>Editar</b> para completar cada pieza.')}
+function cuentaChips(){if(!ADM())return;pintaChips();clearTimeout(tcc);tcc=setTimeout(async()=>{
+  const ks=Object.keys(FQ),base=()=>ALC(db.from('pv_productos').select('id',{count:'exact',head:true}));
+  const rs=await Promise.all([...ks.map(k=>FQ[k](base())),db.rpc('pv_bajo_stock')]);
+  ks.forEach((k,i)=>CN[k]=rs[i].count??0);const bj=rs[ks.length].data||[];CN.xb=curC!==null&&curC!=='*'?bj.filter(p=>p.sector===curC).length:bj.length;pintaChips()},200)}
+$('fchips').onclick=e=>{const b=e.target.closest('.chp');if(!b)return;const k=b.dataset.k===$('cFil').value?'':b.dataset.k;
+  if(curC===null&&!k)return;$('cFil').value=k;$('cBajo').checked=false;if(curC===null)mostrarLista('*');selE.clear();updE();pintaChips();cargaCat()};
+const repinta=()=>{const s=$('tabla').scrollTop;pintaCat();if(mas)$('tabla').insertAdjacentHTML('beforeend','<div class="vacio"><button class="s" id="bMas">Mostrar más piezas</button></div>');$('tabla').scrollTop=s};
+$('tabla').addEventListener('keydown',e=>{const t=e.target;if(e.key!=='Enter'||!t.classList.contains('qe'))return;e.preventDefault();
+  if(t.value.trim()===''){const a=$$('.qe'),n=a[a.indexOf(t)+1];n&&n.focus()}else t.blur()});
+$('tabla').addEventListener('change',async e=>{const t=e.target;if(!t.classList.contains('qe'))return;
+  const id=t.dataset.id,c=t.dataset.c,num=t.type==='number';let v=t.value.trim();if(v==='')return;
+  if(num){v=Number(v);if(!isFinite(v)||v<0)return say('cMsg','Escribe un número válido.','bad');if(c==='existencia')v=Math.round(v)}
+  const o=lista.find(p=>String(p.id)===id),b={[c]:v,actualizado:new Date().toISOString()};
+  if(c==='costo'&&v>0&&!(o&&o.costo_iva>0))b.costo_iva=r2(v*1.16);
+  const a=$$('.qe'),nx=a[a.indexOf(t)+1];t.disabled=true;
+  const {error}=await db.from('pv_productos').update(b).eq('id',id);t.disabled=false;
+  if(error){say('cMsg','No se guardó: '+error.message,'bad');t.focus();return}
+  say('cMsg');o&&Object.assign(o,b);const listo=!num||v>0,tr=t.closest('tr');
+  if(listo){lista=lista.filter(p=>String(p.id)!==id);tr.remove();if(!lista.length)repinta()}else{t.value='';t.placeholder='Sigue en 0'}
+  if(nx&&nx.isConnected)nx.focus();cuentaChips();cargaSectores()});
+$('tabla').addEventListener('click',e=>{const b=e.target.closest('.fotoB');if(!b)return;$('qFoto').dataset.id=b.dataset.f;$('qFoto').value='';$('qFoto').click()});
+$('qFoto').onchange=async()=>{const f=$('qFoto').files[0],id=$('qFoto').dataset.id;if(!f||!id)return;say('cMsg','Subiendo foto…');
+  try{const path=`${id}.jpg`,u=await db.storage.from('pv-fotos').upload(path,await reducir(f,500),{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;
+    const fo=`${path}?v=${Date.now()}`,{error}=await db.from('pv_productos').update({foto:fo}).eq('id',id);if(error)throw error;
+    const o=lista.find(p=>String(p.id)===id);o&&(o.foto=fo);if($('cFil').value==='sf')lista=lista.filter(p=>String(p.id)!==id);
+    say('cMsg');repinta();cuentaChips()}catch(err){say('cMsg','La foto no se subió: '+err.message,'bad')}};
+
 function pintaPick(){$('n_ic').innerHTML=ICONOS.map(i=>`<button type="button" class="s pk${i===nIc?' on':''}" data-v="${i}">${icF(i)}</button>`).join('');
   $('n_co').innerHTML=COLORES.map(c=>`<button type="button" class="pk cc${c===nCo?' on':''}" data-v="${c}" style="background:${c}"></button>`).join('')}
 function abreDlgCarpeta(ed){nEd=ed;const c=ed!==null?CARP.find(x=>x.nombre===ed):null;nIc=c?c.icono:'📁';nCo=c?c.color:'#4f46e5';
