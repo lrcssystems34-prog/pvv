@@ -191,6 +191,9 @@ body:not(.vende) .soloV{display:none!important}
 #pZona div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}#pZona small{color:var(--mut);font-size:13.5px;line-height:1.35}
 .fb{display:flex;flex-direction:column;gap:6px;margin-top:6px}.fb button{margin:0!important}
 tr.pega td{background:#fff6d6!important;box-shadow:inset 0 0 0 1px #e0a000}
+
+label.ord{display:flex;align-items:center;gap:8px;font-weight:500;white-space:nowrap}
+small.clS{display:block;margin-top:5px;color:var(--ok);font-size:13px;font-weight:500}
 </style>
 </head>
 <body>
@@ -244,7 +247,7 @@ tr.pega td{background:#fff6d6!important;box-shadow:inset 0 0 0 1px #e0a000}
       <div class="barra"><button class="s" id="bAtras"><svg class="i" aria-hidden="true"><use href="#i-chevron-left"/></svg>Carpetas</button><b id="cNom"></b>
         <button class="d adm" id="bBorraSec" hidden>Borrar carpeta</button><button class="s adm" id="bRen" hidden>Editar carpeta</button><button class="s adm" id="bExpC">Exportar esta carpeta</button><button id="bNuevo" class="adm"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Nueva pieza</button></div>
       <div class="barra"><select id="cFil" class="soloV" style="width:auto"><option value="">Todas las piezas</option><option value="sp">Sin precio</option><option value="xb">Por surtir</option><option value="au">Código automático</option><option value="sf">Sin foto</option><option value="su">Sin ubicación</option><option value="sc">Sin costo</option><option value="sk">Sin clave</option><option value="sv">Sin cód. proveedor</option><option value="s0">Sin existencia</option></select>
-        <label class="soloV" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cBajo">Solo por surtir</label><span class="sep"></span>
+        <label class="ord">Ordenar<select id="cOrd" style="width:auto"><option value="clave">Clave: menor a mayor</option><option value="claveD">Clave: mayor a menor</option><option value="nombre">Descripción (A-Z)</option><option value="ubic">Ubicación</option></select></label><label class="soloV" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cBajo">Solo por surtir</label><span class="sep"></span>
         <button class="d adm" id="bBorraSelP" hidden>Borrar seleccionadas</button><button class="s adm" id="bMover" hidden>Mover a…</button><button class="s adm" id="bEtis">Etiquetas</button></div>
       <div class="mut ley"><b class="sinp">Rojo</b>: sin precio<span class="adm"> (se puede cobrar y el precio queda guardado)</span>. <span class="auto">Amarillo</span>: código creado automáticamente.</div>
       <div class="card" id="tabla"></div>
@@ -296,7 +299,7 @@ tr.pega td{background:#fff6d6!important;box-shadow:inset 0 0 0 1px #e0a000}
 
 <dialog id="dP"><h2 id="dPt">Pieza</h2><div class="f">
   <input type="hidden" id="p_id">
-  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave interna (AP / YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist><label>Código del proveedor (no sale al público)<input id="p_prov"></label>
+  <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave interna (AP / YP)<input id="p_clave"><small id="pClS" class="clS" hidden></small></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist><label>Código del proveedor (no sale al público)<input id="p_prov"></label>
   <label class="w">Descripción<input id="p_nombre"></label><label class="w">Compatibilidad<input id="p_compat" placeholder="Ej. Ford F-150 1990-1996"></label>
   <label>Precio público<input id="p_precio" type="number" step="0.01" min="0"></label><label>Costo sin IVA<input id="p_costo" type="number" step="0.01" min="0"></label><label>Costo con IVA<input id="p_costoiva" type="number" step="0.01" min="0"></label><label>Costo nuevo<input id="p_coston" type="number" step="0.01" min="0"></label><label>Existencia<input id="p_exist" type="number" step="1"></label>
   <label>Mínimo (alerta)<input id="p_min" type="number" step="1" min="0"></label><label>Foto<input id="p_foto" type="file" accept="image/*"></label><div class="w pz" id="pZona" tabindex="0"><img id="pPrev" alt="" hidden><div><b>Pega la foto aquí</b><small>Copia una imagen en Chrome (clic derecho → Copiar imagen), toca este cuadro y presiona <b>Ctrl+V</b>. También puedes arrastrarla.</small><button type="button" class="s" id="pPeg">Pegar foto</button></div></div><div class="bc w"><svg id="bcv"></svg></div><div id="pErr" class="msg bad w"></div>
@@ -510,10 +513,10 @@ let off=0,mas=false;
 async function cargaCat(append){
   db.from('pv_productos').select('*',{count:'exact',head:true}).then(({count})=>{if(count!=null)$('cq').placeholder=`Escanea o busca en el catálogo`});
   if(append!==true)off=0;
-  const q=limpia($('cq').value);let r=db.from('pv_productos').select('*').order('nombre').order('id').range(off,off+199);
+  const q=limpia($('cq').value);let r=ordena(db.from('pv_productos').select('*')).range(off,off+199);
   r=buscaQ(r,$('cq').value);if(curC==='')r=r.eq('sector','');else if(curC&&curC!=='*')r=r.eq('sector',curC);{const fq=FQ[$('cFil').value];if(fq)r=fq(r)}
   const BJ=$('cBajo').checked||$('cFil').value==='xb';if(BJ)r=db.rpc('pv_bajo_stock');
-  const {data}=await r;let d=data||[];if(BJ&&curC!==null&&curC!=='*')d=d.filter(p=>p.sector===curC);mas=!BJ&&d.length===200;
+  const {data}=await r;let d=data||[];if(BJ&&curC!==null&&curC!=='*')d=d.filter(p=>p.sector===curC);if(BJ)d.sort(cmpOrd);mas=!BJ&&d.length===200;
   lista=append===true?lista.concat(d):d;pintaCat();if(append!==true){cuentaChips();pintaChips()}
   if(mas)$('tabla').insertAdjacentHTML('beforeend','<div class="vacio"><button class="s" id="bMas">Mostrar más piezas</button></div>');
 }
@@ -543,7 +546,7 @@ $('cq').onkeydown=async e=>{if(e.key!=='Enter')return;clearTimeout(tc);const c=$
   if(!lista.length){beep(0);if(ADM()&&/^[0-9A-Za-z-]{4,}$/.test(c)){say('cMsg','Código nuevo. Captura los datos.','bad');abre({codigo:c})}else say('cMsg','No encontré piezas con eso.','bad')}};
 $('tabla').onclick=e=>{if(e.target.id==='bMas'){off+=200;cargaCat(true);return}if(e.target.dataset.e)abre(lista.find(p=>String(p.id)===e.target.dataset.e))};
 $('bNuevo').onclick=()=>abre({sector:curC&&curC!=='*'?curC:''});
-function abre(p){if(!ADM())return;
+function abre(p){if(!ADM())return;$('pClS').hidden=true;if(!p.id&&!p.clave)sugiereClave(p.sector??(curC&&curC!=='*'?curC:''));
   say('pErr');$('dPt').textContent=p.id?'Editar pieza':'Nueva pieza';
   const m={id:'id',codigo:'codigo',clave:'clave',ubic:'ubicacion',sector:'sector',costo:'costo',coston:'costo_nuevo',prov:'codigo_prov',costoiva:'costo_iva',marca:'marca',nombre:'nombre',compat:'compatibilidad',precio:'precio',exist:'existencia',min:'minimo'};
   for(const k in m)$('p_'+k).value=p[m[k]]??(['precio','exist','min','costo','coston','costoiva'].includes(k)?0:'');
@@ -670,6 +673,33 @@ function abreCarpeta(n){CN={};$('cFil').value='';$('cBajo').checked=false;mostra
 function volver(){CN={};curC=null;$('cFil').value='';$('cBajo').checked=false;$('lista').hidden=true;$('carpetas').hidden=false;$('cTit').hidden=false;$('cq').value='';selE.clear();uiCar();cargaSectores();foco()}
 $('carpetas').onclick=e=>{const f=e.target.closest('.fc');if(!f)return;if(f.id==='fcNueva')return abreDlgCarpeta(null);abreCarpeta(f.getAttribute('data-n'))};
 $('bAtras').onclick=volver;
+
+/* ---------- Orden por clave (AP1, AP2 … AP10) y clave siguiente ---------- */
+const ORDS=['clave','claveD','nombre','ubic'];
+try{const o=localStorage.getItem('pv_orden');if(ORDS.includes(o))$('cOrd').value=o}catch(e){}
+function ordena(q){const o=$('cOrd').value;
+  if(o==='claveD')return q.order('clave_orden',{ascending:false,nullsFirst:false}).order('id',{ascending:false});
+  if(o==='nombre')return q.order('nombre').order('id');
+  if(o==='ubic')return q.order('ubicacion').order('clave_orden',{nullsFirst:false}).order('id');
+  return q.order('clave_orden',{nullsFirst:false}).order('id')}
+const _nat=new Intl.Collator('es',{numeric:true,sensitivity:'base'});
+function cmpOrd(a,b){const o=$('cOrd').value,ka=(a.clave||'').trim(),kb=(b.clave||'').trim();
+  if(o==='nombre')return _nat.compare(a.nombre||'',b.nombre||'');
+  if(o==='ubic'){const u=_nat.compare(a.ubicacion||'',b.ubicacion||'');if(u)return u}
+  if(!ka||!kb)return (!ka)-(!kb);const c=_nat.compare(ka,kb);return o==='claveD'?-c:c}
+$('cOrd').onchange=()=>{try{localStorage.setItem('pv_orden',$('cOrd').value)}catch(e){}off=0;cargaCat()};
+async function sugiereClave(sec){const yo=Symbol();sugiereClave.t=yo;
+  let q=db.from('pv_productos').select('clave').neq('clave','').order('id',{ascending:false}).limit(1);if(sec)q=q.eq('sector',sec);
+  const {data}=await q;const u=data&&data[0]&&data[0].clave;if(!u)return;
+  const m=/^(.*?)(\d+)[A-Za-z]*$/.exec(u.trim());if(!m)return;const pre=m[1];
+  let q2=db.from('pv_productos').select('clave').ilike('clave',pre.replace(/[%_\\]/g,'\\$&')+'%').order('clave_orden',{ascending:false,nullsFirst:false}).limit(60);if(sec)q2=q2.eq('sector',sec);
+  const r=await q2;const re=new RegExp('^'+pre.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)','i');
+  const max=Math.max(...(r.data||[]).map(x=>{const k=re.exec((x.clave||'').trim());return k?Number(k[1]):0}),Number(m[2]));
+  const nueva=pre.toUpperCase()+String(max+1).padStart(m[2].length,'0');
+  if(sugiereClave.t!==yo||!$('dP').open||$('p_id').value||$('p_clave').value.trim())return;
+  $('p_clave').value=nueva;$('pClS').hidden=false;$('pClS').textContent=`Siguiente clave de ${sec||'el catálogo'} (la última es ${pre.toUpperCase()}${max}). Puedes cambiarla.`}
+$('p_clave').addEventListener('input',()=>$('pClS').hidden=true);
+
 /* ---------- Pendientes del catálogo: botones para encontrar lo que falta ---------- */
 const FQ={sp:q=>q.lte('precio',0),sf:q=>q.or('foto.is.null,foto.eq.'),su:q=>q.or('ubicacion.is.null,ubicacion.eq.'),sc:q=>q.or('costo.is.null,costo.lte.0'),sk:q=>q.or('clave.is.null,clave.eq.'),sv:q=>q.or('codigo_prov.is.null,codigo_prov.eq.'),s0:q=>q.lte('existencia',0),au:q=>q.eq('codigo_auto',true)};
 const QE={sp:{c:'precio',t:'number',ph:'Precio'},sc:{c:'costo',t:'number',ph:'Costo'},s0:{c:'existencia',t:'number',ph:'Cant.'},su:{c:'ubicacion',t:'text',ph:'Ubicación'},sk:{c:'clave',t:'text',ph:'Clave'},sv:{c:'codigo_prov',t:'text',ph:'Cód. proveedor'}};
@@ -1060,7 +1090,7 @@ async function corre(nm,rows,cols,fila,IVA){
   }catch(err){say('cMsg','No pude importar: '+err.message,'bad')}
 }
 async function exportar(sec){say('cMsg','Preparando el Excel…');let data=[];
-  for(let o=0;;o+=1000){let q=db.from('pv_productos').select('*').order('id').range(o,o+999);if(sec!==undefined&&sec!==null&&sec!=='*')q=q.eq('sector',sec);
+  for(let o=0;;o+=1000){let q=db.from('pv_productos').select('*').order('clave_orden',{nullsFirst:false}).order('id').range(o,o+999);if(sec!==undefined&&sec!==null&&sec!=='*')q=q.eq('sector',sec);
     const r=await q;data=data.concat(r.data||[]);if(!r.data||r.data.length<1000)break}
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.map(p=>({'Foto':p.foto?'Sí':'','Cantidad':p.existencia,'Clave':p.clave,'Código proveedor':p.codigo_prov,'Ubicación':p.ubicacion,'Descripción':p.nombre,'Costo sin IVA':p.costo,'Costo con IVA':p.costo_iva,'Precio público':p.precio,'Código':p.codigo,'Carpeta':p.sector,'Marca':p.marca,'Compatibilidad':p.compatibilidad,'Costo nuevo':p.costo_nuevo,'Mínimo':p.minimo}))),'Productos');
   XLSX.writeFile(wb,(sec&&sec!=='*'?sec.replace(/[\\/:*?"<>|]/g,'_'):'productos')+'.xlsx');say('cMsg',`Excel listo: ${data.length} piezas.`,'ok')}
