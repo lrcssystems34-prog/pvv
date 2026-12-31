@@ -185,6 +185,12 @@ body:not(.vende) .soloV{display:none!important}
 #ticket{display:block;width:72mm;margin:0 auto;padding:2mm 0 6mm;color:#000;font:12px/1.3 Consolas,monospace}
 #ticket .c{text-align:center}#ticket svg{max-width:100%;height:auto}#ticket .et{padding:2mm 0;font-size:13px}#ticket img{display:block;margin:0 auto 4px;max-width:70%}#ticket .l{border-top:1px dashed #000;margin:5px 0}
 #ticket .r{display:flex;justify-content:space-between;gap:6px}#ticket .t{font-size:16px;font-weight:700}}
+#pZona{display:flex;gap:14px;align-items:center;border:2px dashed #aab6c6;border-radius:9px;padding:12px;background:var(--tint);outline:none}
+#pZona:focus,#pZona.arr{border-color:var(--pri);background:var(--card);box-shadow:0 0 0 3px #1f5fbf33}
+#pZona img{width:84px;height:84px;object-fit:cover;border-radius:7px;border:1px solid #c9d2de;background:#fff}
+#pZona div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}#pZona small{color:var(--mut);font-size:13.5px;line-height:1.35}
+.fb{display:flex;flex-direction:column;gap:6px;margin-top:6px}.fb button{margin:0!important}
+tr.pega td{background:#fff6d6!important;box-shadow:inset 0 0 0 1px #e0a000}
 </style>
 </head>
 <body>
@@ -293,7 +299,7 @@ body:not(.vende) .soloV{display:none!important}
   <label>Código de barras<input id="p_codigo" placeholder="Vacío = se genera solo"></label><label>Clave interna (AP / YP)<input id="p_clave"></label><label>Marca<input id="p_marca"></label><label>Ubicación (ej. P1 A1)<input id="p_ubic" placeholder="Pasillo 1, anaquel A1"></label><label>Carpeta<input id="p_sector" list="dlSec" placeholder="Ej. Capós, Faros"></label><datalist id="dlSec"></datalist><label>Código del proveedor (no sale al público)<input id="p_prov"></label>
   <label class="w">Descripción<input id="p_nombre"></label><label class="w">Compatibilidad<input id="p_compat" placeholder="Ej. Ford F-150 1990-1996"></label>
   <label>Precio público<input id="p_precio" type="number" step="0.01" min="0"></label><label>Costo sin IVA<input id="p_costo" type="number" step="0.01" min="0"></label><label>Costo con IVA<input id="p_costoiva" type="number" step="0.01" min="0"></label><label>Costo nuevo<input id="p_coston" type="number" step="0.01" min="0"></label><label>Existencia<input id="p_exist" type="number" step="1"></label>
-  <label>Mínimo (alerta)<input id="p_min" type="number" step="1" min="0"></label><label>Foto<input id="p_foto" type="file" accept="image/*"></label><div class="bc w"><svg id="bcv"></svg></div><div id="pErr" class="msg bad w"></div>
+  <label>Mínimo (alerta)<input id="p_min" type="number" step="1" min="0"></label><label>Foto<input id="p_foto" type="file" accept="image/*"></label><div class="w pz" id="pZona" tabindex="0"><img id="pPrev" alt="" hidden><div><b>Pega la foto aquí</b><small>Copia una imagen en Chrome (clic derecho → Copiar imagen), toca este cuadro y presiona <b>Ctrl+V</b>. También puedes arrastrarla.</small><button type="button" class="s" id="pPeg">Pegar foto</button></div></div><div class="bc w"><svg id="bcv"></svg></div><div id="pErr" class="msg bad w"></div>
   <div class="acc"><button class="d" id="pDel" hidden>Eliminar</button><button class="s" id="pEt">Imprimir etiqueta</button><button class="s" id="pCan">Cancelar</button><button id="pOk">Guardar</button></div></div></dialog>
 
 <dialog id="dC"><h2>Cobrar</h2><div class="f">
@@ -520,7 +526,7 @@ const selE=new Map(),updE=()=>{$('bEtis').textContent=selE.size?`Etiquetas (${se
 function pintaCat(){if(!ADM())return pintaConsulta();
   $('tabla').innerHTML=!lista.length?'<div class="vacio"><div class="ill"><svg class="i" aria-hidden="true"><use href="#i-folder-open"/></svg></div>'+($('cFil').value&&!$('cq').value.trim()?'Nada pendiente aquí.<br><small>Todo está completo.</small>':curC&&curC!=='*'&&!$('cq').value.trim()?'Esta carpeta está vacía.<br><small>Importa tu Excel con el botón de arriba o crea una pieza nueva.</small>':'Sin resultados.<br><small>Escanea un código nuevo para registrarlo o importa tu Excel.</small>')+'</div>':
   '<table class="ed"><thead><tr><th><input type="checkbox" id="eAll" style="width:auto" title="Marcar todas para etiquetas"></th><th>Foto</th><th class="n">Cant.</th><th>Clave</th><th>Ubicación</th><th>Descripción</th><th class="n">Costo s/IVA</th><th class="n">Costo c/IVA</th><th class="n">P. público</th><th>Cód. proveedor</th><th>Código</th><th class="n">C. nuevo</th><th></th></tr></thead><tbody>'+
-  lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${$('cFil').value==='sf'&&!p.foto?`<button class="s fotoB" data-f="${p.id}">Subir foto</button>`:''}</td><td class="n">${qi(p,'existencia')||`<b>${p.existencia}</b>`}</td><td>${qi(p,'clave')||`<b>${esc(p.clave)}</b>`}</td><td>${qi(p,'ubicacion')||esc(p.ubicacion)}</td><td class="de">${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+[p.marca,p.sector].filter(Boolean).map(esc).join(' · ')+'</small>':''}</td>
+  lista.map(p=>`<tr class="${baja(p)?'plata':(p.precio>0?'':'rojo')}"><td><input type="checkbox" class="esel" data-id="${p.id}" style="width:auto"${selE.has(p.id)?' checked':''}></td><td>${thumb(p)}${$('cFil').value==='sf'&&!p.foto?`<div class="fb"><button class="s fotoB" data-f="${p.id}">Subir foto</button><button class="s pegB" data-f="${p.id}">Pegar foto</button></div>`:''}</td><td class="n">${qi(p,'existencia')||`<b>${p.existencia}</b>`}</td><td>${qi(p,'clave')||`<b>${esc(p.clave)}</b>`}</td><td>${qi(p,'ubicacion')||esc(p.ubicacion)}</td><td class="de">${esc(p.nombre)}${(p.marca||p.sector)?'<br><small>'+[p.marca,p.sector].filter(Boolean).map(esc).join(' · ')+'</small>':''}</td>
   <td class="n">${qi(p,'costo')||money(p.costo)}</td><td class="n">${money(p.costo_iva)}</td><td class="n pp ${p.precio>0?'':'sinp'}">${qi(p,'precio')||(p.precio>0?money(p.precio):'Sin precio')}</td><td>${qi(p,'codigo_prov')||`<small>${esc(p.codigo_prov)}</small>`}</td><td><small class="${p.codigo_auto?'auto':''}">${esc(p.codigo)}</small></td><td class="n">${money(p.costo_nuevo)}</td><td><button class="s" data-e="${p.id}">Editar</button></td></tr>`).join('')+'</tbody></table>';
 }
 function pintaConsulta(){
@@ -541,7 +547,7 @@ function abre(p){if(!ADM())return;
   say('pErr');$('dPt').textContent=p.id?'Editar pieza':'Nueva pieza';
   const m={id:'id',codigo:'codigo',clave:'clave',ubic:'ubicacion',sector:'sector',costo:'costo',coston:'costo_nuevo',prov:'codigo_prov',costoiva:'costo_iva',marca:'marca',nombre:'nombre',compat:'compatibilidad',precio:'precio',exist:'existencia',min:'minimo'};
   for(const k in m)$('p_'+k).value=p[m[k]]??(['precio','exist','min','costo','coston','costoiva'].includes(k)?0:'');
-  $('p_foto').value='';$('pDel').hidden=!p.id;$('dP').showModal();pintaBC();(p.codigo?$('p_nombre'):$('p_codigo')).focus();
+  $('p_foto').value='';preFoto(p.foto?fotoU(p):'');$('pDel').hidden=!p.id;$('dP').showModal();pintaBC();(p.codigo?$('p_nombre'):$('p_codigo')).focus();
 }
 const id0=()=>$('p_id').value;$('pCan').onclick=()=>$('dP').close();$('dP').onclose=foco;
 const reducir=(f,max)=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(new Error('imagen')),'image/jpeg',.8)};i.onerror=()=>no(new Error('imagen no válida'));i.src=URL.createObjectURL(f)});
@@ -698,11 +704,34 @@ $('tabla').addEventListener('change',async e=>{const t=e.target;if(!t.classList.
   if(listo){lista=lista.filter(p=>String(p.id)!==id);tr.remove();if(!lista.length)repinta()}else{t.value='';t.placeholder='Sigue en 0'}
   if(nx&&nx.isConnected)nx.focus();cuentaChips();cargaSectores()});
 $('tabla').addEventListener('click',e=>{const b=e.target.closest('.fotoB');if(!b)return;$('qFoto').dataset.id=b.dataset.f;$('qFoto').value='';$('qFoto').click()});
-$('qFoto').onchange=async()=>{const f=$('qFoto').files[0],id=$('qFoto').dataset.id;if(!f||!id)return;say('cMsg','Subiendo foto…');
+const _viejoQF=async()=>{const f=$('qFoto').files[0],id=$('qFoto').dataset.id;if(!f||!id)return;say('cMsg','Subiendo foto…');
   try{const path=`${id}.jpg`,u=await db.storage.from('pv-fotos').upload(path,await reducir(f,500),{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;
     const fo=`${path}?v=${Date.now()}`,{error}=await db.from('pv_productos').update({foto:fo}).eq('id',id);if(error)throw error;
     const o=lista.find(p=>String(p.id)===id);o&&(o.foto=fo);if($('cFil').value==='sf')lista=lista.filter(p=>String(p.id)!==id);
     say('cMsg');repinta();cuentaChips()}catch(err){say('cMsg','La foto no se subió: '+err.message,'bad')}};
+
+/* ---------- Fotos pegadas (Ctrl+V), arrastradas o desde el portapapeles ---------- */
+let pegaId=null;
+function preFoto(u){const i=$('pPrev');i.hidden=!u;if(u)i.src=u;$('pZona').classList.toggle('hay',!!u)}
+function fotoEnDlg(f){const d=new DataTransfer();d.items.add(f);$('p_foto').files=d.files;preFoto(URL.createObjectURL(f));say('pErr','Foto lista. Pulsa Guardar para subirla.','ok')}
+const imgDe=dt=>{for(const it of (dt.items||[]))if(it.type&&it.type.startsWith('image/'))return it.getAsFile();for(const f of (dt.files||[]))if(f.type.startsWith('image/'))return f;return null};
+async function leePortapapeles(){try{for(const it of await navigator.clipboard.read())for(const t of it.types)if(t.startsWith('image/')){const b=await it.getType(t);return new File([b],'pegada.'+t.split('/')[1],{type:t})}}catch(e){}return null}
+$('p_foto').addEventListener('change',()=>{const f=$('p_foto').files[0];if(f)preFoto(URL.createObjectURL(f))});
+$('pPeg').onclick=async()=>{const f=await leePortapapeles();if(f)fotoEnDlg(f);else say('pErr','No hay una imagen copiada. Copia una imagen y presiona Ctrl+V aquí.','bad');$('pZona').focus()};
+['dragover','dragenter'].forEach(ev=>$('pZona').addEventListener(ev,e=>{e.preventDefault();$('pZona').classList.add('arr')}));
+['dragleave','drop'].forEach(ev=>$('pZona').addEventListener(ev,()=>$('pZona').classList.remove('arr')));
+$('pZona').addEventListener('drop',e=>{e.preventDefault();const f=imgDe(e.dataTransfer);f?fotoEnDlg(f):say('pErr','Eso no es una imagen.','bad')});
+async function guardaFotoRapida(id,f){say('cMsg','Subiendo foto…');
+  try{const path=`${id}.jpg`,u=await db.storage.from('pv-fotos').upload(path,await reducir(f,500),{upsert:true,contentType:'image/jpeg'});if(u.error)throw u.error;
+    const fo=`${path}?v=${Date.now()}`,{error}=await db.from('pv_productos').update({foto:fo}).eq('id',id);if(error)throw error;
+    const o=lista.find(p=>String(p.id)===String(id));o&&(o.foto=fo);pegaId=null;if($('cFil').value==='sf')lista=lista.filter(p=>String(p.id)!==String(id));
+    say('cMsg','Foto guardada.','ok');repinta();cuentaChips()}catch(err){say('cMsg','La foto no se subió: '+err.message,'bad')}}
+document.addEventListener('paste',e=>{const f=imgDe(e.clipboardData);if(!f||!ADM())return;
+  if($('dP').open){e.preventDefault();fotoEnDlg(f);return}
+  if(pegaId&&vista==='catalogo'){e.preventDefault();guardaFotoRapida(pegaId,f)}});
+$('tabla').addEventListener('click',async e=>{const b=e.target.closest('.pegB');if(!b)return;pegaId=b.dataset.f;$$('#tabla tr.pega').forEach(r=>r.classList.remove('pega'));b.closest('tr').classList.add('pega');
+  const f=await leePortapapeles();if(f)guardaFotoRapida(pegaId,f);else say('cMsg','Pieza marcada. Copia la imagen y presiona Ctrl+V.','ok')});
+$('qFoto').onchange=()=>{const f=$('qFoto').files[0],id=$('qFoto').dataset.id;if(f&&id)guardaFotoRapida(id,f)};
 
 function pintaPick(){$('n_ic').innerHTML=ICONOS.map(i=>`<button type="button" class="s pk${i===nIc?' on':''}" data-v="${i}">${icF(i)}</button>`).join('');
   $('n_co').innerHTML=COLORES.map(c=>`<button type="button" class="pk cc${c===nCo?' on':''}" data-v="${c}" style="background:${c}"></button>`).join('')}
